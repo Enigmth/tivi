@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tivi · Send playlist to TV</title>
+<style>
+:root{--bg:#07090E;--card:#111521;--line:#232a3b;--fg:#F3F5FA;--m:#9AA3B8;--acc:#FFB547}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 600px at 10% -10%,rgba(255,181,71,.18),transparent 60%),var(--bg);color:var(--fg);font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:28px 20px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.brand svg{width:34px;height:34px}
+h1{font-size:28px;line-height:1.15;margin:22px 0 6px}
+h1 span{color:var(--acc)}
+p.m{color:var(--m);margin:0 0 18px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--m);font-family:inherit;font-size:15px;font-weight:600;padding:11px 6px;border-radius:10px}
+.tabs button.on{background:var(--acc);color:#1A1205}
+label{display:block;font-size:13px;color:var(--m);margin:14px 0 6px;font-weight:600}
+input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:14px;font-family:inherit;font-size:16px;outline:none}
+input:focus{border-color:var(--acc)}
+.hint{font-size:12.5px;color:var(--m);margin-top:6px}
+.send{width:100%;margin-top:22px;border:0;border-radius:14px;padding:16px;background:var(--acc);color:#1A1205;font-family:inherit;font-size:17px;font-weight:700}
+.send:disabled{opacity:.6}
+.msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px;display:none}
+.msg.ok{display:block;background:rgba(56,199,120,.12);border:1px solid rgba(56,199,120,.45)}
+.msg.err{display:block;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5)}
+.msg.wait{display:block;background:var(--card);border:1px solid var(--line)}
+.lock{display:flex;gap:10px;align-items:flex-start;color:var(--m);font-size:13px;margin-top:22px}
+.lock svg{flex:none;width:18px;height:18px;margin-top:1px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><svg viewBox="0 0 48 48" fill="none"><rect x="4" y="11" width="40" height="28" rx="7" fill="#FFB547"/><path d="M17 5l7 6 7-6" stroke="#FFB547" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 19v12l10-6z" fill="#07090E"/></svg>Tivi</div>
+  <div id="nofrag" class="hide">
+    <h1>Scan the code <span>on your TV</span></h1>
+    <p class="m">Open Tivi on your TV, go to <b>Settings → Playlists → From phone</b> (or <b>Use my phone</b> on the first screen), then scan the QR code with your phone's camera.</p>
+  </div>
+  <form id="f" class="hide" autocomplete="off">
+    <h1>Send a playlist <span>to your TV</span></h1>
+    <p class="m">TV code <b id="code" style="color:var(--fg);letter-spacing:2px"></b></p>
+    <div class="tabs"><button type="button" data-m="login" class="on">Username &amp; password</button><button type="button" data-m="url">M3U link</button></div>
+    <div id="m-login">
+      <label for="user">Username</label><input id="user" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="pass">Password</label><input id="pass" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="server">Server · optional</label><input id="server" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://provider.example:80">
+      <div class="hint">Leave empty to use the server already set in the app.</div>
+    </div>
+    <div id="m-url" class="hide">
+      <label for="url">M3U link</label><input id="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://…/get.php?username=…&amp;type=m3u_plus">
+    </div>
+    <label for="epg">TV guide (EPG) link · optional</label><input id="epg" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://…/xmltv.php">
+    <label for="name">Playlist name · optional</label><input id="name" placeholder="Home">
+    <button class="send" id="send" type="submit">Send to TV</button>
+    <div class="msg" id="msg"></div>
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted on this phone before it is sent. The key is only in the QR code your TV showed, and nothing is saved on this page.</span></div>
+  </form>
+  <div id="fp" class="hide">
+    <h1>Photos <span>for your TV</span></h1>
+    <p class="m">TV code <b id="code2" style="color:var(--fg);letter-spacing:2px"></b>. Photos show in the Tivi photo frame screensaver.</p>
+    <label for="pics">Photos</label>
+    <input id="pics" type="file" accept="image/*" multiple>
+    <div class="hint" id="picinfo">Pick one or more photos. They are made smaller before sending.</div>
+    <div id="thumbs" style="display:flex;flex-wrap:wrap;margin-top:10px"></div>
+    <button class="send" id="sendp" type="button">Send photos to TV</button>
+    <label for="ics" style="margin-top:28px">Calendar link (iCal) · optional</label>
+    <input id="ics" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics">
+    <div class="hint">Google Calendar: Settings → your calendar → "Secret address in iCal format". iPhone: share a calendar as public and copy the link.</div>
+    <button class="send" id="sendc" type="button" style="background:#2a3146;color:#fff">Send calendar link</button>
+    <div class="msg" id="msgp"></div>
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted on this phone before it is sent. Only your TV can open it, and the relay deletes it within hours.</span></div>
+  </div>
+</main>
+<script>
+(function () {
+'use strict';
+var RELAY = 'https://ntfy.sh/';
+const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+function sha256(bytes) {
+  const l = bytes.length, bl = ((l + 9 + 63) >> 6) << 6;
+  const m = new Uint8Array(bl);
+  m.set(bytes);
+  m[l] = 0x80;
+  const bits = l * 8;
+  m[bl - 4] = bits >>> 24; m[bl - 3] = (bits >>> 16) & 255; m[bl - 2] = (bits >>> 8) & 255; m[bl - 1] = bits & 255;
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const w = new Array(64);
+  for (let o = 0; o < bl; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = (m[o + i * 4] << 24) | (m[o + i * 4 + 1] << 16) | (m[o + i * 4 + 2] << 8) | m[o + i * 4 + 3];
+    for (let i = 16; i < 64; i++) {
+      const a = w[i - 15], b = w[i - 2];
+      const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+      const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  const out = new Uint8Array(32);
+  for (let i = 0; i < 8; i++) { out[i * 4] = H[i] >>> 24; out[i * 4 + 1] = (H[i] >>> 16) & 255; out[i * 4 + 2] = (H[i] >>> 8) & 255; out[i * 4 + 3] = H[i] & 255; }
+  return out;
+}
+const cat2 = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let p = 0; a.forEach((x) => { o.set(x, p); p += x.length; }); return o; };
+const hex = (b) => Array.prototype.map.call(b, (x) => (x < 16 ? '0' : '') + x.toString(16)).join('');
+const unhex = (s) => new Uint8Array((s.match(/../g) || []).map((x) => parseInt(x, 16)));
+const b64 = (b) => btoa(String.fromCharCode.apply(null, b));
+const unb64 = (s) => new Uint8Array(atob(s).split('').map((c) => c.charCodeAt(0)));
+const utf8 = (s) => new Uint8Array(unescape(encodeURIComponent(s)).split('').map((c) => c.charCodeAt(0)));
+const fromUtf8 = (b) => decodeURIComponent(escape(String.fromCharCode.apply(null, b)));
+function stream(key, nonce, data) {
+  const out = new Uint8Array(data.length);
+  for (let i = 0, ctr = 0; i < data.length; ctr++) {
+    const ks = sha256(cat2(key, nonce, new Uint8Array([ctr >>> 24, (ctr >>> 16) & 255, (ctr >>> 8) & 255, ctr & 255])));
+    for (let j = 0; j < 32 && i < data.length; j++, i++) out[i] = data[i] ^ ks[j];
+  }
+  return out;
+}
+function rand(n) {
+  const b = new Uint8Array(n);
+  crypto.getRandomValues(b);
+  return b;
+}
+function seal(keyHex, text) {
+  const key = unhex(keyHex), nonce = rand(12);
+  const ct = stream(key, nonce, utf8(text));
+  const tag = sha256(cat2(key, nonce, ct)).subarray(0, 16);
+  return 'tv1:' + b64(cat2(nonce, ct, tag));
+}
+function open(keyHex, msg) {
+  if (!msg || msg.indexOf('tv1:') !== 0) return null;
+  const key = unhex(keyHex), all = unb64(msg.slice(4));
+  if (all.length < 29) return null;
+  const nonce = all.subarray(0, 12), ct = all.subarray(12, all.length - 16), tag = all.subarray(all.length - 16);
+  if (hex(sha256(cat2(key, nonce, ct)).subarray(0, 16)) !== hex(tag)) return null;
+  return fromUtf8(stream(key, nonce, ct));
+}
+
+
+var frag = (location.hash || '').slice(1).split('.');
+var topic = frag[0], key = frag[1];
+// Drop the key from the address bar and history straight away.
+try { history.replaceState(null, '', location.pathname); } catch (e) {}
+if (!/^tivi-[a-z0-9]{20}$/.test(topic || '') || !/^[0-9a-f]{64}$/.test(key || '')) {
+  document.getElementById('nofrag').className = '';
+  return;
+}
+if (frag[2] === 'p') return photoMode();
+var f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('send');
+f.className = '';
+document.getElementById('code').textContent = (topic.slice(5, 9) + ' ' + topic.slice(9, 13)).toUpperCase();
+var mode = 'login';
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
+  b.onclick = function () {
+    mode = b.getAttribute('data-m');
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.className = x === b ? 'on' : ''; });
+    document.getElementById('m-login').className = mode === 'login' ? '' : 'hide';
+    document.getElementById('m-url').className = mode === 'url' ? '' : 'hide';
+  };
+});
+function v(id) { return document.getElementById(id).value.trim(); }
+function show(t, cls) { msg.textContent = t; msg.className = 'msg ' + cls; }
+var sentAt = 0, waitTimer;
+function waitAck() {
+  var x = new XMLHttpRequest();
+  x.open('GET', RELAY + topic + '-ok/json?poll=1&since=' + sentAt, true);
+  x.onload = function () {
+    var lines = (x.responseText || '').split('\n');
+    for (var i = lines.length - 1; i >= 0; i--) {
+      try {
+        var m = JSON.parse(lines[i]);
+        if (m.event !== 'message') continue;
+        var t = open(key, m.message);
+        if (t) { var d = JSON.parse(t); clearInterval(waitTimer); show('Done! Your TV received “' + (d.name || 'the playlist') + '” and is loading it now. You can close this page.', 'ok'); btn.disabled = false; btn.textContent = 'Send again'; return; }
+      } catch (e) {}
+    }
+  };
+  x.send();
+}
+f.onsubmit = function (e) {
+  e.preventDefault();
+  var d = { v: 1, mode: mode, name: v('name'), epg: v('epg') };
+  if (mode === 'login') {
+    d.user = v('user'); d.pass = v('pass'); d.server = v('server');
+    if (!d.user || !d.pass) return show('Enter your username and password.', 'err');
+    if (d.server && !/^https?:\/\//i.test(d.server)) d.server = 'http://' + d.server;
+  } else {
+    d.url = v('url');
+    if (!/^https?:\/\/\S+$/i.test(d.url)) return show('Paste a link that starts with http:// or https://', 'err');
+  }
+  if (d.epg && !/^https?:\/\/\S+$/i.test(d.epg)) return show('The TV guide link must start with http:// or https://', 'err');
+  var body = seal(key, JSON.stringify(d));
+  if (body.length > 3900) return show('These details are too long to send. Try a shorter link.', 'err');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  sentAt = Math.floor(Date.now() / 1000) - 2;
+  var x = new XMLHttpRequest();
+  x.open('POST', RELAY + topic, true);
+  x.onload = function () {
+    if (x.status >= 200 && x.status < 300) {
+      show('Sent. Waiting for your TV to confirm…', 'wait');
+      btn.textContent = 'Sent';
+      var n = 0;
+      clearInterval(waitTimer);
+      waitTimer = setInterval(function () {
+        if (++n > 15) { clearInterval(waitTimer); btn.disabled = false; btn.textContent = 'Send again'; show('Sent, but the TV has not answered yet. Check that the code on the TV is still showing.', 'err'); return; }
+        waitAck();
+      }, 5000);
+    } else { btn.disabled = false; btn.textContent = 'Send to TV'; show('Could not send (error ' + x.status + '). Please try again.', 'err'); }
+  };
+  x.onerror = function () { btn.disabled = false; btn.textContent = 'Send to TV'; show('No connection. Check your internet and try again.', 'err'); };
+  x.send(body);
+};
+
+function photoMode() {
+  document.getElementById('fp').className = '';
+  document.getElementById('code2').textContent = (topic.slice(5, 9) + ' ' + topic.slice(9, 13)).toUpperCase();
+  var pics = document.getElementById('pics'), info = document.getElementById('picinfo'), thumbs = document.getElementById('thumbs');
+  var bp = document.getElementById('sendp'), bc = document.getElementById('sendc'), m = document.getElementById('msgp');
+  function say(t, cls) { m.textContent = t; m.className = 'msg ' + cls; }
+  pics.onchange = function () {
+    thumbs.innerHTML = '';
+    var n = pics.files.length;
+    info.textContent = n ? n + (n === 1 ? ' photo' : ' photos') + ' selected.' : 'Pick one or more photos.';
+    for (var i = 0; i < Math.min(n, 24); i++) {
+      var im = document.createElement('img');
+      im.src = URL.createObjectURL(pics.files[i]);
+      im.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;margin:0 6px 6px 0';
+      thumbs.appendChild(im);
+    }
+  };
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () {
+        var sc = Math.min(1, 1920 / im.width, 1080 / im.height);
+        if (im.height > im.width) sc = Math.min(1, 1080 / im.height);
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(im.src);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      im.onerror = function () { reject(new Error('Could not read a photo')); };
+      im.src = URL.createObjectURL(file);
+    });
+  }
+  function put(obj) {
+    return new Promise(function (resolve, reject) {
+      var body = seal(key, JSON.stringify(obj));
+      var x = new XMLHttpRequest();
+      x.open('PUT', RELAY + topic + (body.length > 3900 ? '?filename=tivi.txt' : ''), true);
+      x.onload = function () { x.status >= 200 && x.status < 300 ? resolve() : reject(new Error('error ' + x.status)); };
+      x.onerror = function () { reject(new Error('No connection')); };
+      x.send(body);
+    });
+  }
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  bp.onclick = function () {
+    var files = Array.prototype.slice.call(pics.files || []);
+    if (!files.length) return say('Pick some photos first.', 'err');
+    bp.disabled = true;
+    var i = 0, ok = 0;
+    (function next() {
+      if (i >= files.length) {
+        bp.disabled = false;
+        bp.textContent = 'Send more photos';
+        return say(ok === files.length ? 'Done! ' + ok + (ok === 1 ? ' photo' : ' photos') + ' sent. They appear on the TV in a few seconds.' : ok + ' of ' + files.length + ' photos sent. Try the others again.', ok ? 'ok' : 'err');
+      }
+      var file = files[i++];
+      bp.textContent = 'Sending ' + i + ' of ' + files.length + '…';
+      shrink(file).then(function (data) { return put({ v: 1, mode: 'photo', data: data }); })
+        .then(function () { ok++; }, function () {})
+        .then(function () { return wait(1500); }).then(next);
+    })();
+  };
+  bc.onclick = function () {
+    var u = document.getElementById('ics').value.trim();
+    if (!/^(https?|webcal):\/\/\S+$/i.test(u)) return say('Paste a link that starts with https:// or webcal://', 'err');
+    bc.disabled = true;
+    put({ v: 1, mode: 'calendar', url: u }).then(function () { say('Calendar link sent. Your next events show on the Nightstand screensaver.', 'ok'); }, function (e) { say('Could not send: ' + e.message, 'err'); }).then(function () { bc.disabled = false; });
+  };
+}
+})();
+</script>
+</body>
+</html>
