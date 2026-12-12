@@ -144,10 +144,12 @@ function sha256(bytes) {
 const cat2 = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let p = 0; a.forEach((x) => { o.set(x, p); p += x.length; }); return o; };
 const hex = (b) => Array.prototype.map.call(b, (x) => (x < 16 ? '0' : '') + x.toString(16)).join('');
 const unhex = (s) => new Uint8Array((s.match(/../g) || []).map((x) => parseInt(x, 16)));
-const b64 = (b) => btoa(String.fromCharCode.apply(null, b));
+// In chunks: a single fromCharCode.apply on a whole photo overflows the stack (Safari allows ~65k arguments).
+const bstr = (b) => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return s; };
+const b64 = (b) => btoa(bstr(b));
 const unb64 = (s) => new Uint8Array(atob(s).split('').map((c) => c.charCodeAt(0)));
 const utf8 = (s) => new Uint8Array(unescape(encodeURIComponent(s)).split('').map((c) => c.charCodeAt(0)));
-const fromUtf8 = (b) => decodeURIComponent(escape(String.fromCharCode.apply(null, b)));
+const fromUtf8 = (b) => decodeURIComponent(escape(bstr(b)));
 function stream(key, nonce, data) {
   const out = new Uint8Array(data.length);
   for (let i = 0, ctr = 0; i < data.length; ctr++) {
@@ -287,27 +289,37 @@ function photoMode() {
   var bp = document.getElementById('sendp'), bc = document.getElementById('sendc'), m = document.getElementById('msgp');
   function say(t, cls) { m.textContent = t; m.className = 'msg ' + cls; }
   pics.onchange = function () {
+    retry = null;
     thumbs.innerHTML = '';
     var n = pics.files.length;
     info.textContent = n ? n + (n === 1 ? ' photo' : ' photos') + ' selected.' : 'Pick one or more photos.';
-    for (var i = 0; i < Math.min(n, 24); i++) {
+    for (var i = 0; i < n; i++) {
+      var w = document.createElement('span');
+      w.className = 'th';
+      w.style.cssText = 'position:relative;display:inline-block;margin:0 6px 6px 0';
       var im = document.createElement('img');
       im.src = URL.createObjectURL(pics.files[i]);
-      im.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;margin:0 6px 6px 0';
-      thumbs.appendChild(im);
+      im.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;display:block';
+      var b = document.createElement('b');
+      b.style.cssText = 'position:absolute;right:3px;bottom:3px;font-size:14px;line-height:20px;width:20px;height:20px;border-radius:10px;text-align:center;background:rgba(0,0,0,.6);color:#fff;display:none';
+      w.appendChild(im); w.appendChild(b);
+      thumbs.appendChild(w);
     }
+    bp.textContent = n ? 'Send ' + n + (n === 1 ? ' photo' : ' photos') + ' to TV' : 'Send photos to TV';
   };
   function shrink(file) {
     return new Promise(function (resolve, reject) {
       var im = new Image();
       im.onload = function () {
-        var sc = Math.min(1, 1920 / im.width, 1080 / im.height);
-        if (im.height > im.width) sc = Math.min(1, 1080 / im.height);
+        // Landscape: up to 1920x1080. Portrait: up to 1080 high. Small enough to send quickly.
+        var sc = im.height > im.width ? Math.min(1, 1080 / im.height) : Math.min(1, 1920 / im.width, 1080 / im.height);
         var c = document.createElement('canvas');
         c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         URL.revokeObjectURL(im.src);
-        resolve(c.toDataURL('image/jpeg', 0.82));
+        var out = c.toDataURL('image/jpeg', 0.8);
+        if (out.length > 1400000) out = c.toDataURL('image/jpeg', 0.6);
+        resolve(out);
       };
       im.onerror = function () { reject(new Error('Could not read a photo')); };
       im.src = URL.createObjectURL(file);
@@ -318,28 +330,45 @@ function photoMode() {
       var body = seal(key, JSON.stringify(obj));
       var x = new XMLHttpRequest();
       x.open('PUT', RELAY + topic + (body.length > 3900 ? '?filename=tivi.txt' : ''), true);
-      x.onload = function () { x.status >= 200 && x.status < 300 ? resolve() : reject(new Error('error ' + x.status)); };
+      x.onload = function () { x.status >= 200 && x.status < 300 ? resolve() : reject(new Error(x.status === 429 ? 'busy' : x.status === 413 ? 'too big' : 'error ' + x.status)); };
       x.onerror = function () { reject(new Error('No connection')); };
       x.send(body);
     });
   }
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var retry = null, retryIdx = [];
   bp.onclick = function () {
-    var files = Array.prototype.slice.call(pics.files || []);
+    var all = Array.prototype.slice.call(pics.files || []);
+    var files = retry && retry.length ? retry : all;
+    var idxs = files === all ? all.map(function (_, k) { return k; }) : retryIdx;
+    retry = null;
     if (!files.length) return say('Pick some photos first.', 'err');
+    var failed = [], failedIdx = [];
     bp.disabled = true;
     var i = 0, ok = 0;
     (function next() {
       if (i >= files.length) {
         bp.disabled = false;
-        bp.textContent = 'Send more photos';
+        if (failed.length) { retry = failed; retryIdx = failedIdx; bp.textContent = 'Send the ' + failed.length + ' that failed'; }
+        else bp.textContent = 'Send more photos';
         return say(ok === files.length ? 'Done! ' + ok + (ok === 1 ? ' photo' : ' photos') + ' sent. They appear on the TV in a few seconds.' : ok + ' of ' + files.length + ' photos sent. Try the others again.', ok ? 'ok' : 'err');
       }
       var file = files[i++];
+      var ti = idxs[i - 1], th = thumbs.children[ti];
+      var mark = th && th.querySelector('b');
+      if (mark) { mark.style.display = 'block'; mark.textContent = '…'; }
       bp.textContent = 'Sending ' + i + ' of ' + files.length + '…';
-      shrink(file).then(function (data) { return put({ v: 1, mode: 'photo', data: data }); })
-        .then(function () { ok++; }, function () {})
-        .then(function () { return wait(1500); }).then(next);
+      // Up to 4 tries per photo; the relay asks us to slow down when many go at once.
+      function send(data, tries) {
+        return put({ v: 1, mode: 'photo', data: data }).catch(function (e) {
+          if (tries >= 3) throw e;
+          bp.textContent = 'Waiting a moment… (' + i + ' of ' + files.length + ')';
+          return wait(e.message === 'busy' ? 6000 * (tries + 1) : 2500).then(function () { return send(data, tries + 1); });
+        });
+      }
+      shrink(file).then(function (data) { return send(data, 0); })
+        .then(function () { ok++; if (mark) { mark.textContent = '✓'; mark.style.background = '#2e9d55'; } }, function (e) { try { console.log('tivi send failed: ' + (e && e.message)); } catch (x) {} failed.push(file); failedIdx.push(ti); if (mark) { mark.textContent = '!'; mark.style.background = '#d33'; } })
+        .then(function () { return wait(2200); }).then(next);
     })();
   };
   bc.onclick = function () {
