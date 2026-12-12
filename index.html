@@ -32,6 +32,14 @@ input:focus{border-color:var(--acc)}
 .lock{display:flex;gap:10px;align-items:flex-start;color:var(--m);font-size:13px;margin-top:22px}
 .lock svg{flex:none;width:18px;height:18px;margin-top:1px}
 .hide{display:none}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.pad button,.keys button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:16px;font-family:inherit;font-size:17px;font-weight:600;padding:18px 6px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pad button:active,.keys button:active{background:var(--acc);color:#1A1205}
+.pad .ok{background:var(--acc);color:#1A1205;border-radius:50%;aspect-ratio:1}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.keys .c{height:14px;padding:0;border-radius:8px;border:0}
+.row2{display:flex;gap:8px}.row2 input{flex:1}.row2 button{border:0;border-radius:12px;background:var(--acc);color:#1A1205;font-weight:700;padding:0 18px;font-family:inherit;font-size:15px}
+.nums{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums.on{display:grid}
 </style>
 </head>
 <body>
@@ -60,6 +68,26 @@ input:focus{border-color:var(--acc)}
     <div class="msg" id="msg"></div>
     <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted on this phone before it is sent. The key is only in the QR code your TV showed, and nothing is saved on this page.</span></div>
   </form>
+  <div id="fr" class="hide">
+    <h1>Remote <span>for your TV</span></h1>
+    <p class="m">TV code <b id="code3" style="color:var(--fg);letter-spacing:2px"></b> · <span id="rstat">ready</span></p>
+    <div class="pad">
+      <button data-k="chup">CH +</button><button data-k="up">▲</button><button data-k="back">Back</button>
+      <button data-k="left">◀</button><button data-k="ok" class="ok">OK</button><button data-k="right">▶</button>
+      <button data-k="chdown">CH −</button><button data-k="down">▼</button><button data-k="menu">Options</button>
+    </div>
+    <div class="keys">
+      <button class="c" data-k="red" style="background:#E5484D" aria-label="Red"></button><button class="c" data-k="green" style="background:#30A46C" aria-label="Green"></button><button class="c" data-k="yellow" style="background:#F5D90A" aria-label="Yellow"></button><button class="c" data-k="blue" style="background:#3E63DD" aria-label="Blue"></button>
+      <button data-k="rw">◀◀</button><button data-k="playpause">▶ ❚❚</button><button data-k="ff">▶▶</button><button data-k="info">Info</button>
+      <button data-k="prech">Prev</button><button id="numt">1 2 3</button><button data-k="stop">Stop</button><button data-k="green">Opt</button>
+    </div>
+    <div class="nums" id="nums"><button data-k="d1">1</button><button data-k="d2">2</button><button data-k="d3">3</button><button data-k="d4">4</button><button data-k="d5">5</button><button data-k="d6">6</button><button data-k="d7">7</button><button data-k="d8">8</button><button data-k="d9">9</button><span></span><button data-k="d0">0</button><span></span></div>
+    <label for="rq">Search on the TV · type or use your keyboard's mic</label>
+    <div class="row2"><input id="rq" placeholder="Channel, film or series" autocapitalize="off"><button id="rqs" type="button">Search</button></div>
+    <label for="rl">Play a link on the TV</label>
+    <div class="row2"><input id="rl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…/stream.m3u8"><button id="rls" type="button">Play</button></div>
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted on this phone. This phone stays paired with your TV; open this page again any time.</span></div>
+  </div>
   <div id="fp" class="hide">
     <h1>Photos <span>for your TV</span></h1>
     <p class="m">TV code <b id="code2" style="color:var(--fg);letter-spacing:2px"></b>. Photos show in the Tivi photo frame screensaver.</p>
@@ -151,6 +179,9 @@ function open(keyHex, msg) {
 
 var frag = (location.hash || '').slice(1).split('.');
 var topic = frag[0], key = frag[1];
+// Remote: remember the pairing on this phone, so the page works again without scanning.
+if (frag[2] === 'r') { try { localStorage.setItem('tiviRemote', topic + '.' + key); } catch (e) {} }
+if (!topic) { try { var sv = (localStorage.getItem('tiviRemote') || '').split('.'); if (sv[0]) { topic = sv[0]; key = sv[1]; frag = [topic, key, 'r']; } } catch (e) {} }
 // Drop the key from the address bar and history straight away.
 try { history.replaceState(null, '', location.pathname); } catch (e) {}
 if (!/^tivi-[a-z0-9]{20}$/.test(topic || '') || !/^[0-9a-f]{64}$/.test(key || '')) {
@@ -158,6 +189,7 @@ if (!/^tivi-[a-z0-9]{20}$/.test(topic || '') || !/^[0-9a-f]{64}$/.test(key || ''
   return;
 }
 if (frag[2] === 'p') return photoMode();
+if (frag[2] === 'r') return remoteMode();
 var f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('send');
 f.className = '';
 document.getElementById('code').textContent = (topic.slice(5, 9) + ' ' + topic.slice(9, 13)).toUpperCase();
@@ -223,6 +255,31 @@ f.onsubmit = function (e) {
   x.send(body);
 };
 
+function remoteMode() {
+  document.getElementById('fr').className = '';
+  document.title = 'Tivi remote';
+  document.getElementById('code3').textContent = (topic.slice(5, 9) + ' ' + topic.slice(9, 13)).toUpperCase();
+  var st = document.getElementById('rstat');
+  function send(obj) {
+    var x = new XMLHttpRequest();
+    x.open('POST', RELAY + topic, true);
+    x.onload = function () { st.textContent = x.status === 429 ? 'too many presses, wait a few seconds' : x.status < 300 ? 'sent' : 'error ' + x.status; };
+    x.onerror = function () { st.textContent = 'no connection'; };
+    x.send(seal(key, JSON.stringify(obj)));
+    if (navigator.vibrate) navigator.vibrate(15);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#fr [data-k]'), function (b) {
+    b.onclick = function () { send({ v: 1, mode: 'key', k: b.getAttribute('data-k') }); };
+  });
+  document.getElementById('numt').onclick = function () { document.getElementById('nums').classList.toggle('on'); };
+  document.getElementById('rqs').onclick = function () { var q = document.getElementById('rq').value.trim(); if (q) send({ mode: 'text', v: q }); };
+  document.getElementById('rq').onkeydown = function (e) { if (e.key === 'Enter') document.getElementById('rqs').onclick(); };
+  document.getElementById('rls').onclick = function () {
+    var u = document.getElementById('rl').value.trim();
+    if (!/^https?:\/\/\S+$/i.test(u)) return (st.textContent = 'the link must start with http:// or https://');
+    send({ v: 1, mode: 'play', url: u });
+  };
+}
 function photoMode() {
   document.getElementById('fp').className = '';
   document.getElementById('code2').textContent = (topic.slice(5, 9) + ' ' + topic.slice(9, 13)).toUpperCase();
