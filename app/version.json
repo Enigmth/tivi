@@ -1,16 +1,16 @@
 {
- "version": "3.2.0",
- "notes": "Tivi now updates itself: Settings → App updates. New versions download quietly and start the next time you open Tivi.",
+ "version": "3.2.1",
+ "notes": "Screensaver brightness: Settings → Screensaver → Brightness has Dim, Light, Lighter (as before) and Summer. Night dimming can now start from 17:00.",
  "minShell": 1,
  "date": "2026-12-13",
  "js": {
   "file": "app.js",
-  "n": 496147,
-  "sum": "f47cd662"
+  "n": 497942,
+  "sum": "aa3ed0fc"
  },
  "css": {
   "file": "app.css",
-  "n": 50994,
-  "sum": "7f8ebd98"
+  "n": 51257,
+  "sum": "6fb8c0e9"
  }
 }
