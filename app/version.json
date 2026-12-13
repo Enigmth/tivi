@@ -1,0 +1,16 @@
+{
+ "version": "3.2.0",
+ "notes": "Tivi now updates itself: Settings → App updates. New versions download quietly and start the next time you open Tivi.",
+ "minShell": 1,
+ "date": "2026-12-13",
+ "js": {
+  "file": "app.js",
+  "n": 496147,
+  "sum": "f47cd662"
+ },
+ "css": {
+  "file": "app.css",
+  "n": 50994,
+  "sum": "7f8ebd98"
+ }
+}
