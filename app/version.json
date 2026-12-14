@@ -1,12 +1,12 @@
 {
- "version": "3.2.1",
- "notes": "Screensaver brightness: Settings → Screensaver → Brightness has Dim, Light, Lighter (as before) and Summer. Night dimming can now start from 17:00.",
+ "version": "3.2.2",
+ "notes": "Tivi opens where you left off: if the last thing you watched was a series or film you haven't finished, it opens Series or Movies on it. Settings → Start screen can turn this off.",
  "minShell": 1,
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "js": {
   "file": "app.js",
-  "n": 497942,
-  "sum": "aa3ed0fc"
+  "n": 500461,
+  "sum": "9f3d5e7b"
  },
  "css": {
   "file": "app.css",
