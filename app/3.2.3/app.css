@@ -409,8 +409,10 @@ body.txt-xl #st-panel p.m{font-size:25px!important}body.txt-xl .card{font-size:2
 .ss-c-wx{display:inline-flex;align-items:center;margin-left:34px}
 .ss-c-wx svg{margin-right:8px}
 /* screensaver extras */
-#ss.dim .ss-in{filter:brightness(.4)}
-#ss.red .ss-in{filter:brightness(.45) sepia(1) saturate(5) hue-rotate(-45deg)}
+/* Brightness veil, set from Settings → Screensaver → Brightness and Night dimming */
+#ss .ss-shade{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;opacity:0;z-index:100;pointer-events:none;transition:opacity 1.2s}
+#ss.red .ss-in,#ss.red .ss-np-wrap{filter:sepia(1) saturate(5) hue-rotate(-45deg)}
+#ss.summer .ss-in{filter:brightness(1.3) saturate(1.1)}
 .ss-right.tight{top:90px}
 .ss-right.tight .ss-card{padding:26px 34px;margin-bottom:22px}
 .ss-right.tight .ss-cal-g b,.ss-right.tight .ss-cal-g span{line-height:42px;font-size:23px}

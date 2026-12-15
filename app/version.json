@@ -1,12 +1,12 @@
 {
- "version": "3.2.2",
- "notes": "Tivi opens where you left off: if the last thing you watched was a series or film you haven't finished, it opens Series or Movies on it. Settings → Start screen can turn this off.",
+ "version": "3.2.3",
+ "notes": "Android and Fire TV: Settings → Start screen can start Tivi when the TV turns on (needs the new APK).",
  "minShell": 1,
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "js": {
   "file": "app.js",
-  "n": 500461,
-  "sum": "9f3d5e7b"
+  "n": 504998,
+  "sum": "015a6cc1"
  },
  "css": {
   "file": "app.css",

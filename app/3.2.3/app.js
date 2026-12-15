@@ -1204,7 +1204,38 @@
     "The download was incomplete. Try again.": "Shkarkimi nuk u plot\xEBsua. Provo s\xEBrish.",
     "The update information could not be read": "Informacioni i p\xEBrdit\xEBsimit nuk u lexua",
     "The update information is incomplete": "Informacioni i p\xEBrdit\xEBsimit \xEBsht\xEB i paplot\xEB",
-    "There was no room to keep the update on this device": "Nuk pati vend p\xEBr ta ruajtur p\xEBrdit\xEBsimin n\xEB k\xEBt\xEB pajisje"
+    "There was no room to keep the update on this device": "Nuk pati vend p\xEBr ta ruajtur p\xEBrdit\xEBsimin n\xEB k\xEBt\xEB pajisje",
+    // 3.2.1: screensaver brightness
+    Brightness: "Ndri\xE7imi",
+    Dim: "E zbeht\xEB",
+    Lighter: "M\xEB e ndritshme",
+    Summer: "Ver\xEB",
+    "Dark room, very little light": "Dhom\xEB e err\xEBt, shum\xEB pak drit\xEB",
+    "Half as bright": "Gjysma e ndri\xE7imit",
+    "Full, as before": "E plot\xEB, si m\xEB par\xEB",
+    "Extra bright for sunny rooms": "Shum\xEB e ndritshme p\xEBr dhoma me diell",
+    "Between these hours it gets darker still, on top of the brightness above.": "N\xEB k\xEBto or\xEB err\xEBsohet edhe m\xEB shum\xEB, mbi ndri\xE7imin m\xEB lart.",
+    "Turn it on to make the screen darker at night by itself.": "Ndize q\xEB ekrani t\xEB err\xEBsohet vet\xEB nat\xEBn.",
+    // 3.2.2: open where you left off
+    "Unfinished film or series": "Film ose serial i pap\xEBrfunduar",
+    "Open it": "Hape at\xEB",
+    "If it was the last thing you watched, Tivi opens Movies or Series on it": "N\xEBse ishte gj\xEBja e fundit q\xEB pe, Tivi hap Filma ose Seriale te ai",
+    "Use the start screen": "P\xEBrdor ekranin fillestar",
+    "Always open the screen above": "Hap gjithmon\xEB ekranin m\xEB lart",
+    // 3.2.3: start with the TV (Android)
+    "When the TV turns on": "Kur ndizet TV-ja",
+    "Start Tivi": "Nis Tivi",
+    "Opens by itself when the TV turns on": "Hapet vet\xEB kur ndizet TV-ja",
+    "Don\u2019t start": "Mos e nis",
+    "Open Tivi yourself": "E hap Tivi vet\xEB",
+    "One more step on this Fire TV": "Edhe nj\xEB hap n\xEB k\xEBt\xEB Fire TV",
+    "One more step on this TV box": "Edhe nj\xEB hap n\xEB k\xEBt\xEB kuti TV",
+    "Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D. On Fire TV this can only be turned on from a computer, once:": "Android 10 e m\xEB i ri lejon nj\xEB aplikacion t\xEB hapet vet\xEB vet\xEBm kur ka lejen \u201CShfaq mbi aplikacionet e tjera\u201D. N\xEB Fire TV kjo ndizet vet\xEBm nga nj\xEB kompjuter, nj\xEB her\xEB:",
+    "Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D. Press the button to turn it on for Tivi. If the button does nothing, your TV doesn\u2019t allow it.": "Android 10 e m\xEB i ri lejon nj\xEB aplikacion t\xEB hapet vet\xEB vet\xEBm kur ka lejen \u201CShfaq mbi aplikacionet e tjera\u201D. Shtyp butonin p\xEBr ta ndezur p\xEBr Tivi. N\xEBse butoni nuk b\xEBn asgj\xEB, TV-ja jote nuk e lejon.",
+    "Allow \u201CDisplay over other apps\u201D": "Lejo \u201CShfaq mbi aplikacionet e tjera\u201D",
+    "Tivi opens a few seconds after the TV starts.": "Tivi hapet disa sekonda pasi ndizet TV-ja.",
+    "Tivi opens a few seconds after the TV starts, and comes back when the TV wakes up.": "Tivi hapet disa sekonda pasi ndizet TV-ja, dhe rikthehet kur TV-ja zgjohet.",
+    "This TV has no setting for it, so Tivi can\u2019t open by itself here": "Kjo TV nuk e ka k\xEBt\xEB cil\xEBsim, ndaj Tivi nuk mund t\xEB hapet vet\xEB k\xEBtu"
   }, PRE = [
     ["Added to ", "U shtua te "],
     ["Removed from ", "U hoq nga "],
@@ -1325,6 +1356,8 @@
     return r === k ? t : lead + r + trail;
   }
   var FRAG = [
+    [/ · starts with the TV$/, " \xB7 niset me TV-n\xEB"],
+    [/ · or an unfinished film or series$/, " \xB7 ose nj\xEB film a serial i pap\xEBrfunduar"],
     [/ · machine translated/g, " \xB7 p\xEBrkthim nga makina"],
     [/ · for the hard of hearing/g, " \xB7 p\xEBr ata q\xEB d\xEBgjojn\xEB pak"],
     [/ · (\d+) downloads$/, " \xB7 $1 shkarkime"],
@@ -1616,6 +1649,8 @@
     // c | f
     ssCity: "",
     // '' = find automatically
+    ssBright: "lighter",
+    // dim | light | lighter (full, as before 3.2.1) | summer
     ssNight: "off",
     // off | dim | red
     ssNightFrom: 23,
@@ -1639,6 +1674,8 @@
     // controls | channels (UP/DOWN while watching live)
     startScreen: "home",
     // home | live | lastChannel | guide | movies | series
+    resumeVod: 1,
+    // open Movies/Series on an unfinished film or series when that was the last thing watched
     sections: { home: !0, live: !0, guide: !0, movies: !0, series: !0 },
     autoRefreshHours: 0,
     // 0 = playlist is kept on the TV and only re-downloaded when the user asks
@@ -3943,9 +3980,14 @@
     let np = el.querySelector(".ss-np-wrap");
     np || (np = document.createElement("div"), np.className = "ss-np-wrap", el.appendChild(np)), np.innerHTML = nowPlaying();
     let m = d.getMinutes();
-    Array.prototype.forEach.call(inner.querySelectorAll(".ss-drift"), (x2) => x2.style.transform = "translate(" + (m * 7 % 41 - 20) + "px," + (m * 11 % 31 - 15) + "px)"), el.classList.remove("dim", "red");
-    let nm = nightMode();
-    nm && el.classList.add(nm);
+    Array.prototype.forEach.call(inner.querySelectorAll(".ss-drift"), (x2) => x2.style.transform = "translate(" + (m * 7 % 41 - 20) + "px," + (m * 11 % 31 - 15) + "px)"), applyLight();
+  }
+  var LEVEL = { dim: 0.22, light: 0.5, lighter: 1, summer: 1 };
+  function applyLight() {
+    let nm = nightMode(), k = LEVEL[settings.ssBright] || 1;
+    nm && (k = Math.max(0.1, k * (nm === "red" ? 0.45 : 0.4)));
+    let sh = el.querySelector(".ss-shade");
+    sh || (sh = document.createElement("div"), sh.className = "ss-shade", el.appendChild(sh)), sh.style.opacity = String(Math.round((1 - k) * 100) / 100), el.classList.toggle("red", nm === "red"), el.classList.toggle("summer", settings.ssBright === "summer" && !nm);
   }
   function loadWx(force) {
     weather(force).then((w) => {
@@ -4017,6 +4059,32 @@
         showScreensaver();
       }
     }, 15e3);
+  }
+
+  // src/js/resume.js
+  function markWatching(k) {
+    ls.set("lastWatch", { k, t: Date.now(), p: state.activeProfile || "" });
+  }
+  function lastWasVod() {
+    let w = ls.get("lastWatch", null);
+    return settings.resumeVod !== 0 && !!w && w.k === "vod";
+  }
+  function resumeTarget() {
+    if (settings.resumeVod === 0) return null;
+    let w = ls.get("lastWatch", null);
+    if (!w || w.k !== "vod" || w.p && state.activeProfile && w.p !== state.activeProfile) return null;
+    let id = null, p = null;
+    for (let k in state.progress) {
+      let x2 = state.progress[k];
+      (x2.kind === "movie" || x2.kind === "ep") && (!p || x2.t > p.t) && (id = k, p = x2);
+    }
+    if (!p) return null;
+    if (p.kind === "movie") {
+      let m = cat.byId[id];
+      return m && !p.done ? { screen: "movies", id: m.id } : null;
+    }
+    let e = cat.epById[id];
+    return !e || p.done && !nextEpisode(e.show, e.ep) ? null : { screen: "series", id: e.show.id };
   }
 
   // src/js/subs.js
@@ -4441,7 +4509,7 @@
       let b = backend();
       listName ? this.listName = listName : (!list || list !== this.list) && (this.listName = list && list.length && list[0] && list.every((c) => c.group === list[0].group) ? list[0].group : "Channels"), this.list = list && list.length ? list : [ch], this.zapList = null, this.ctl = !1, this.scrubCancel(), this.zapOpen = !1, this.zapFolders = !1, ui().classList.remove("zapping"), this.onClose = onClose2 || null;
       let same = this.mode === "preview" && this.url === urlFor(ch);
-      this.cands = null, this.mode = "live", this.cur = ch, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), !same && !(this.mode === "live" && this.fastBoot && this.url === urlFor(ch)) && (this.url = urlFor(ch), b.open(this.url, 0, (t, v) => this._ev(t, v))), this.fastBoot = !1, this.lastOpen = Date.now(), noteChannelWatched(ch.id), this.retries = 0, this.playingSince = same ? Date.now() : 0, this.startWatch(), this.renderLive(), this.showBanner();
+      this.cands = null, this.mode = "live", markWatching("live"), this.cur = ch, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), !same && !(this.mode === "live" && this.fastBoot && this.url === urlFor(ch)) && (this.url = urlFor(ch), b.open(this.url, 0, (t, v) => this._ev(t, v))), this.fastBoot = !1, this.lastOpen = Date.now(), noteChannelWatched(ch.id), this.retries = 0, this.playingSince = same ? Date.now() : 0, this.startWatch(), this.renderLive(), this.showBanner();
     },
     zap(delta) {
       let i2 = this.list.indexOf(this.cur), n = this.list[(i2 + delta + this.list.length) % this.list.length];
@@ -4474,7 +4542,7 @@
     // o: {kind:'movie'|'ep', item (movie or show), ep, start}
     playVod(o, onClose2) {
       let b = backend();
-      this.mode === "preview" && this.close(!0), this.mode = "vod", this.cur = o, this.onClose = onClose2 || null;
+      this.mode === "preview" && this.close(!0), this.mode = "vod", this.cur = o, (o.kind === "movie" || o.kind === "ep") && markWatching("vod"), this.onClose = onClose2 || null;
       let id = o.kind === "ep" ? o.ep.id : o.item.id, p = getProgress(id), start = o.start != null ? o.start : p && !p.done ? p.pos : 0;
       this.url = o.kind === "ep" ? o.ep.url : o.item.url, this.dur = p && p.dur ? p.dur : 0, this.t = start, this.seekTarget = null, this.err = null, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), this.renderVod(), this.retries = 0, this.playingSince = 0, b.open(this.url, start, (t, v) => this._ev(t, v)), this.showControls(), this.saveT = setInterval(() => this.saveProgress(), 1e4), this.startWatch(), this.extOff(), (o.kind === "movie" || o.kind === "ep") && this.extAuto(o);
     },
@@ -6287,7 +6355,13 @@
     return {
       sidebarKey: kind,
       mount(el2) {
-        root = el2, chips = buildChips(), cur2 >= chips.length && (cur2 = 0), compute(), enter(0), heroId = null, document.body.classList.toggle("vod-full", full), document.body.classList.toggle("vod-still", motion === "off");
+        if (root = el2, chips = buildChips(), cur2 >= chips.length && (cur2 = 0), params.focusId) {
+          let cw = chips.findIndex((c) => c.id === "_cw");
+          cw >= 0 && (cur2 = cw), compute();
+          let i2 = items.findIndex((x2) => x2.id === params.focusId);
+          i2 < 0 && (cur2 = 0, compute(), i2 = items.findIndex((x2) => x2.id === params.focusId)), idx = i2 >= 0 ? i2 : 0, params.focusId = null;
+        }
+        compute(), enter(0), heroId = null, document.body.classList.toggle("vod-full", full), document.body.classList.toggle("vod-still", motion === "off");
         let top = '<div class="row" style="justify-content:space-between;height:62px;position:relative;z-index:4"><div class="row"><h1 class="title">' + (kind === "series" ? "Series" : "Movies") + '</h1><span class="sub" id="vod-count">' + fmtNum(items.length) + ' titles</span></div><div class="row"><span class="chip" data-f data-act="sort">Sort: ' + SORTS[sort][1] + '</span><span class="chip" data-f data-act="layout">' + ic(cinema ? "list" : "movies", 20) + (cinema ? " Grid" : " Cinema") + '</span><span class="chip" data-f data-act="search" style="margin-right:0">' + ic("search", 20) + " Search</span></div></div>";
         el2.innerHTML = '<div class="scr vod' + (cinema ? " cinema" : " classic") + '">' + (cinema ? '<div id="hr-bg"><div class="hb"></div><div class="hb"></div></div><div id="hr-glow"></div><div class="hr-shade"></div>' : '<div class="vod-amb"></div>') + '<div class="main" style="bottom:0">' + top + (cinema ? '<div id="hr-text"></div>' : "") + '<div class="chips" id="vod-chips" data-scroll="x" data-zone style="' + (cinema ? "position:absolute;left:-6px;right:0;top:" + (GRID_TOP - 70) + "px;margin:0;z-index:4" : "margin:18px -6px 6px") + '"></div><div id="vod-grid" style="position:absolute;left:-30px;right:-40px;top:' + GRID_TOP + 'px;bottom:0;z-index:3"></div></div><div style="position:absolute;left:150px;right:0;bottom:0;height:110px;background:linear-gradient(0deg,#07090E,rgba(7,9,14,0));pointer-events:none;z-index:5"></div></div>', drawChips(), vl = new VList(el2.querySelector("#vod-grid"), {
           count: items.length,
@@ -6488,7 +6562,7 @@
   }
 
   // src/js/updates.js
-  var BUNDLE = "3.2.0", shell = () => window.tiviShell || null;
+  var BUNDLE = "3.2.3", shell = () => window.tiviShell || null;
   function appVersion() {
     return shell() && shell().version || BUNDLE;
   }
@@ -6540,7 +6614,14 @@
     ["art", "Art gallery", "Famous paintings"],
     ["world", "World clocks", "Time and weather in other cities"],
     ["cycle", "Rotate", "Changes every minute"]
-  ], SS_NIGHT = [["off", "Off"], ["dim", "Darker"], ["red", "Darker + red", "Easy on the eyes"]], SS_FROM = [[21, "21:00"], [22, "22:00"], [23, "23:00"], [0, "00:00"]], SS_TO = [[5, "05:00"], [6, "06:00"], [7, "07:00"], [8, "08:00"]], ONOFF = [["off", "Off"], ["on", "On"]], SS_UNIT = [["c", "\xB0C", "Celsius"], ["f", "\xB0F", "Fahrenheit"]], LANGS = [["en", "English"], ["sq", "Shqip"]], TXT = [["n", "Normal"], ["l", "Large"], ["xl", "Extra large"]], PAST = [[0.5, "12 hours"], [1, "1 day"], [2, "2 days"], [3, "3 days"], [7, "7 days"]], lab = (list, v) => (list.filter((r) => r[0] === v)[0] || list[0])[1], optRow = (list, key, w) => list.map((r) => '<div class="opt' + (settings[key] === r[0] ? " on" : "") + '" data-f data-set="' + key + '" data-val="' + r[0] + '" style="width:' + (w || "31%") + '"><div class="o1">' + r[1] + "</div>" + (r[2] ? '<div class="o2">' + r[2] + "</div>" : "") + "</div>").join(""), rlabel = (v) => (REFRESH.filter((r) => r[0] === v)[0] || REFRESH[0])[1];
+  ], SS_NIGHT = [["off", "Off"], ["dim", "Darker"], ["red", "Darker + red", "Easy on the eyes"]], SS_FROM = [[17, "17:00"], [18, "18:00"], [19, "19:00"], [20, "20:00"], [21, "21:00"], [22, "22:00"], [23, "23:00"], [0, "00:00"]], SS_BRIGHT = [["dim", "Dim", "Dark room, very little light"], ["light", "Light", "Half as bright"], ["lighter", "Lighter", "Full, as before"], ["summer", "Summer", "Extra bright for sunny rooms"]], SS_TO = [[5, "05:00"], [6, "06:00"], [7, "07:00"], [8, "08:00"]], ONOFF = [["off", "Off"], ["on", "On"]], SS_UNIT = [["c", "\xB0C", "Celsius"], ["f", "\xB0F", "Fahrenheit"]], LANGS = [["en", "English"], ["sq", "Shqip"]], TXT = [["n", "Normal"], ["l", "Large"], ["xl", "Extra large"]], PAST = [[0.5, "12 hours"], [1, "1 day"], [2, "2 days"], [3, "3 days"], [7, "7 days"]], lab = (list, v) => (list.filter((r) => r[0] === v)[0] || list[0])[1], NATIVE = () => window.TiviNative && window.TiviNative.setAutostart ? window.TiviNative : null;
+  function autostartHtml() {
+    let n = NATIVE();
+    if (!n) return "";
+    let on2 = n.autostart(), ok = n.canStartItself(), fire = /amazon/i.test(n.maker()), note2 = "";
+    return on2 && !ok ? note2 = '<div class="card" style="padding:20px 24px;margin-top:14px;font-size:20px;line-height:1.55"><b>One more step on this ' + (fire ? "Fire TV" : "TV box") + '</b><br><span class="m">Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D.' + (fire ? " On Fire TV this can only be turned on from a computer, once:" : " Press the button to turn it on for Tivi. If the button does nothing, your TV doesn\u2019t allow it.") + "</span>" + (fire ? '<div style="font-family:monospace;font-size:18px;margin-top:10px;color:var(--tx)">adb shell appops set tv.tivi.app SYSTEM_ALERT_WINDOW allow</div>' : "") + "</div>" + (fire ? "" : '<div class="row" style="margin-top:12px"><button class="btn" data-f data-act="auto-perm">' + ic("settings", 22) + "Allow \u201CDisplay over other apps\u201D</button></div>") : on2 && (note2 = '<p class="m" style="font-size:19px;margin:12px 0 0">Tivi opens a few seconds after the TV starts, and comes back when the TV wakes up.</p>'), '<div class="eyebrow" style="margin:26px 0 12px">When the TV turns on</div><div class="opt' + (on2 ? " on" : "") + '" data-f data-act="auto-on" style="width:47%"><div class="o1">Start Tivi</div><div class="o2">Opens by itself when the TV turns on</div></div><div class="opt' + (on2 ? "" : " on") + '" data-f data-act="auto-off" style="width:47%"><div class="o1">Don\u2019t start</div><div class="o2">Open Tivi yourself</div></div>' + note2;
+  }
+  var optRow = (list, key, w) => list.map((r) => '<div class="opt' + (settings[key] === r[0] ? " on" : "") + '" data-f data-set="' + key + '" data-val="' + r[0] + '" style="width:' + (w || "31%") + '"><div class="o1">' + r[1] + "</div>" + (r[2] ? '<div class="o2">' + r[2] + "</div>" : "") + "</div>").join(""), rlabel = (v) => (REFRESH.filter((r) => r[0] === v)[0] || REFRESH[0])[1];
   function fullDate(t) {
     let d = new Date(t);
     return dayLabel(t) + " " + d.getFullYear();
@@ -6560,7 +6641,7 @@
       let pl = activePlaylist(), shown = liveGroupsAll().filter((g) => (state.hiddenGroups || []).indexOf(g) < 0).length;
       return [
         ["lang", "info", "Language \xB7 Gjuha", lab(LANGS, settings.lang) + " \xB7 text " + lab(TXT, settings.textSize).toLowerCase()],
-        ["start", "home", "Start screen", "Opens on " + START.filter((s) => s[0] === settings.startScreen)[0][1]],
+        ["start", "home", "Start screen", "Opens on " + START.filter((s) => s[0] === settings.startScreen)[0][1] + (settings.resumeVod !== 0 ? " \xB7 or an unfinished film or series" : "") + (NATIVE() && NATIVE().autostart() ? " \xB7 starts with the TV" : "")],
         ["sections", "eye", "Menu sections", SECT.filter((s) => settings.sections[s[0]]).map((s) => s[1]).join(", ") + " shown"],
         ["playlists", "list", "Playlists", pl ? pl.name + " \xB7 refreshed " + when(pl.updated) : "None"],
         hasAccount(pl) ? ["account", "clock", "Subscription", accSummary(pl.account)] : null,
@@ -6604,7 +6685,7 @@
     function panel() {
       let p = root.querySelector("#st-panel"), pl = activePlaylist(), h = "", head = (t, s) => '<h2 class="h" style="margin:0 0 8px;font-size:34px;font-weight:600">' + t + "</h2>" + (s ? '<p class="m" style="margin:0 0 24px;font-size:21px;line-height:1.45">' + s + "</p>" : "");
       if (sel === "start")
-        h = head("Open the app on", "Used every time Tivi starts. Pick Live TV or Last channel if you mostly watch live.") + START.map((s) => '<div class="opt' + (settings.startScreen === s[0] ? " on" : "") + '" data-f data-start="' + s[0] + '"><div class="o1">' + s[1] + '</div><div class="o2">' + s[2] + "</div></div>").join("");
+        h = head("Open the app on", "Used every time Tivi starts. Pick Live TV or Last channel if you mostly watch live.") + START.map((s) => '<div class="opt' + (settings.startScreen === s[0] ? " on" : "") + '" data-f data-start="' + s[0] + '"><div class="o1">' + s[1] + '</div><div class="o2">' + s[2] + "</div></div>").join("") + '<div class="eyebrow" style="margin:26px 0 12px">Unfinished film or series</div>' + optRow([[1, "Open it", "If it was the last thing you watched, Tivi opens Movies or Series on it"], [0, "Use the start screen", "Always open the screen above"]], "resumeVod", "47%") + autostartHtml();
       else if (sel === "sections")
         h = head("Menu sections", "Hide what you don\u2019t use. Hidden sections leave the menu, Home and Search. With Home hidden, Tivi opens on the first section shown.") + SECT.map((s) => '<div class="lrow" data-f data-sect="' + s[0] + '"><div class="fill t">' + s[1] + '</div><span class="tog' + (settings.sections[s[0]] ? " on" : "") + '"></span></div>').join("");
       else if (sel === "playlists")
@@ -6653,7 +6734,7 @@
         h = head("Language \xB7 Gjuha", "Menus and buttons in English or Albanian. Channel, film and programme names stay as your provider sends them.") + optRow(LANGS, "lang", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Text size</div>' + optRow(TXT, "textSize", "31%") + '<p class="m" style="margin:14px 0 0;font-size:19px">Makes channel names, lists, details and messages easier to read from the sofa.</p>';
       else if (sel === "saver") {
         let loc = ls.get("ssLoc", null), eb = (t) => '<div class="eyebrow" style="margin:22px 0 12px">' + t + "</div>";
-        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
+        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Brightness") + optRow(SS_BRIGHT, "ssBright", "23%") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + '<p class="m" style="font-size:19px;margin:10px 0 0">' + (settings.ssNight !== "off" ? "Between these hours it gets darker still, on top of the brightness above." : "Turn it on to make the screen darker at night by itself.") + "</p>" + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
       } else if (sel === "clock")
         h = head("Clock on screen", "Shows the time in a corner of the screen, over menus and while you watch.") + '<div class="eyebrow" style="margin:6px 0 14px">Show</div>' + optRow(CLK_SHOW, "clockShow", "31%") + '<div class="eyebrow" style="margin:26px 0 14px">Position</div>' + optRow(CLK_POS, "clockPos", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Style</div>' + optRow(CLK_STYLE, "clockStyle", "23%");
       else if (sel === "preview")
@@ -6712,10 +6793,20 @@
         }
       }
     }
+    function onBack() {
+      if (document.hidden || !root || sel !== "start" || !NATIVE()) return;
+      let f = nav.cur && nav.cur.getAttribute("data-act");
+      panel();
+      let el2 = f && root.querySelector('[data-act="' + f + '"]');
+      el2 && nav.focus(el2);
+    }
     return {
       sidebarKey: "settings",
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><h1 class="title" style="margin-bottom:34px">Settings</h1><div id="st-list" data-vlock data-zone data-scroll="y" data-pad="80" style="position:absolute;left:-12px;top:84px;width:724px;bottom:0;overflow:hidden;padding:12px 12px 40px"></div><div id="st-panel" data-vlock data-zone data-scroll="y" data-pad="40" style="position:absolute;left:750px;right:0;top:96px;bottom:40px;overflow:hidden;padding:8px"></div></div></div>', drawList(), panel(), nav.focus(el2.querySelector('[data-row="' + sel + '"]'));
+        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><h1 class="title" style="margin-bottom:34px">Settings</h1><div id="st-list" data-vlock data-zone data-scroll="y" data-pad="80" style="position:absolute;left:-12px;top:84px;width:724px;bottom:0;overflow:hidden;padding:12px 12px 40px"></div><div id="st-panel" data-vlock data-zone data-scroll="y" data-pad="40" style="position:absolute;left:750px;right:0;top:96px;bottom:40px;overflow:hidden;padding:8px"></div></div></div>', drawList(), panel(), nav.focus(el2.querySelector('[data-row="' + sel + '"]')), document.addEventListener("visibilitychange", onBack);
+      },
+      unmount() {
+        document.removeEventListener("visibilitychange", onBack);
       },
       onFocus(el2) {
         let r = el2.getAttribute("data-row");
@@ -6882,6 +6973,12 @@
           return root ? (panel(), drawList(), nav.focus(root.querySelector('[data-act="up-restart"]') || root.querySelector('[data-act="up-check"]'))) : void 0;
         }
         if (a === "up-restart") return restartNow();
+        if ((a === "auto-on" || a === "auto-off") && NATIVE())
+          return NATIVE().setAutostart(a === "auto-on"), panel(), drawList(), nav.focus(root.querySelector('[data-act="' + a + '"]'));
+        if (a === "auto-perm" && NATIVE()) {
+          NATIVE().openOverlaySettings() || toast("This TV has no setting for it, so Tivi can\u2019t open by itself here", "info", 6e3);
+          return;
+        }
         if (a === "cp-send") return sendFlow().then(() => nav.focus(root.querySelector('[data-act="cp-send"]')));
         if (a === "cp-get") return getFlow().then((ok) => {
           ok || nav.focus(root.querySelector('[data-act="cp-get"]'));
@@ -7338,7 +7435,8 @@
       this.goStart();
     },
     goStart() {
-      let ss = settings.startScreen, S = settings.sections, has = (k) => this.menuItems().some((m) => m[0] === k);
+      let ss = settings.startScreen, S = settings.sections, has = (k) => this.menuItems().some((m) => m[0] === k), r = resumeTarget();
+      if (r && has(r.screen)) return this.go(r.screen, { focusId: r.id }, { reset: !0 });
       if (ss === "lastChannel" && S.live) {
         let ch = cat.byId[state.lastChannel] || channelsIn(liveGroupsVisible()[0])[0];
         if (this.go("live", {}, { reset: !0 }), ch && player.mode === "live" && player.fastBoot) {
@@ -7545,7 +7643,7 @@
       snap = JSON.parse(localStorage.getItem("lumina.lastCh." + pl.id) || "null");
     } catch (e) {
     }
-    if (settings.startScreen === "lastChannel" && settings.sections.live && snap && snap.url && setTimeout(() => {
+    if (settings.startScreen === "lastChannel" && settings.sections.live && snap && snap.url && !lastWasVod() && setTimeout(() => {
       document.hidden || player.mode || (player.fastBoot = !0, player.playLive(snap, [snap], () => app.refresh()));
     }, 700), !await openPlaylist(pl)) return app.go("importing", { pl }, { reset: !0 });
     state.profiles && state.profiles.length > 1 && settings.startScreen !== "lastChannel" && settings.startScreen !== "live" && settings.startScreen !== "guide" ? app.go("profiles", { next: "start" }, { reset: !0 }) : app.goStart(), setInterval(checkReminders, 2e4), setTimeout(maybeRefresh, 8e3);
