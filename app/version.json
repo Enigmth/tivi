@@ -1,12 +1,12 @@
 {
- "version": "3.2.4",
- "notes": "Live channels and films reconnect by themselves when the stream drops, instead of stopping with an error. Films continue from the same minute.",
+ "version": "3.2.5",
+ "notes": "Tivi uses much less memory: the TV guide is read while it downloads instead of being kept whole. Tivi lets go of the TV's video player whenever you leave it, so other apps like YouTube can play. Settings, About shows the TV's memory.",
  "minShell": 1,
  "date": "2026-12-15",
  "js": {
   "file": "app.js",
-  "n": 508613,
-  "sum": "14800692"
+  "n": 517923,
+  "sum": "283299c7"
  },
  "css": {
   "file": "app.css",

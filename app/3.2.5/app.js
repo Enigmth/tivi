@@ -582,6 +582,11 @@
     "This stream could not be played": "Ky transmetim nuk mund t\xEB luhet",
     "Try another channel with CH \u25B2\u25BC, or press BACK.": "Provo nj\xEB kanal tjet\xEBr me CH \u25B2\u25BC, ose shtyp BACK.",
     "Press BACK to go back.": "Shtyp BACK p\xEBr t\u2019u kthyer.",
+    Memory: "Memoria",
+    "TV memory": "Memoria e televizorit",
+    "Tivi is using": "Tivi po p\xEBrdor",
+    Loaded: "T\xEB ngarkuara",
+    "Tivi keeps trying every 30 seconds. Press OK to try now.": "Tivi vazhdon t\xEB provoj\xEB \xE7do 30 sekonda. Shtyp OK p\xEBr t\xEB provuar tani.",
     "No other channels watched yet": "Ende nuk ke par\xEB kanale t\xEB tjera",
     "This channel has one audio track": "Ky kanal ka vet\xEBm nj\xEB z\xEB",
     "This video has one audio track": "Kjo video ka vet\xEBm nj\xEB z\xEB",
@@ -1221,7 +1226,21 @@
     "Open it": "Hape at\xEB",
     "If it was the last thing you watched, Tivi opens Movies or Series on it": "N\xEBse ishte gj\xEBja e fundit q\xEB pe, Tivi hap Filma ose Seriale te ai",
     "Use the start screen": "P\xEBrdor ekranin fillestar",
-    "Always open the screen above": "Hap gjithmon\xEB ekranin m\xEB lart"
+    "Always open the screen above": "Hap gjithmon\xEB ekranin m\xEB lart",
+    // 3.2.3: start with the TV (Android)
+    "When the TV turns on": "Kur ndizet TV-ja",
+    "Start Tivi": "Nis Tivi",
+    "Opens by itself when the TV turns on": "Hapet vet\xEB kur ndizet TV-ja",
+    "Don\u2019t start": "Mos e nis",
+    "Open Tivi yourself": "E hap Tivi vet\xEB",
+    "One more step on this Fire TV": "Edhe nj\xEB hap n\xEB k\xEBt\xEB Fire TV",
+    "One more step on this TV box": "Edhe nj\xEB hap n\xEB k\xEBt\xEB kuti TV",
+    "Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D. On Fire TV this can only be turned on from a computer, once:": "Android 10 e m\xEB i ri lejon nj\xEB aplikacion t\xEB hapet vet\xEB vet\xEBm kur ka lejen \u201CShfaq mbi aplikacionet e tjera\u201D. N\xEB Fire TV kjo ndizet vet\xEBm nga nj\xEB kompjuter, nj\xEB her\xEB:",
+    "Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D. Press the button to turn it on for Tivi. If the button does nothing, your TV doesn\u2019t allow it.": "Android 10 e m\xEB i ri lejon nj\xEB aplikacion t\xEB hapet vet\xEB vet\xEBm kur ka lejen \u201CShfaq mbi aplikacionet e tjera\u201D. Shtyp butonin p\xEBr ta ndezur p\xEBr Tivi. N\xEBse butoni nuk b\xEBn asgj\xEB, TV-ja jote nuk e lejon.",
+    "Allow \u201CDisplay over other apps\u201D": "Lejo \u201CShfaq mbi aplikacionet e tjera\u201D",
+    "Tivi opens a few seconds after the TV starts.": "Tivi hapet disa sekonda pasi ndizet TV-ja.",
+    "Tivi opens a few seconds after the TV starts, and comes back when the TV wakes up.": "Tivi hapet disa sekonda pasi ndizet TV-ja, dhe rikthehet kur TV-ja zgjohet.",
+    "This TV has no setting for it, so Tivi can\u2019t open by itself here": "Kjo TV nuk e ka k\xEBt\xEB cil\xEBsim, ndaj Tivi nuk mund t\xEB hapet vet\xEB k\xEBtu"
   }, PRE = [
     ["Added to ", "U shtua te "],
     ["Removed from ", "U hoq nga "],
@@ -1293,7 +1312,13 @@
     [/^(.+) subtitles · (\d+) downloads left today$/, "Titrat $1 \xB7 $2 shkarkime t\xEB mbetura sot"],
     [/^OpenSubtitles refused the API key or login \((.*)\)\. Check them in Settings → Subtitles\.$/, "OpenSubtitles nuk e pranoi \xE7el\xEBsin ose hyrjen ($1). Kontrolloji te Cil\xEBsimet \u2192 Titrat."],
     [/^You’ve used today’s OpenSubtitles downloads\. (.*)$/, "I ke p\xEBrdorur shkarkimet e sotme t\xEB OpenSubtitles. $1"],
-    [/^The stream (dropped|froze|stopped loading)\. Attempt (\d) of 6\.$/, (m, a, b) => "Transmetimi " + { dropped: "u nd\xEBrpre", froze: "ngriu", "stopped loading": "ndaloi s\xEB ngarkuari" }[a] + ". P\xEBrpjekja " + b + " nga 6."],
+    [/^The stream (dropped|froze|stopped loading)\. Attempt (\d+) of (\d+)\.$/, (m, a, b, c) => "Transmetimi " + { dropped: "u nd\xEBrpre", froze: "ngriu", "stopped loading": "ndaloi s\xEB ngarkuari" }[a] + ". P\xEBrpjekja " + b + " nga " + c + "."],
+    [/^([\d.,]+ MB) free of ([\d.,]+ MB)$/, "$1 t\xEB lira nga $2"],
+    [/^([\d.,]+ MB) \(it may use up to ([\d.,]+ MB)\)$/, "$1 (mund t\xEB p\xEBrdor\xEB deri n\xEB $2)"],
+    [/^([\d.,]+) channels · ([\d.,]+) movies · ([\d.,]+) series$/, "$1 kanale \xB7 $2 filma \xB7 $3 seriale"],
+    [/^([\d.,]+) programmes$/, "$1 emisione"],
+    [/^Tivi tried to reconnect (\d+) times\. Press OK to try again\.$/, "Tivi u p\xEBrpoq t\xEB rilidhet $1 her\xEB. Shtyp OK p\xEBr t\xEB provuar p\xEBrs\xEBri."],
+    [/^It did not start after (\d+) tries\. Press OK to try again\.$/, "Nuk nisi pas $1 p\xEBrpjekjesh. Shtyp OK p\xEBr t\xEB provuar p\xEBrs\xEBri."],
     [/^(\d+) of (\d+) shown · names, colours, icons$/, "$1 nga $2 t\xEB shfaqura \xB7 emra, ngjyra, ikona"],
     [/^(Cinema|Classic grid) · (light|full|no) animations$/, (m, a, b) => (a === "Cinema" ? "Kinema" : "Rrjet\xEB klasike") + " \xB7 " + { light: "animacione t\xEB lehta", full: "animacione t\xEB plota", no: "pa animacione" }[b]],
     [/^(.+) · copy to another TV or Fire Stick$/, (m, a) => (a === "USB stick" ? "USB" : a.replace(/^Last USB backup /, "Kopja e fundit n\xEB USB ")) + " \xB7 kopjo n\xEB nj\xEB TV tjet\xEBr ose Fire Stick"],
@@ -1342,6 +1367,7 @@
     return r === k ? t : lead + r + trail;
   }
   var FRAG = [
+    [/ · starts with the TV$/, " \xB7 niset me TV-n\xEB"],
     [/ · or an unfinished film or series$/, " \xB7 ose nj\xEB film a serial i pap\xEBrfunduar"],
     [/ · machine translated/g, " \xB7 p\xEBrkthim nga makina"],
     [/ · for the hard of hearing/g, " \xB7 p\xEBr ata q\xEB d\xEBgjojn\xEB pak"],
@@ -1424,6 +1450,73 @@
       return e.ctrlKey || e.metaKey || e.altKey ? !1 : e.keyCode === 8 ? (this.set(this.value.slice(0, -1)), !0) : e.key && e.key.length === 1 ? (this.set(this.value + e.key), !0) : !1;
     }
   };
+
+  // src/js/media.js
+  var live = [];
+  function track(el2) {
+    return el2 && live.indexOf(el2) < 0 && live.push(el2), el2;
+  }
+  function untrack(el2) {
+    let i2 = live.indexOf(el2);
+    i2 >= 0 && live.splice(i2, 1);
+  }
+  function parkMedia() {
+    live.forEach((el2) => {
+      if (el2._park) return;
+      let src = el2.getAttribute("src");
+      if (src) {
+        el2._park = { src, t: el2.currentTime || 0, play: !el2.paused, vol: el2.volume };
+        try {
+          el2.pause(), el2.removeAttribute("src"), el2.load();
+        } catch (e) {
+        }
+      }
+    }), closeTrailer();
+  }
+  function unparkMedia() {
+    live.forEach((el2) => {
+      let p = el2._park;
+      if (p) {
+        el2._park = null;
+        try {
+          if (el2.src = p.src, p.t && (el2.currentTime = p.t), el2.volume = p.vol, p.play) {
+            let r = el2.play();
+            r && r.catch && r.catch(() => {
+            });
+          }
+        } catch (e) {
+        }
+      }
+    });
+  }
+  function releaseAll() {
+    parkMedia();
+    try {
+      let av = window.webapis && window.webapis.avplay;
+      if (av) {
+        try {
+          av.stop();
+        } catch (e) {
+        }
+        try {
+          av.close();
+        } catch (e) {
+        }
+      }
+    } catch (e) {
+    }
+  }
+  var trailerClose = null;
+  function onTrailer(close) {
+    trailerClose = close;
+  }
+  function closeTrailer() {
+    let f = trailerClose;
+    if (trailerClose = null, f) try {
+      f();
+    } catch (e) {
+    }
+  }
 
   // src/js/ui.js
   var KEYCOL = { red: "#E5484D", green: "#30A46C", yellow: "#F5D90A", blue: "#3E63DD" };
@@ -1529,12 +1622,16 @@
   }
   function playTrailer(id) {
     let d = document.createElement("div");
-    d.id = "trailer", d.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe><div class="tr-hint">BACK to close</div>', $("#root").appendChild(d), nav.pushLayer(d, {
+    d.id = "trailer", d.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe><div class="tr-hint">BACK to close</div>', $("#root").appendChild(d);
+    let close = () => {
+      onTrailer(null), nav.top() && nav.top().el === d && nav.popLayer(), d.remove();
+    };
+    onTrailer(close), nav.pushLayer(d, {
       onBack() {
-        nav.popLayer(), d.remove();
+        close();
       },
       onKey(a) {
-        return a === "stop" && (nav.popLayer(), d.remove()), !0;
+        return a === "stop" && close(), !0;
       }
     }), nav.cur = null;
   }
@@ -2036,10 +2133,11 @@
     let a = parseAttrs(first);
     return (a["url-tvg"] || a["x-tvg-url"] || a["tvg-url"] || "").split(",")[0].trim();
   }
+  var own = (s) => s && s.length > 12 ? (" " + s).slice(1) : s;
   async function parseM3U(text, onProgress) {
     if (text.charCodeAt(0) === 65279 && (text = text.slice(1)), text.indexOf("#EXTM3U") < 0 && text.indexOf("#EXTINF") < 0)
       throw new Error("This link did not return an M3U playlist. Check the link and try again.");
-    let lines = text.split(/\r?\n/), out = { epgUrl: sniffEpgUrl(text), live: [], movies: [], series: [], groups: { live: [], movies: [], series: [] } }, seenGroup = { live: {}, movies: {}, series: {} }, showMap = {}, seenIds = {}, cur2 = null, extgrp = "", N = lines.length;
+    let lines = text.split(/\r?\n/), out = { epgUrl: sniffEpgUrl(text), live: [], movies: [], series: [], groups: { live: [], movies: [], series: [] } }, seenGroup = { live: {}, movies: {}, series: {} }, showMap = {}, seenIds = {}, cur2 = null, extgrp = "", G = {}, N = lines.length;
     for (let i2 = 0; i2 < N; i2++) {
       i2 % 5e3 === 0 && onProgress && (onProgress(i2 / N), await new Promise((r) => setTimeout(r, 0)));
       let line = lines[i2].trim();
@@ -2049,9 +2147,9 @@
         continue;
       }
       cur2 || (cur2 = { attrs: {}, name: line.split("/").pop() });
-      let a = cur2.attrs, url = line, rawName = cur2.name || a["tvg-name"] || url.split("/").pop(), group = (a["group-title"] || extgrp || "Other").trim() || "Other", logo = a["tvg-logo"] || a.logo || "", kind = classify(url, group, rawName), id = hash(url);
+      let a = cur2.attrs, url = own(line), rawName = own(cur2.name || a["tvg-name"] || url.split("/").pop()), g0 = (a["group-title"] || extgrp || "Other").trim() || "Other", group = G[g0] || (G[g0] = own(g0)), logo = own(a["tvg-logo"] || a.logo || ""), kind = classify(url, group, rawName), id = hash(url);
       if (seenIds[id] && (id = id + "_" + i2), seenIds[id] = 1, kind === "live")
-        out.live.push({ id, name: rawName, logo, group, url, epgId: a["tvg-id"] || "", tvgName: a["tvg-name"] || "", catchup: +(a["catchup-days"] || a["tvg-rec"] || 0) || 0 }), seenGroup.live[group] || (seenGroup.live[group] = 1, out.groups.live.push(group));
+        out.live.push({ id, name: rawName, logo, group, url, epgId: own(a["tvg-id"] || ""), tvgName: own(a["tvg-name"] || ""), catchup: +(a["catchup-days"] || a["tvg-rec"] || 0) || 0 }), seenGroup.live[group] || (seenGroup.live[group] = 1, out.groups.live.push(group));
       else if (kind === "movie") {
         let ym = rawName.match(YEAR_RE), title = cleanName(ym ? rawName.slice(0, ym.index) : rawName).replace(/[\s\-|]+$/, "");
         out.movies.push({ id, name: title || rawName, year: ym ? +ym[1] : 0, logo, group, url, n: out.movies.length }), seenGroup.movies[group] || (seenGroup.movies[group] = 1, out.groups.movies.push(group));
@@ -2314,6 +2412,11 @@
   function liveParts(url) {
     let m = /^(https?:\/\/[^\/?#]+)\/(?:live\/)?([^\/]+)\/([^\/]+)\/(\d+)(?:\.\w+)?(?:\?.*)?$/.exec(url || "");
     return m ? { server: m[1], user: m[2], pass: m[3], id: m[4] } : null;
+  }
+  function liveHls(url) {
+    if (/\.m3u8(\?|$)/i.test(url || "")) return null;
+    let p = liveParts(url);
+    return p ? p.server + "/live/" + p.user + "/" + p.pass + "/" + p.id + ".m3u8" : null;
   }
   function canCatchup(ch) {
     return !!(ch && ch.catchup > 0 && liveParts(ch.url));
@@ -2605,6 +2708,52 @@
     var l = d.length;
     return (d[l - 4] | d[l - 3] << 8 | d[l - 2] << 16 | d[l - 1] << 24) >>> 0;
   };
+  var Inflate = /* @__PURE__ */ (function() {
+    function Inflate2(opts, cb) {
+      typeof opts == "function" && (cb = opts, opts = {}), this.ondata = cb;
+      var dict = opts && opts.dictionary && opts.dictionary.subarray(-32768);
+      this.s = { i: 0, b: dict ? dict.length : 0 }, this.o = new u8(32768), this.p = new u8(0), dict && this.o.set(dict);
+    }
+    return Inflate2.prototype.e = function(c) {
+      if (this.ondata || err(5), this.d && err(4), !this.p.length)
+        this.p = c;
+      else if (c.length) {
+        var n = new u8(this.p.length + c.length);
+        n.set(this.p), n.set(c, this.p.length), this.p = n;
+      }
+    }, Inflate2.prototype.c = function(final) {
+      this.s.i = +(this.d = final || !1);
+      var bts = this.s.b, dt = inflt(this.p, this.s, this.o);
+      if (this.ondata(slc(dt, bts, this.s.b), this.d), this.o = new u8(dt.buffer, dt.byteOffset), this.s.b > 262144) {
+        var w = this.o.subarray(this.s.b - 32768, this.s.b);
+        this.o.length > 1048575 && (this.o = new u8(524288)), this.o.set(w), this.s.b = 32768;
+      }
+      this.p = slc(this.p, this.s.p / 8 | 0), this.s.p &= 7;
+    }, Inflate2.prototype.push = function(chunk, final) {
+      this.e(chunk), this.c(final);
+    }, Inflate2;
+  })();
+  var Gunzip = /* @__PURE__ */ (function() {
+    function Gunzip2(opts, cb) {
+      this.v = 1, this.r = 0, Inflate.call(this, opts, cb);
+    }
+    return Gunzip2.prototype.push = function(chunk, final) {
+      for (; ; ) {
+        if (Inflate.prototype.e.call(this, chunk), this.r += chunk.length, this.v) {
+          var p = this.p.subarray(this.v - 1), s = p.length > 3 ? gzs(p) : 4;
+          if (s > p.length) {
+            if (!final)
+              return;
+          } else this.v > 1 && this.onmember && this.onmember(this.r - p.length);
+          this.p = p.subarray(s), this.v = 0;
+        }
+        if (Inflate.prototype.c.call(this, 0), !this.s.f || this.s.l)
+          break;
+        this.v = shft(this.s.p) + 9, this.s = { i: 0 }, this.o = new u8(0), chunk = new u8(0);
+      }
+      final && Inflate.prototype.c.call(this, final);
+    }, Gunzip2;
+  })();
   function gunzipSync(data, opts) {
     var st = gzs(data), sc = data.length - st - 8, su = gzl(data);
     return (sc < 0 || su > sc * 1032) && err(6, "invalid gzip data"), inflt(data.subarray(st, -8), { i: 2 }, opts && opts.out || new u8(su), opts && opts.dictionary);
@@ -2638,49 +2787,94 @@
     }
     return t;
   }
-  async function loadEpg(url, live, onProgress) {
+  async function loadEpg(url, live2, onProgress) {
+    if (window.fetch && window.ReadableStream && window.TextDecoder) {
+      let got = 0;
+      try {
+        return await streamEpg(url, live2, onProgress, (n) => got = n);
+      } catch (e) {
+        if (got) throw e;
+      }
+    }
     let buf = await fetchText(url, { binary: !0, timeout: 3e5, onProgress: (l, t) => onProgress && onProgress(t ? l / t * 0.5 : 0.25) }), bytes = new Uint8Array(buf);
     bytes[0] === 31 && bytes[1] === 139 && (bytes = gunzipSync(bytes));
     let text = new TextDecoder("utf-8").decode(bytes);
-    if (text.indexOf("<tv") < 0) throw new Error("The guide link did not return XMLTV data.");
-    return parseXmltv(text, live, onProgress);
+    if (bytes = null, text.indexOf("<tv") < 0) throw new Error("The guide link did not return XMLTV data.");
+    let P2 = xmltvParser(live2);
+    return await P2.push(text, (f) => onProgress && onProgress(0.5 + f * 0.5)), onProgress && onProgress(1), P2.end();
   }
-  async function parseXmltv(text, live, onProgress) {
+  async function streamEpg(url, live2, onProgress, onBytes) {
+    let ctl = window.AbortController ? new AbortController() : null, timer2 = setTimeout(() => ctl && ctl.abort(), 3e5);
+    try {
+      let r = await fetch(url, ctl ? { signal: ctl.signal } : {});
+      if (!r.ok) throw Object.assign(new Error("The server answered " + r.status + (r.statusText ? " " + r.statusText : "")), { http: !0 });
+      let total = +r.headers.get("content-length") || 0, reader = r.body.getReader(), P2 = xmltvParser(live2), dec = new TextDecoder("utf-8"), seen3 = 0, gz = null, first = !0, isXml = !1, pending = Promise.resolve(), feed = (txt) => {
+        !isXml && txt.indexOf("<tv") >= 0 && (isXml = !0), pending = pending.then(() => P2.push(txt));
+      };
+      for (; ; ) {
+        let x2 = await reader.read();
+        if (x2.done) break;
+        let u82 = x2.value;
+        seen3 += u82.length, onBytes(seen3), first && (first = !1, u82[0] === 31 && u82[1] === 139 && (gz = new Gunzip((d, fin) => feed(dec.decode(d, { stream: !fin }))))), gz ? gz.push(u82, !1) : feed(dec.decode(u82, { stream: !0 })), await pending, onProgress && onProgress(total ? Math.min(0.98, seen3 / total) : 0.5);
+      }
+      if (gz ? gz.push(new Uint8Array(0), !0) : feed(dec.decode()), await pending, !isXml) throw new Error("The guide link did not return XMLTV data.");
+      return onProgress && onProgress(1), P2.end();
+    } catch (e) {
+      throw e && e.http && onBytes(1), e;
+    } finally {
+      clearTimeout(timer2);
+    }
+  }
+  function own2(s) {
+    return s.length > 12 ? (" " + s).slice(1) : s;
+  }
+  function xmltvParser(live2) {
     let byId = {}, byName = {};
-    for (let i2 = 0; i2 < live.length; i2++) {
-      let c = live[i2];
+    for (let i2 = 0; i2 < live2.length; i2++) {
+      let c = live2[i2];
       c.epgId && (byId[c.epgId.toLowerCase()] = byId[c.epgId.toLowerCase()] || []).push(c.id);
       let n = norm(c.tvgName || c.name);
       n && (byName[n] = byName[n] || []).push(c.id);
     }
-    let target = {}, chRe = /<channel\b([^>]*)>([\s\S]*?)<\/channel>/g, m;
-    for (; m = chRe.exec(text); ) {
-      let xid = attr(m[1], "id");
-      if (!xid) continue;
+    let target = {}, map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, rest = "", count = 0;
+    function channel(head, body) {
+      let xid = attr(head, "id");
+      if (!xid) return;
       let ids = byId[xid.toLowerCase()];
       if (!ids) {
         let dn = /<display-name[^>]*>([\s\S]*?)<\/display-name>/g, d;
-        for (; !ids && (d = dn.exec(m[2])); ) ids = byName[norm(xmlDecode(d[1]))];
+        for (; !ids && (d = dn.exec(body)); ) ids = byName[norm(xmlDecode(d[1]))];
       }
       ids || (ids = byName[norm(xid.replace(/\.[a-z]{2,3}$/i, ""))]), ids && (target[xid] = ids);
     }
-    let map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, prRe = /<programme\b([^>]*)>([\s\S]*?)<\/programme>/g, count = 0, len = text.length;
-    for (; m = prRe.exec(text); ) {
-      ++count % 2e4 === 0 && (onProgress && onProgress(0.5 + m.index / len * 0.5), await new Promise((r) => setTimeout(r, 0)));
-      let a = m[1], xid = attr(a, "channel"), ids = target[xid];
+    function programme(a, body) {
+      let xid = attr(a, "channel"), ids = target[xid];
       if (!ids) {
-        if (ids = byId[xid.toLowerCase()], !ids) continue;
+        if (ids = byId[xid.toLowerCase()], !ids) return;
         target[xid] = ids;
       }
       let start = xmltvTime(attr(a, "start")), stop2 = xmltvTime(attr(a, "stop")) || start + 18e5;
-      if (stop2 < from || start > to) continue;
-      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(m[2]), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(m[2]), prog = [start, stop2, t ? xmlDecode(t[1]) : "", d ? xmlDecode(d[1]).slice(0, 400) : ""];
+      if (stop2 < from || start > to) return;
+      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(body), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(body), prog = [start, stop2, t ? own2(xmlDecode(t[1])) : "", d ? own2(xmlDecode(d[1]).slice(0, 400)) : ""];
       for (let i2 = 0; i2 < ids.length; i2++) (map[ids[i2]] = map[ids[i2]] || []).push(prog);
     }
-    let matched = 0;
-    for (let k in map)
-      map[k].sort((x2, y) => x2[0] - y[0]), matched++;
-    return onProgress && onProgress(1), { updated: now, matched, map };
+    return {
+      // onFrac(0..1) reports progress through this piece (used when the whole file comes at once).
+      async push(txt, onFrac) {
+        let s = rest ? rest + txt : txt, re = /<(channel|programme)\b([^>]*)>([\s\S]*?)<\/\1>/g, m, end = 0;
+        for (; m = re.exec(s); )
+          m[1] === "channel" ? channel(m[2], m[3]) : programme(m[2], m[3]), end = re.lastIndex, ++count % 2e4 === 0 && (onFrac && onFrac(m.index / s.length), await new Promise((r) => setTimeout(r, 0)));
+        let tail = s.slice(end), k = Math.max(tail.lastIndexOf("<channel"), tail.lastIndexOf("<programme"));
+        rest = k >= 0 ? tail.slice(k) : tail.slice(-12);
+      },
+      end() {
+        rest = "";
+        let matched = 0;
+        for (let k in map)
+          map[k].sort((x2, y) => x2[0] - y[0]), matched++;
+        return { updated: now, matched, map };
+      }
+    };
   }
   function progsFor(epg, chId) {
     return epg && epg.map && epg.map[chId] || null;
@@ -3466,7 +3660,7 @@
     if (!kind || kind === "off") return null;
     let target = VOL[vol || settings.ssSoundVol] || 0.7, src = "sounds/" + kind + ".mp3", a = [new Audio(src), new Audio(src)], cur2 = 0, dead = !1, master = 0;
     a.forEach((x2) => {
-      x2.preload = "auto", x2.volume = 0, x2.loop = !1;
+      x2.preload = "auto", x2.volume = 0, x2.loop = !1, track(x2);
     });
     function play(x2) {
       x2.currentTime = 0;
@@ -3496,7 +3690,7 @@
       kind,
       stop() {
         if (dead) return;
-        dead = !0, clearInterval(t);
+        dead = !0, clearInterval(t), a.forEach(untrack);
         let v = 1, f = setInterval(() => {
           v -= 0.15, a.forEach((x2) => {
             try {
@@ -3570,6 +3764,7 @@
     };
   }
   function videoScene(box, kind, opts) {
+    if (window.webapis && window.webapis.avplay) return loopScene(box, kind, opts);
     box.innerHTML = '<div class="ss-vid"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div class="ss-vid-shade"></div></div>';
     let v = box.querySelectorAll("video"), src = "video/" + kind + ".mp4", cur2 = 0, dead = !1, fb = null, FADE2 = 0.3;
     function start(x2) {
@@ -3579,8 +3774,8 @@
       });
     }
     v.forEach((x2, i2) => {
-      x2.src = src, x2.style.opacity = i2 ? 0 : 1, x2.addEventListener("error", () => {
-        dead || fb || kind === "fire" && (fb = fireplace(box, opts));
+      track(x2), x2.src = src, x2.style.opacity = i2 ? 0 : 1, x2.addEventListener("error", () => {
+        dead || fb || !x2.getAttribute("src") || kind === "fire" && (fb = fireplace(box, opts));
       });
     }), start(v[0]);
     let t = setInterval(() => {
@@ -3596,11 +3791,33 @@
     return {
       destroy() {
         dead = !0, clearInterval(t), v.forEach((x2) => {
+          untrack(x2);
           try {
             x2.pause(), x2.removeAttribute("src"), x2.load();
           } catch (e) {
           }
         }), snd && snd.stop(), fb && fb.destroy();
+      }
+    };
+  }
+  function loopScene(box, kind, opts) {
+    box.innerHTML = '<div class="ss-vid"><video muted playsinline loop preload="auto"></video><div class="ss-vid-shade"></div></div>';
+    let x2 = track(box.querySelector("video")), dead = !1, fb = null;
+    x2.addEventListener("error", () => {
+      dead || fb || !x2.getAttribute("src") || kind === "fire" && (fb = fireplace(box, opts));
+    }), x2.src = "video/" + kind + ".mp4";
+    let p = x2.play();
+    p && p.catch && p.catch(() => {
+    });
+    let snd = opts && opts.sound && (!settings.ssSound || settings.ssSound === "off") ? startSound(kind === "rain" ? "rain" : "fire") : null;
+    return {
+      destroy() {
+        dead = !0, untrack(x2);
+        try {
+          x2.pause(), x2.removeAttribute("src"), x2.load();
+        } catch (e) {
+        }
+        snd && snd.stop(), fb && fb.destroy();
       }
     };
   }
@@ -4187,7 +4404,9 @@
     };
     add(withHost(ch.url));
     let o = originOf(ch.url);
-    return servers().indexOf(o) >= 0 && servers().forEach((h) => add(h + ch.url.slice(o.length))), variantsOf(ch).forEach((v) => add(withHost(v.url))), out.slice(0, 8);
+    servers().indexOf(o) >= 0 && servers().forEach((h2) => add(h2 + ch.url.slice(o.length))), variantsOf(ch).forEach((v) => add(withHost(v.url)));
+    let h = liveHls(first), res = out.slice(0, 8);
+    return h && res.indexOf(h) < 0 && res.push(h), res;
   }
   function rememberBackup(ch, url) {
     let pl = cat.pl, o = originOf(url);
@@ -4195,6 +4414,7 @@
     let v = variantsOf(ch).filter((x2) => withHost(x2.url) === url)[0];
     state.chSub = state.chSub || {}, v ? state.chSub[ch.id] = v.id : delete state.chSub[ch.id], saveState();
   }
+  var RETRY_WAIT = [0, 2e3, 3e3, 5e3, 8e3, 12e3, 15e3, 2e4, 3e4, 3e4], SLOW_TRIES = 20;
   function niceErr(v) {
     let s = String(v || "").replace(/^\w*Error:\s*/, "");
     return /CONNECTION|NETWORK|TIMEOUT/i.test(s) ? "The connection to the stream was lost" : /UNSUPPORTED|NOT_SUPPORTED/i.test(s) ? "This TV can\u2019t play this stream format" : /UNKNOWN_ERROR_EVENT_FROM_PLAYER|PLAYER_ERROR/i.test(s) ? "The stream stopped sending video (" + s + ")" : s || "Unknown error";
@@ -4484,7 +4704,21 @@
     // ---- live preview inside the Live TV screen ----
     preview(ch, rect) {
       let b = backend();
-      this.stopTimers(), !(this.mode === "live" || this.mode === "vod") && (b.setRect(rect), this.mode = "preview", !(this.url === urlFor(ch) && this.cur === ch) && (this.cur = ch, this.url = urlFor(ch), this.err = null, b.open(this.url, 0, (t, v) => this._ev(t, v))));
+      this.stopTimers(), !(this.mode === "live" || this.mode === "vod") && (b.setRect(rect), this.mode = "preview", !(this.url === urlFor(ch) && this.cur === ch) && (this.cur = ch, this.url = urlFor(ch), this.err = null, this.newWatch(), b.open(this.url, 0, (t, v) => this._ev(t, v))));
+    },
+    _be() {
+      return backend();
+    },
+    // for tests
+    // A new channel or film was picked: forget how the last one went.
+    newWatch() {
+      this.okRun = !1, this.slow = 0, this.slowOpen = !1, this.gaveUp = !1, this.retries = 0, this.earlyAt = null, clearTimeout(this.slowT);
+    },
+    // The player said a film ended, but it stopped well before its end (the connection closed).
+    // The same early end three times in a row is taken as the real end of the file.
+    endedEarly() {
+      let d = backend().duration || this.dur, t = this.t || 0;
+      return d > 0 && t > 0 && d - t > 90 ? (this.earlyN = this.earlyAt != null && Math.abs(t - this.earlyAt) < 60 ? (this.earlyN || 0) + 1 : 1, this.earlyAt = t, this.earlyN <= 3) : !1;
     },
     stopPreview() {
       this.mode === "preview" && this.close(!0);
@@ -4493,15 +4727,15 @@
     playLive(ch, list, onClose2, listName) {
       let b = backend();
       listName ? this.listName = listName : (!list || list !== this.list) && (this.listName = list && list.length && list[0] && list.every((c) => c.group === list[0].group) ? list[0].group : "Channels"), this.list = list && list.length ? list : [ch], this.zapList = null, this.ctl = !1, this.scrubCancel(), this.zapOpen = !1, this.zapFolders = !1, ui().classList.remove("zapping"), this.onClose = onClose2 || null;
-      let same = this.mode === "preview" && this.url === urlFor(ch);
-      this.cands = null, this.mode = "live", markWatching("live"), this.cur = ch, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), !same && !(this.mode === "live" && this.fastBoot && this.url === urlFor(ch)) && (this.url = urlFor(ch), b.open(this.url, 0, (t, v) => this._ev(t, v))), this.fastBoot = !1, this.lastOpen = Date.now(), noteChannelWatched(ch.id), this.retries = 0, this.playingSince = same ? Date.now() : 0, this.startWatch(), this.renderLive(), this.showBanner();
+      let same = this.mode === "preview" && this.url === urlFor(ch), cont = same || this.mode === "live" && this.fastBoot && this.url === urlFor(ch);
+      this.cands = null, this.mode = "live", markWatching("live"), this.cur = ch, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), cont || (this.url = urlFor(ch), this.newWatch(), b.open(this.url, 0, (t, v) => this._ev(t, v))), this.fastBoot = !1, this.lastOpen = Date.now(), noteChannelWatched(ch.id), this.retries = 0, this.playingSince = cont ? this.playingSince || (same ? Date.now() : 0) : 0, this.startWatch(), this.renderLive(), this.showBanner();
     },
     zap(delta) {
       let i2 = this.list.indexOf(this.cur), n = this.list[(i2 + delta + this.list.length) % this.list.length];
       n && this.switchTo(n);
     },
     switchTo(ch) {
-      this.livePaused && (this.livePaused = null, this.pauseBadge(!1)), this.prevCh = this.cur, this.cur = ch, backend().pic = this.picMode(), this.url = urlFor(ch), this.cands = null, this.err = null, clearTimeout(this.reconT), this.reconT = void 0, this.retries = 0, this.playingSince = 0, this.gaveUp = !1, clearTimeout(this.zapOpenT);
+      this.livePaused && (this.livePaused = null, this.pauseBadge(!1)), this.prevCh = this.cur, this.cur = ch, backend().pic = this.picMode(), this.url = urlFor(ch), this.cands = null, this.err = null, clearTimeout(this.reconT), this.reconT = void 0, this.newWatch(), this.playingSince = 0, clearTimeout(this.zapOpenT);
       let now = Date.now();
       now - (this.lastOpen || 0) < 700 ? (backend().close(), spin(!0), this.zapOpenT = setTimeout(() => {
         this.cur === ch && this.mode === "live" && (this.lastOpen = Date.now(), backend().open(this.url, 0, (t, v) => this._ev(t, v)));
@@ -4520,7 +4754,7 @@
     resume() {
       let s = this.suspended;
       this.suspended = null, !(!s || !this.mode || !this.url) && setTimeout(() => {
-        !this.mode || !this.url || (this.playingSince = 0, this.retries = 0, this.gaveUp = !1, backend().open(this.url, s.mode === "vod" ? s.t : 0, (t, v) => this._ev(t, v)), this.mode === "vod" && (this.saveT = setInterval(() => this.saveProgress(), 1e4)), this.startWatch());
+        !this.mode || !this.url || (this.playingSince = 0, this.retries = 0, this.gaveUp = !1, this.slow = 0, this.slowOpen = !1, clearTimeout(this.slowT), backend().open(this.url, s.mode === "vod" ? s.t : 0, (t, v) => this._ev(t, v)), this.mode === "vod" && (this.saveT = setInterval(() => this.saveProgress(), 1e4)), this.startWatch());
       }, 600);
     },
     // ---- movies / episodes ----
@@ -4529,7 +4763,7 @@
       let b = backend();
       this.mode === "preview" && this.close(!0), this.mode = "vod", this.cur = o, (o.kind === "movie" || o.kind === "ep") && markWatching("vod"), this.onClose = onClose2 || null;
       let id = o.kind === "ep" ? o.ep.id : o.item.id, p = getProgress(id), start = o.start != null ? o.start : p && !p.done ? p.pos : 0;
-      this.url = o.kind === "ep" ? o.ep.url : o.item.url, this.dur = p && p.dur ? p.dur : 0, this.t = start, this.seekTarget = null, this.err = null, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), this.renderVod(), this.retries = 0, this.playingSince = 0, b.open(this.url, start, (t, v) => this._ev(t, v)), this.showControls(), this.saveT = setInterval(() => this.saveProgress(), 1e4), this.startWatch(), this.extOff(), (o.kind === "movie" || o.kind === "ep") && this.extAuto(o);
+      this.url = o.kind === "ep" ? o.ep.url : o.item.url, this.dur = p && p.dur ? p.dur : 0, this.t = start, this.seekTarget = null, this.err = null, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), this.renderVod(), this.newWatch(), this.playingSince = 0, b.open(this.url, start, (t, v) => this._ev(t, v)), this.showControls(), this.saveT = setInterval(() => this.saveProgress(), 1e4), this.startWatch(), this.extOff(), (o.kind === "movie" || o.kind === "ep") && this.extAuto(o);
     },
     // ---- Online subtitles (OpenSubtitles), drawn by Tivi over the picture ----
     extOn(sub) {
@@ -4613,33 +4847,62 @@
       }
     },
     stopTimers() {
-      clearInterval(this.wdT), clearTimeout(this.reconT), this.reconT = void 0, clearInterval(this.saveT), clearTimeout(this.hideT), clearTimeout(this.numT), clearTimeout(this.seekT), clearInterval(this.upT), clearInterval(this.clockT);
+      clearInterval(this.wdT), clearTimeout(this.reconT), this.reconT = void 0, clearTimeout(this.slowT), clearInterval(this.saveT), clearTimeout(this.hideT), clearTimeout(this.numT), clearTimeout(this.seekT), clearInterval(this.upT), clearInterval(this.clockT);
     },
-    // ---- auto-reconnect: a live channel that errors, ends or freezes is reopened ----
+    // ---- auto-reconnect: a channel or film that errors, ends early or freezes is reopened ----
+    // (films and catch-up continue from the same moment)
     startWatch() {
       clearInterval(this.wdT), this.lastTick = Date.now(), this.bufSince = 0, this.wdT = setInterval(() => {
-        if (this.mode !== "live" && this.mode !== "vod" || this.suspended || this.reconT || this.livePaused) return;
+        if (this.mode !== "live" && this.mode !== "vod" || this.suspended || this.reconT || this.livePaused || this.gaveUp && !this.slowOpen) return;
         if (this.mode === "vod" && backend().paused) return this.lastTick = Date.now();
         let now = Date.now(), frozen = this.playingSince && now - this.lastTick > 15e3, stuck = this.bufSince && now - this.bufSince > 2e4;
         (frozen || stuck) && this.reconnect(frozen ? "frozen" : "buffering");
       }, 4e3);
     },
+    // Where a film should continue from: the last moment it showed, not the player's (reset) clock.
+    resumeAt() {
+      if (this.mode !== "vod") return 0;
+      let t = this.t || backend().time || 0;
+      return t > 5 ? t : 0;
+    },
     reconnect(why) {
       if (!this.url || this.mode !== "live" && this.mode !== "vod") return;
-      if (this.playingSince && Date.now() - this.playingSince > 6e4 && (this.retries = 0), this.retries = (this.retries || 0) + 1, this.retries > 6) {
-        this.showMsg("This stream keeps dropping", "Tivi tried to reconnect " + (this.retries - 1) + " times. Try another channel, or press OK to try again."), this.gaveUp = !0;
-        return;
-      }
-      let wait = [0, 1e3, 2e3, 4e3, 8e3, 15e3, 2e4][this.retries] || 2e4;
-      this.playingSince = 0, this.bufSince = 0;
-      let m = $(".pl-msg", ui());
-      m && !m.classList.contains("recon") && (m.remove(), m = null), m || (m = document.createElement("div"), m.className = "pl-msg recon", ui().appendChild(m)), m.innerHTML = '<div class="h" style="font-size:28px;font-weight:700">Reconnecting\u2026</div><div class="m" style="font-size:20px;margin-top:6px">The stream ' + (why === "frozen" ? "froze" : why === "buffering" ? "stopped loading" : "dropped") + ". Attempt " + this.retries + " of 6.</div>", clearTimeout(this.reconT);
-      let mode = this.mode, cur2 = this.cur, at = mode === "vod" ? backend().time || this.t : 0;
+      this.playingSince && Date.now() - this.playingSince > 6e4 && (this.retries = 0, this.slow = 0), this.retries = (this.retries || 0) + 1;
+      let at = this.resumeAt(), max2 = this.okRun ? RETRY_WAIT.length : 4;
+      if (this.playingSince = 0, this.bufSince = 0, this.slowOpen = !1, this.retries > max2) return this.giveUp(at);
+      let wait = RETRY_WAIT[this.retries - 1], m = $(".pl-msg", ui());
+      m && !m.classList.contains("recon") && (m.remove(), m = null), m || (m = document.createElement("div"), m.className = "pl-msg recon", ui().appendChild(m)), m.innerHTML = '<div class="h">Reconnecting\u2026</div><div class="m">The stream ' + (why === "frozen" ? "froze" : why === "buffering" ? "stopped loading" : "dropped") + ". Attempt " + this.retries + " of " + max2 + ".</div>", spin(!0), clearTimeout(this.reconT);
+      let mode = this.mode, cur2 = this.cur;
       mode === "live" && cur2 && (this.cands || (this.cands = backupUrls(cur2, this.url)), this.retries >= 2 && this.cands.length > 1 && (this.url = this.cands[(this.retries - 1) % this.cands.length]));
       let url = this.url;
-      this.reconT = setTimeout(() => {
-        this.reconT = null, !(this.url !== url || this.mode !== mode) && (this.lastTick = Date.now(), backend().open(url, at, (t, v) => this._ev(t, v)));
+      wait && backend().close(), this.reconT = setTimeout(() => {
+        this.reconT = null, !(this.url !== url || this.mode !== mode || this.suspended) && (this.lastTick = Date.now(), backend().open(url, at, (t, v) => this._ev(t, v)));
       }, wait);
+    },
+    // Quick tries are used up. A stream that was playing keeps being tried every 30 s for 10 minutes.
+    giveUp(at) {
+      clearTimeout(this.slowT), spin(!1), backend().close();
+      let tries = this.retries - 1;
+      if (this.retries = RETRY_WAIT.length, !this.okRun) {
+        this.showMsg("This stream could not be played", "It did not start after " + tries + " tries. Press OK to try again."), this.gaveUp = !0;
+        return;
+      }
+      if (this.okRun && (this.slow || 0) < SLOW_TRIES) {
+        this.showMsg("This stream keeps dropping", "Tivi keeps trying every 30 seconds. Press OK to try now."), this.gaveUp = !0;
+        let url0 = this.url, mode = this.mode;
+        this.slowT = setTimeout(() => {
+          if (!this.gaveUp || this.url !== url0 || this.mode !== mode || this.suspended) return;
+          this.slow = (this.slow || 0) + 1, mode === "live" && this.cands && this.cands.length > 1 && (this.url = this.cands[this.slow % this.cands.length]);
+          let url = this.url;
+          this.slowOpen = !0, this.lastTick = Date.now(), spin(!0), backend().open(url, at, (t, v) => this._ev(t, v));
+        }, 3e4);
+        return;
+      }
+      this.showMsg("This stream keeps dropping", "Tivi tried to reconnect " + (tries + (this.slow || 0)) + " times. Press OK to try again."), this.gaveUp = !0;
+    },
+    // OK on the message: try again now, with a fresh set of quick tries.
+    retryNow() {
+      clearTimeout(this.slowT), this.gaveUp = !1, this.retries = 0, this.slow = 0, this.reconnect("error");
     },
     _ev(type, v) {
       if (type === "buffering") {
@@ -4653,7 +4916,7 @@
           let box = $("#live-prev-msg");
           box && (box.textContent = "");
         }
-        this.playingSince = Date.now(), this.played = this.url, this.playedCh = this.cur, this.mode === "live" && this.cur && this.cands && this.url !== this.cands[0] && rememberBackup(this.cur, this.url), this.lastTick = Date.now(), this.bufSince = 0;
+        this.playingSince = Date.now(), this.okRun = !0, this.slowOpen = !1, clearTimeout(this.slowT), this.mode === "live" && this.cur && this.cands && this.url !== this.cands[0] && this.url !== liveHls(this.cands[0]) && rememberBackup(this.cur, this.url), this.lastTick = Date.now(), this.bufSince = 0;
         let m = $(".pl-msg", ui());
         m && m.remove(), this.mode === "vod" && this.updateVod(), (this.mode === "live" || this.mode === "vod") && setTimeout(() => {
           this.applyAudioPref(), this.showRes();
@@ -4661,11 +4924,11 @@
       } else if (type === "time")
         v !== this.t && (this.lastTick = Date.now()), this.t = v, this.mode === "vod" && this.updateVod();
       else if (type === "ended")
-        this.mode === "vod" ? this.onEnded() : this.mode === "live" && this.reconnect("ended");
+        this.mode === "vod" && this.endedEarly() ? this.reconnect("ended") : this.mode === "vod" ? this.onEnded() : this.mode === "live" && this.reconnect("ended");
       else if (type === "error") {
-        if (spin(!1), this.err = v, this.mode === "live" || this.mode === "vod")
-          return this.playedCh === this.cur || (this.retries || 0) < 2 ? this.reconnect("error") : (this.gaveUp = !0, this.showMsg("This stream could not be played", niceErr(v) + " \xB7 Press OK to try again."));
-        if (this.mode === "preview") {
+        if (this.err = v, this.mode === "live" || this.mode === "vod")
+          return this.reconT ? void 0 : (this.bufSince = 0, this.okRun || (this.retries || 0) < 2 ? this.reconnect("error") : (spin(!1), this.gaveUp = !0, backend().close(), this.showMsg("This stream could not be played", niceErr(v) + " \xB7 Press OK to try again.")));
+        if (spin(!1), this.mode === "preview") {
           let box = $("#live-prev-msg");
           box && (box.textContent = "This channel is not available right now.");
         } else this.showMsg("This stream could not be played", niceErr(v));
@@ -4677,7 +4940,7 @@
     showMsg(title, detail) {
       clearTimeout(this.reconT), this.reconT = void 0;
       let m = $(".pl-msg", ui());
-      m || (m = document.createElement("div"), m.className = "pl-msg", ui().appendChild(m)), m.innerHTML = '<div class="h" style="font-size:32px;font-weight:700;margin-bottom:10px">' + esc(title) + '</div><div class="m">' + esc(detail || "") + '</div><div class="m" style="margin-top:16px;font-size:20px">' + (this.mode === "live" ? "Try another channel with CH \u25B2\u25BC, or press BACK." : "Press BACK to go back.") + "</div>";
+      m || (m = document.createElement("div"), ui().appendChild(m)), m.className = "pl-msg", m.innerHTML = '<div class="h" style="font-size:32px;font-weight:700;margin-bottom:10px">' + esc(title) + '</div><div class="m">' + esc(detail || "") + '</div><div class="m" style="margin-top:16px;font-size:20px">' + (this.mode === "live" ? "Try another channel with CH \u25B2\u25BC, or press BACK." : "Press BACK to go back.") + "</div>";
     },
     _openUI() {
       let u = ui();
@@ -5039,7 +5302,7 @@
           return this.livePause("play"), !0;
       }
       if (a === "ok" && this.gaveUp)
-        return this.gaveUp = !1, this.retries = 0, this.reconnect("error"), !0;
+        return this.retryNow(), !0;
       if ((a === "up" || a === "down") && settings.upDown !== "channels")
         return this.ctlOpen(!0), !0;
       if (a === "up" || a === "chup")
@@ -5186,7 +5449,7 @@
     },
     vodKey(a) {
       let hidden = ui().classList.contains("idle");
-      return this.upnext && a === "ok" ? (this.playNext(), !0) : a === "playpause" || a === "play" || a === "pause" ? (a === "play" && !backend().paused || a === "pause" && backend().paused || this.togglePause(), !0) : a === "ff" ? (this.seekBy(1), !0) : a === "rw" ? (this.seekBy(-1), !0) : a === "stop" ? (this.close(), !0) : a === "green" || a === "tools" ? (this.options(), !0) : a === "yellow" ? (this.pickTrack("AUDIO"), !0) : a === "blue" ? (this.pickTrack("TEXT"), !0) : hidden ? a === "left" || a === "right" ? (nav.focus($("#pl-seek")), this.seekBy(a === "right" ? 1 : -1), !0) : a === "ok" ? (this.togglePause(), !0) : (this.showControls(), a === "up" || a === "down") : (this.showControls(), nav.cur && nav.cur.id === "pl-seek" && (a === "left" || a === "right") ? (this.seekBy(a === "right" ? 1 : -1), !0) : !1);
+      return this.upnext && a === "ok" ? (this.playNext(), !0) : a === "ok" && this.gaveUp ? (this.retryNow(), !0) : a === "playpause" || a === "play" || a === "pause" ? (a === "play" && !backend().paused || a === "pause" && backend().paused || this.togglePause(), !0) : a === "ff" ? (this.seekBy(1), !0) : a === "rw" ? (this.seekBy(-1), !0) : a === "stop" ? (this.close(), !0) : a === "green" || a === "tools" ? (this.options(), !0) : a === "yellow" ? (this.pickTrack("AUDIO"), !0) : a === "blue" ? (this.pickTrack("TEXT"), !0) : hidden ? a === "left" || a === "right" ? (nav.focus($("#pl-seek")), this.seekBy(a === "right" ? 1 : -1), !0) : a === "ok" ? (this.togglePause(), !0) : (this.showControls(), a === "up" || a === "down") : (this.showControls(), nav.cur && nav.cur.id === "pl-seek" && (a === "left" || a === "right") ? (this.seekBy(a === "right" ? 1 : -1), !0) : !1);
     }
   };
 
@@ -6032,9 +6295,9 @@
     function detail(p) {
       let ch = list[ci], box = root.querySelector("#gd-info");
       if (!ch) return box.innerHTML = '<div class="h" style="font-size:30px">No channels in this folder</div>';
-      let now = Date.now(), live = p && p[0] <= now && now < p[1], badge = "", act = "";
-      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
-      let t = p && !p[4] ? p[2] : ch.name, sub = p && !p[4] ? ch.name + " \xB7 " + hhmm(p[0]) + " \u2013 " + hhmm(p[1]) + (live ? " \xB7 " + Math.round((p[1] - now) / 6e4) + " min left" : "") : ch.group;
+      let now = Date.now(), live2 = p && p[0] <= now && now < p[1], badge = "", act = "";
+      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live2 ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
+      let t = p && !p[4] ? p[2] : ch.name, sub = p && !p[4] ? ch.name + " \xB7 " + hhmm(p[0]) + " \u2013 " + hhmm(p[1]) + (live2 ? " \xB7 " + Math.round((p[1] - now) / 6e4) + " min left" : "") : ch.group;
       box.innerHTML = logoTile(ch, 96) + '<div class="fill" style="margin:0 34px"><div class="row" style="font-size:19px"><span style="margin-right:14px">' + badge + '</span><span class="m ell">' + esc(sub) + '</span></div><div class="h ell" style="font-size:38px;font-weight:700;margin:8px 0">' + esc(t) + '</div><div class="m ell" style="font-size:20px">' + esc(p && p[3] ? p[3] : "") + '</div></div><div class="row" style="pointer-events:none">' + act + '</div><div class="m" style="font-size:18px;margin-left:16px;white-space:nowrap">press OK</div>';
     }
     function ensureRow() {
@@ -6547,7 +6810,7 @@
   }
 
   // src/js/updates.js
-  var BUNDLE = "3.2.2", shell = () => window.tiviShell || null;
+  var BUNDLE = "3.2.5", shell = () => window.tiviShell || null;
   function appVersion() {
     return shell() && shell().version || BUNDLE;
   }
@@ -6599,7 +6862,14 @@
     ["art", "Art gallery", "Famous paintings"],
     ["world", "World clocks", "Time and weather in other cities"],
     ["cycle", "Rotate", "Changes every minute"]
-  ], SS_NIGHT = [["off", "Off"], ["dim", "Darker"], ["red", "Darker + red", "Easy on the eyes"]], SS_FROM = [[17, "17:00"], [18, "18:00"], [19, "19:00"], [20, "20:00"], [21, "21:00"], [22, "22:00"], [23, "23:00"], [0, "00:00"]], SS_BRIGHT = [["dim", "Dim", "Dark room, very little light"], ["light", "Light", "Half as bright"], ["lighter", "Lighter", "Full, as before"], ["summer", "Summer", "Extra bright for sunny rooms"]], SS_TO = [[5, "05:00"], [6, "06:00"], [7, "07:00"], [8, "08:00"]], ONOFF = [["off", "Off"], ["on", "On"]], SS_UNIT = [["c", "\xB0C", "Celsius"], ["f", "\xB0F", "Fahrenheit"]], LANGS = [["en", "English"], ["sq", "Shqip"]], TXT = [["n", "Normal"], ["l", "Large"], ["xl", "Extra large"]], PAST = [[0.5, "12 hours"], [1, "1 day"], [2, "2 days"], [3, "3 days"], [7, "7 days"]], lab = (list, v) => (list.filter((r) => r[0] === v)[0] || list[0])[1], optRow = (list, key, w) => list.map((r) => '<div class="opt' + (settings[key] === r[0] ? " on" : "") + '" data-f data-set="' + key + '" data-val="' + r[0] + '" style="width:' + (w || "31%") + '"><div class="o1">' + r[1] + "</div>" + (r[2] ? '<div class="o2">' + r[2] + "</div>" : "") + "</div>").join(""), rlabel = (v) => (REFRESH.filter((r) => r[0] === v)[0] || REFRESH[0])[1];
+  ], SS_NIGHT = [["off", "Off"], ["dim", "Darker"], ["red", "Darker + red", "Easy on the eyes"]], SS_FROM = [[17, "17:00"], [18, "18:00"], [19, "19:00"], [20, "20:00"], [21, "21:00"], [22, "22:00"], [23, "23:00"], [0, "00:00"]], SS_BRIGHT = [["dim", "Dim", "Dark room, very little light"], ["light", "Light", "Half as bright"], ["lighter", "Lighter", "Full, as before"], ["summer", "Summer", "Extra bright for sunny rooms"]], SS_TO = [[5, "05:00"], [6, "06:00"], [7, "07:00"], [8, "08:00"]], ONOFF = [["off", "Off"], ["on", "On"]], SS_UNIT = [["c", "\xB0C", "Celsius"], ["f", "\xB0F", "Fahrenheit"]], LANGS = [["en", "English"], ["sq", "Shqip"]], TXT = [["n", "Normal"], ["l", "Large"], ["xl", "Extra large"]], PAST = [[0.5, "12 hours"], [1, "1 day"], [2, "2 days"], [3, "3 days"], [7, "7 days"]], lab = (list, v) => (list.filter((r) => r[0] === v)[0] || list[0])[1], NATIVE = () => window.TiviNative && window.TiviNative.setAutostart ? window.TiviNative : null;
+  function autostartHtml() {
+    let n = NATIVE();
+    if (!n) return "";
+    let on2 = n.autostart(), ok = n.canStartItself(), fire = /amazon/i.test(n.maker()), note2 = "";
+    return on2 && !ok ? note2 = '<div class="card" style="padding:20px 24px;margin-top:14px;font-size:20px;line-height:1.55"><b>One more step on this ' + (fire ? "Fire TV" : "TV box") + '</b><br><span class="m">Android 10 and newer only let an app open by itself when it may \u201CDisplay over other apps\u201D.' + (fire ? " On Fire TV this can only be turned on from a computer, once:" : " Press the button to turn it on for Tivi. If the button does nothing, your TV doesn\u2019t allow it.") + "</span>" + (fire ? '<div style="font-family:monospace;font-size:18px;margin-top:10px;color:var(--tx)">adb shell appops set tv.tivi.app SYSTEM_ALERT_WINDOW allow</div>' : "") + "</div>" + (fire ? "" : '<div class="row" style="margin-top:12px"><button class="btn" data-f data-act="auto-perm">' + ic("settings", 22) + "Allow \u201CDisplay over other apps\u201D</button></div>") : on2 && (note2 = '<p class="m" style="font-size:19px;margin:12px 0 0">Tivi opens a few seconds after the TV starts, and comes back when the TV wakes up.</p>'), '<div class="eyebrow" style="margin:26px 0 12px">When the TV turns on</div><div class="opt' + (on2 ? " on" : "") + '" data-f data-act="auto-on" style="width:47%"><div class="o1">Start Tivi</div><div class="o2">Opens by itself when the TV turns on</div></div><div class="opt' + (on2 ? "" : " on") + '" data-f data-act="auto-off" style="width:47%"><div class="o1">Don\u2019t start</div><div class="o2">Open Tivi yourself</div></div>' + note2;
+  }
+  var optRow = (list, key, w) => list.map((r) => '<div class="opt' + (settings[key] === r[0] ? " on" : "") + '" data-f data-set="' + key + '" data-val="' + r[0] + '" style="width:' + (w || "31%") + '"><div class="o1">' + r[1] + "</div>" + (r[2] ? '<div class="o2">' + r[2] + "</div>" : "") + "</div>").join(""), rlabel = (v) => (REFRESH.filter((r) => r[0] === v)[0] || REFRESH[0])[1];
   function fullDate(t) {
     let d = new Date(t);
     return dayLabel(t) + " " + d.getFullYear();
@@ -6619,7 +6889,7 @@
       let pl = activePlaylist(), shown = liveGroupsAll().filter((g) => (state.hiddenGroups || []).indexOf(g) < 0).length;
       return [
         ["lang", "info", "Language \xB7 Gjuha", lab(LANGS, settings.lang) + " \xB7 text " + lab(TXT, settings.textSize).toLowerCase()],
-        ["start", "home", "Start screen", "Opens on " + START.filter((s) => s[0] === settings.startScreen)[0][1] + (settings.resumeVod !== 0 ? " \xB7 or an unfinished film or series" : "")],
+        ["start", "home", "Start screen", "Opens on " + START.filter((s) => s[0] === settings.startScreen)[0][1] + (settings.resumeVod !== 0 ? " \xB7 or an unfinished film or series" : "") + (NATIVE() && NATIVE().autostart() ? " \xB7 starts with the TV" : "")],
         ["sections", "eye", "Menu sections", SECT.filter((s) => settings.sections[s[0]]).map((s) => s[1]).join(", ") + " shown"],
         ["playlists", "list", "Playlists", pl ? pl.name + " \xB7 refreshed " + when(pl.updated) : "None"],
         hasAccount(pl) ? ["account", "clock", "Subscription", accSummary(pl.account)] : null,
@@ -6663,7 +6933,7 @@
     function panel() {
       let p = root.querySelector("#st-panel"), pl = activePlaylist(), h = "", head = (t, s) => '<h2 class="h" style="margin:0 0 8px;font-size:34px;font-weight:600">' + t + "</h2>" + (s ? '<p class="m" style="margin:0 0 24px;font-size:21px;line-height:1.45">' + s + "</p>" : "");
       if (sel === "start")
-        h = head("Open the app on", "Used every time Tivi starts. Pick Live TV or Last channel if you mostly watch live.") + START.map((s) => '<div class="opt' + (settings.startScreen === s[0] ? " on" : "") + '" data-f data-start="' + s[0] + '"><div class="o1">' + s[1] + '</div><div class="o2">' + s[2] + "</div></div>").join("") + '<div class="eyebrow" style="margin:26px 0 12px">Unfinished film or series</div>' + optRow([[1, "Open it", "If it was the last thing you watched, Tivi opens Movies or Series on it"], [0, "Use the start screen", "Always open the screen above"]], "resumeVod", "47%");
+        h = head("Open the app on", "Used every time Tivi starts. Pick Live TV or Last channel if you mostly watch live.") + START.map((s) => '<div class="opt' + (settings.startScreen === s[0] ? " on" : "") + '" data-f data-start="' + s[0] + '"><div class="o1">' + s[1] + '</div><div class="o2">' + s[2] + "</div></div>").join("") + '<div class="eyebrow" style="margin:26px 0 12px">Unfinished film or series</div>' + optRow([[1, "Open it", "If it was the last thing you watched, Tivi opens Movies or Series on it"], [0, "Use the start screen", "Always open the screen above"]], "resumeVod", "47%") + autostartHtml();
       else if (sel === "sections")
         h = head("Menu sections", "Hide what you don\u2019t use. Hidden sections leave the menu, Home and Search. With Home hidden, Tivi opens on the first section shown.") + SECT.map((s) => '<div class="lrow" data-f data-sect="' + s[0] + '"><div class="fill t">' + s[1] + '</div><span class="tog' + (settings.sections[s[0]] ? " on" : "") + '"></span></div>').join("");
       else if (sel === "playlists")
@@ -6724,8 +6994,20 @@
       else if (sel === "updates") {
         let pend = pendingVersion(), lc = lastCheck(), nt0 = updateNotes(), nt = nt0 && (nt0.version === pend || nt0.version === appVersion()) ? nt0 : null, sh = window.tiviShell, status = pend ? "Tivi " + pend + " is downloaded and starts the next time you open Tivi." : lc && lc.err ? lc.err : lc && lc.r && lc.r.state === "shell" ? "Tivi " + lc.r.version + " needs a new install from Apps2Samsung (or the APK) one time. After that it updates itself again." : lc ? "You have the newest version \xB7 checked " + hhmm(lc.t) : "";
         h = head("App updates", "Tivi downloads new versions by itself and keeps them on the TV, so you only install from Apps2Samsung once. If a new version ever fails to open, Tivi goes back to the one that worked.") + '<div class="card" style="padding:22px 26px;font-size:22px;line-height:1.6;margin-bottom:18px"><b>Running Tivi ' + esc(appVersion()) + "</b>" + (sh && sh.builtin !== appVersion() ? '<span class="m"> \xB7 installed package ' + esc(sh.builtin) + "</span>" : "") + '<div class="m" id="up-st" style="margin-top:6px">' + esc(status || (canUpdate() ? "Press Check now to look for a new version." : "Updates work in the TV and Android apps.")) + "</div>" + (nt && nt.text ? '<div class="m" style="margin-top:10px;font-size:19px"><b style="color:var(--tx)">What\u2019s new in ' + esc(nt.version) + "</b><br>" + esc(nt.text) + "</div>" : "") + '</div><div class="row" style="margin:0 0 8px">' + (pend ? '<button class="btn pri" data-f data-act="up-restart">' + ic("restart", 24) + "Restart now</button>" : "") + '<button class="btn" data-f data-act="up-check">' + ic("refresh", 24) + 'Check now</button></div><div class="eyebrow" style="margin:24px 0 12px">Automatic updates</div>' + optRow([[1, "On", "Looks when Tivi opens and twice a day, downloads quietly"], [0, "Off", "Only when you press Check now"]], "appUpdates", "47%");
-      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
+      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + memoryCard() + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
       p.innerHTML = h;
+    }
+    function memoryCard() {
+      let MB = (b) => fmtNum(Math.round(b / 1048576)) + " MB", tv = "";
+      try {
+        let si = window.tizen && tizen.systeminfo;
+        si && si.getTotalMemory && (tv = MB(si.getAvailableMemory()) + " free of " + MB(si.getTotalMemory()));
+      } catch (e) {
+      }
+      let pm = window.performance && performance.memory, d = cat.data, progs = 0;
+      if (cat.epg && cat.epg.map) for (let k in cat.epg.map) progs += cat.epg.map[k].length;
+      let rows2 = [];
+      return tv && rows2.push(["TV memory", tv]), pm && pm.usedJSHeapSize && rows2.push(["Tivi is using", MB(pm.usedJSHeapSize) + (pm.jsHeapSizeLimit ? " (it may use up to " + MB(pm.jsHeapSizeLimit) + ")" : "")]), d && rows2.push(["Loaded", fmtNum(d.live.length) + " channels \xB7 " + fmtNum(d.movies.length) + " movies \xB7 " + fmtNum(d.series.length) + " series"]), progs && rows2.push(["TV guide", fmtNum(progs) + " programmes"]), rows2.length ? '<div class="card" style="padding:22px 26px;font-size:21px;line-height:1.7;margin-bottom:18px"><b>Memory</b>' + rows2.map((r) => '<div class="row" style="justify-content:space-between"><span class="m">' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>").join("") + "</div>" : "";
     }
     async function pickDrive() {
       let d = await usbDrives();
@@ -6771,10 +7053,20 @@
         }
       }
     }
+    function onBack() {
+      if (document.hidden || !root || sel !== "start" || !NATIVE()) return;
+      let f = nav.cur && nav.cur.getAttribute("data-act");
+      panel();
+      let el2 = f && root.querySelector('[data-act="' + f + '"]');
+      el2 && nav.focus(el2);
+    }
     return {
       sidebarKey: "settings",
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><h1 class="title" style="margin-bottom:34px">Settings</h1><div id="st-list" data-vlock data-zone data-scroll="y" data-pad="80" style="position:absolute;left:-12px;top:84px;width:724px;bottom:0;overflow:hidden;padding:12px 12px 40px"></div><div id="st-panel" data-vlock data-zone data-scroll="y" data-pad="40" style="position:absolute;left:750px;right:0;top:96px;bottom:40px;overflow:hidden;padding:8px"></div></div></div>', drawList(), panel(), nav.focus(el2.querySelector('[data-row="' + sel + '"]'));
+        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><h1 class="title" style="margin-bottom:34px">Settings</h1><div id="st-list" data-vlock data-zone data-scroll="y" data-pad="80" style="position:absolute;left:-12px;top:84px;width:724px;bottom:0;overflow:hidden;padding:12px 12px 40px"></div><div id="st-panel" data-vlock data-zone data-scroll="y" data-pad="40" style="position:absolute;left:750px;right:0;top:96px;bottom:40px;overflow:hidden;padding:8px"></div></div></div>', drawList(), panel(), nav.focus(el2.querySelector('[data-row="' + sel + '"]')), document.addEventListener("visibilitychange", onBack);
+      },
+      unmount() {
+        document.removeEventListener("visibilitychange", onBack);
       },
       onFocus(el2) {
         let r = el2.getAttribute("data-row");
@@ -6941,6 +7233,12 @@
           return root ? (panel(), drawList(), nav.focus(root.querySelector('[data-act="up-restart"]') || root.querySelector('[data-act="up-check"]'))) : void 0;
         }
         if (a === "up-restart") return restartNow();
+        if ((a === "auto-on" || a === "auto-off") && NATIVE())
+          return NATIVE().setAutostart(a === "auto-on"), panel(), drawList(), nav.focus(root.querySelector('[data-act="' + a + '"]'));
+        if (a === "auto-perm" && NATIVE()) {
+          NATIVE().openOverlaySettings() || toast("This TV has no setting for it, so Tivi can\u2019t open by itself here", "info", 6e3);
+          return;
+        }
         if (a === "cp-send") return sendFlow().then(() => nav.focus(root.querySelector('[data-act="cp-send"]')));
         if (a === "cp-get") return getFlow().then((ok) => {
           ok || nav.focus(root.querySelector('[data-act="cp-get"]'));
@@ -7580,8 +7878,16 @@
       let t = (e.clipboardData || window.clipboardData).getData("text"), s = app.screen;
       t && s && s.onPaste && s.onPaste(t);
     }), document.addEventListener("visibilitychange", () => {
-      document.hidden ? (player.saveProgress(), saveState(!0), player.suspend()) : player.resume();
-    }), nav.pushLayer($("#app"), app.handler()), initScreensaver(() => player.mode === "live" || player.mode === "vod" ? !0 : (player.mode === "preview" && player.stopPreview(), !1)), window.lumina = { app, nav, player, cat, drawClock, applyTextSize, settings, checkNewEpisodes, get state() {
+      document.hidden ? (player.saveProgress(), saveState(!0), player.suspend(), parkMedia()) : (unparkMedia(), player.resume());
+    });
+    let leave = () => {
+      try {
+        player.saveProgress(), player.suspend();
+      } catch (e) {
+      }
+      releaseAll();
+    };
+    window.addEventListener("pagehide", leave), window.addEventListener("beforeunload", leave), nav.pushLayer($("#app"), app.handler()), initScreensaver(() => player.mode === "live" || player.mode === "vod" ? !0 : (player.mode === "preview" && player.stopPreview(), !1)), window.lumina = { app, nav, player, cat, drawClock, applyTextSize, settings, checkNewEpisodes, refreshEpg, get state() {
       return state;
     } }, setTimeout(checkSubscription, 5e3), setInterval(checkSubscription, 30 * 6e4), startNewEpisodeChecks(), startSports((m) => {
       if (document.getElementById("modal").classList.contains("on")) return;
