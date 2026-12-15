@@ -1,16 +1,16 @@
 {
- "version": "3.2.3",
- "notes": "Android and Fire TV: Settings → Start screen can start Tivi when the TV turns on (needs the new APK).",
+ "version": "3.2.4",
+ "notes": "Live channels and films reconnect by themselves when the stream drops, instead of stopping with an error. Films continue from the same minute.",
  "minShell": 1,
  "date": "2026-12-15",
  "js": {
   "file": "app.js",
-  "n": 504998,
-  "sum": "015a6cc1"
+  "n": 508613,
+  "sum": "14800692"
  },
  "css": {
   "file": "app.css",
-  "n": 51257,
-  "sum": "6fb8c0e9"
+  "n": 51532,
+  "sum": "dec80ca3"
  }
 }
