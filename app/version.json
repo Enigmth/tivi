@@ -1,12 +1,12 @@
 {
- "version": "3.2.8",
- "notes": "Clocks and numbers no longer make the screen jump when they change. Dim screensaver with Night dimming is a bit brighter.",
+ "version": "3.2.9",
+ "notes": "Add a playlist with a 10-digit code: Send with a code in Settings → Playlists, Add with a code on the first screen and in Settings",
  "minShell": 1,
  "date": "2026-12-17",
  "js": {
   "file": "app.js",
-  "n": 523143,
-  "sum": "3c55abb7"
+  "n": 528180,
+  "sum": "984736ea"
  },
  "css": {
   "file": "app.css",

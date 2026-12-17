@@ -637,3 +637,6 @@ body.vod-still .vod *,body.vod-still .det *{animation:none!important;transition:
 #player-ui.sub-bg .pl-sub span { background: rgba(0, 0, 0, .72); padding: 4px 18px 6px; }
 #player-ui .pl-sub { transition: transform .25s ease; }
 #player-ui:not(.idle) .pl-sub { transform: translateY(-140px); }
+
+/* Numbers all the same width, so a changing clock or counter never moves what is next to it */
+body,button,input{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}

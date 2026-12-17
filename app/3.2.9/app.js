@@ -3771,7 +3771,7 @@
     };
   }
   function videoScene(box, kind, opts) {
-    if (window.webapis && window.webapis.avplay) return loopScene(box, kind, opts);
+    if (window.webapis && window.webapis.avplay || window.TiviNative) return loopScene(box, kind, opts);
     box.innerHTML = '<div class="ss-vid"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div class="ss-vid-shade"></div></div>';
     let v = box.querySelectorAll("video"), src = "video/" + kind + ".mp4", cur2 = 0, dead = !1, fb = null, FADE2 = 0.3;
     function start(x2) {
@@ -3809,17 +3809,49 @@
   }
   function loopScene(box, kind, opts) {
     box.innerHTML = '<div class="ss-vid"><video muted playsinline loop preload="auto"></video><div class="ss-vid-shade"></div></div>';
-    let x2 = track(box.querySelector("video")), dead = !1, fb = null;
+    let wrap = box.firstChild, x2 = track(box.querySelector("video")), src = "video/" + kind + ".mp4", dead = !1, fb = null, lastT = -1, okAt = Date.now(), fails = 0, nextTry = 0, play = () => {
+      let p = x2.play();
+      p && p.catch && p.catch(() => {
+      });
+    }, fallback = () => {
+      if (fb || kind !== "fire") return;
+      clearInterval(wd), untrack(x2);
+      try {
+        x2.pause(), x2.removeAttribute("src"), x2.load();
+      } catch (e) {
+      }
+      let d = document.createElement("div");
+      d.className = "ss-vid", wrap.parentNode && wrap.parentNode.replaceChild(d, wrap), fb = fireplace(d, opts);
+    }, reload = () => {
+      if (fails++, fails > 3 && kind === "fire") return fallback();
+      try {
+        x2.removeAttribute("src"), x2.load();
+      } catch (e) {
+      }
+      x2.src = src, play(), okAt = Date.now(), nextTry = fails > 3 ? Date.now() + 3e4 : 0;
+    };
     x2.addEventListener("error", () => {
-      dead || fb || !x2.getAttribute("src") || kind === "fire" && (fb = fireplace(box, opts));
-    }), x2.src = "video/" + kind + ".mp4";
-    let p = x2.play();
-    p && p.catch && p.catch(() => {
+      dead || fb || !x2.getAttribute("src") || reload();
+    }), x2.addEventListener("ended", () => {
+      !dead && !fb && (x2.currentTime = 0, play());
     });
+    let wd = setInterval(() => {
+      if (dead || fb || document.hidden || !x2.getAttribute("src")) {
+        okAt = Date.now();
+        return;
+      }
+      let t = x2.currentTime;
+      if (t !== lastT) {
+        lastT = t, t > 0 && (okAt = Date.now(), fails = 0);
+        return;
+      }
+      x2.paused && Date.now() - okAt > 2500 && play(), Date.now() - okAt > 6e3 && Date.now() >= nextTry && reload();
+    }, 2e3);
+    x2.src = src, play();
     let snd = opts && opts.sound && (!settings.ssSound || settings.ssSound === "off") ? startSound(kind === "rain" ? "rain" : "fire") : null;
     return {
       destroy() {
-        dead = !0, untrack(x2);
+        dead = !0, clearInterval(wd), untrack(x2);
         try {
           x2.pause(), x2.removeAttribute("src"), x2.load();
         } catch (e) {
@@ -4194,7 +4226,7 @@
   var LEVEL = { dim: 0.22, light: 0.5, lighter: 1, summer: 1 };
   function applyLight() {
     let nm = nightMode(), k = LEVEL[settings.ssBright] || 1;
-    nm && (k = Math.max(0.1, k * (nm === "red" ? 0.45 : 0.4)));
+    nm && (k = Math.max(0.18, k * (nm === "red" ? 0.45 : 0.4)));
     let sh = el.querySelector(".ss-shade");
     sh || (sh = document.createElement("div"), sh.className = "ss-shade", el.appendChild(sh)), sh.style.opacity = String(Math.round((1 - k) * 100) / 100), el.classList.toggle("red", nm === "red"), el.classList.toggle("summer", settings.ssBright === "summer" && !nm);
   }
@@ -5748,6 +5780,82 @@
     }
     return toast("Setup copied. Starting again with it\u2026", "check", 4e3), setTimeout(() => location.reload(), 1800), !0;
   }
+  function derivePl(code) {
+    let h = enc2("tivi-playlist:" + code);
+    for (let i2 = 0; i2 < 3e3; i2++) h = sha256(h);
+    return { topic: "tivi-p" + hex2(h.subarray(0, 10)), key: hex2(sha256(new Uint8Array(Array.prototype.slice.call(h).concat([112, 108])))) };
+  }
+  async function sendPlaylist(pl, code) {
+    let s = derivePl(code), body = seal(s.key, JSON.stringify({ app: "tivi", playlist: { name: pl.name, url: pl.url, epgUrl: pl.epgUrl || "", altServers: pl.altServers || [] } }));
+    if (await xhr("PUT", RELAY + s.topic + (body.length > 3900 ? "?filename=tivi-playlist.txt" : ""), body, 6e4) == null) throw new Error("Could not reach the relay. Check that the TV is online.");
+    return s;
+  }
+  async function receivePlaylist(code) {
+    let s = derivePl(code), t = await xhr("GET", RELAY + s.topic + "/json?poll=1&since=12h", null, 3e4);
+    if (t == null) throw new Error("Could not reach the relay. Check that this device is online.");
+    let lines = t.split("\n").filter(Boolean).reverse();
+    for (let l of lines) {
+      let m;
+      try {
+        m = JSON.parse(l);
+      } catch (e) {
+        continue;
+      }
+      if (m.event !== "message") continue;
+      let body = m.message;
+      m.attachment && m.attachment.url && (body = await xhr("GET", m.attachment.url, null, 6e4));
+      let txt = body && open(s.key, body.trim());
+      if (!txt) continue;
+      let o;
+      try {
+        o = JSON.parse(txt);
+      } catch (e) {
+        continue;
+      }
+      if (!(!o || o.app !== "tivi" || !o.playlist || !/^https?:\/\//i.test(o.playlist.url || "")))
+        return xhr("POST", RELAY + s.topic + "-ok", seal(s.key, JSON.stringify({ ok: !0 }))), o.playlist;
+    }
+    throw new Error("No playlist found for this code. Check the number. Codes work for about 12 hours.");
+  }
+  async function sendPlaylistFlow(pl) {
+    let code = newCode(), done = !1, s = null, since = Math.floor(Date.now() / 1e3) - 5, p = dialog({
+      title: "Send \u201C" + pl.name + "\u201D with a code",
+      html: '<p class="m" style="font-size:22px;line-height:1.5;margin:0 0 18px">On the other TV, open Tivi and choose <b style="color:var(--tx)">Add with a code</b> (on the first screen, or in Settings \u2192 Playlists), then type:</p><div style="font:700 84px/1 Outfit,sans-serif;letter-spacing:.08em;color:var(--acc);text-align:center;margin:10px 0 18px">' + fmtCode(code) + '</div><div id="cp-st" class="m" style="text-align:center;font-size:22px">Getting the playlist ready\u2026</div>',
+      buttons: [{ label: "Done", value: !0, pri: !0 }]
+    }), st = (t) => {
+      let e = document.getElementById("cp-st");
+      e && (e.innerHTML = t);
+    };
+    p.then(() => done = !0);
+    try {
+      s = await sendPlaylist(pl, code), st("Ready. The code works for about 12 hours, also after you close this.");
+    } catch (e) {
+      return st('<span style="color:#FF6B6B">' + e.message + "</span>"), p;
+    }
+    let t0 = Date.now();
+    for (; !done && Date.now() - t0 < 36e5 && (await new Promise((r) => setTimeout(r, 5e3)), !done); )
+      if (await waitAck(s, since)) {
+        st('<span style="color:#5FD39B">\u2713 The other TV has the playlist.</span>');
+        break;
+      }
+    return p;
+  }
+  async function getPlaylistFlow() {
+    let code = await promptText("Playlist code", "", "Add playlist");
+    if (code == null) return null;
+    let c = code.replace(/\D/g, "");
+    if (c.length !== 10)
+      return toast("The code has 10 numbers. Try again."), null;
+    toast("Looking for the playlist\u2026", "refresh", 8e3);
+    let got;
+    try {
+      got = await receivePlaylist(c);
+    } catch (e) {
+      return await dialog({ title: "Could not add the playlist", text: e.message, buttons: [{ label: "OK", value: !0, pri: !0 }] }), null;
+    }
+    let list = getPlaylists(), pl = list.find((x2) => x2.url === got.url);
+    return pl || (pl = { id: "p" + Date.now().toString(36), name: got.name || "Playlist", url: got.url, epgUrl: got.epgUrl || "", altServers: got.altServers || [], added: Date.now() }, list.push(pl), savePlaylists(list)), setActivePlaylist(pl.id), toast("Playlist added", "check", 3e3), pl;
+  }
 
   // src/js/screens/setup.js
   var DEFAULT_SERVER = "";
@@ -5796,7 +5904,7 @@
     return {
       noSidebar: !0,
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:-500px;top:-700px"></div><div style="position:absolute;left:130px;top:60px;width:780px"><div class="row">' + LOGO + '<span class="h" style="font-size:40px;font-weight:700;margin-left:18px">Tivi</span></div>' + (edit ? '<h1 class="big" style="font-size:60px;margin:26px 0 8px">Edit playlist</h1>' : '<h1 class="big" style="font-size:60px;margin:26px 0 10px">Your playlist.<br><span style="color:var(--acc)">Beautifully played.</span></h1>') + '<p class="m" style="margin:0 0 18px;font-size:23px;line-height:1.4">' + (edit ? "Change the details, then load it again." : quick ? "Your account is saved. Press Load playlist, or pick another server." : "Sign in with your provider details, or choose M3U link to type the full playlist address.") + '</p><div id="fields"></div><div class="row" style="margin-top:26px"><button class="btn pri" data-f data-act="load">' + ic("play", 22) + (edit ? "Save and reload" : "Load playlist") + '</button><button class="btn" data-f data-act="phone">' + ic("phone", 22) + (edit ? "Send from phone" : "Use my phone") + "</button>" + (edit ? "" : '<button class="btn" data-f data-act="copy-get">' + ic("restart", 22) + "Copy from another TV</button>") + (getPlaylists().length ? '<button class="btn" data-f data-act="cancel">Cancel</button>' : "") + '</div></div><div id="osk" style="position:absolute;right:110px;top:160px;width:820px"></div>' + (quick ? "" : hints([["OK", "Type"], ["\u25B2\u25BC\u25C0\u25B6", "Move"], ["BACK", "Delete letter"]]).replace('kbd-hints"', 'kbd-hints" style="left:130px"')) + "</div>", osk = new OSK(el2.querySelector("#osk"), {
+        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:-500px;top:-700px"></div><div style="position:absolute;left:130px;top:60px;width:780px"><div class="row">' + LOGO + '<span class="h" style="font-size:40px;font-weight:700;margin-left:18px">Tivi</span></div>' + (edit ? '<h1 class="big" style="font-size:60px;margin:26px 0 8px">Edit playlist</h1>' : '<h1 class="big" style="font-size:60px;margin:26px 0 10px">Your playlist.<br><span style="color:var(--acc)">Beautifully played.</span></h1>') + '<p class="m" style="margin:0 0 18px;font-size:23px;line-height:1.4">' + (edit ? "Change the details, then load it again." : quick ? "Your account is saved. Press Load playlist, or pick another server." : "Sign in with your provider details, or choose M3U link to type the full playlist address.") + '</p><div id="fields"></div><div class="row" style="margin-top:26px"><button class="btn pri" data-f data-act="load">' + ic("play", 22) + (edit ? "Save and reload" : "Load playlist") + '</button><button class="btn" data-f data-act="phone">' + ic("phone", 22) + (edit ? "Send from phone" : "Use my phone") + "</button>" + (edit ? "" : '<button class="btn" data-f data-act="code-get">' + ic("link", 22) + 'Add with a code</button><button class="btn" data-f data-act="copy-get">' + ic("restart", 22) + "Copy from another TV</button>") + (getPlaylists().length ? '<button class="btn" data-f data-act="cancel">Cancel</button>' : "") + '</div></div><div id="osk" style="position:absolute;right:110px;top:160px;width:820px"></div>' + (quick ? "" : hints([["OK", "Type"], ["\u25B2\u25BC\u25C0\u25B6", "Move"], ["BACK", "Delete letter"]]).replace('kbd-hints"', 'kbd-hints" style="left:130px"')) + "</div>", osk = new OSK(el2.querySelector("#osk"), {
           mode: oskMode(active),
           value: active ? f[active] : "",
           doneLabel: "Done",
@@ -5826,7 +5934,10 @@
           return;
         }
         let act = el2.getAttribute("data-act");
-        if (act === "load" && submit(), act === "cancel" && app2.back(), act === "phone" && app2.go("phone", edit ? { replace: edit.id } : {}, { push: !0 }), act === "copy-get") return getFlow().then((ok) => {
+        if (act === "load" && submit(), act === "cancel" && app2.back(), act === "phone" && app2.go("phone", edit ? { replace: edit.id } : {}, { push: !0 }), act === "code-get") return getPlaylistFlow().then((pl) => {
+          pl ? app2.go("importing", { pl }, { reset: !0 }) : root && nav.focus(root.querySelector('[data-act="code-get"]'));
+        });
+        if (act === "copy-get") return getFlow().then((ok) => {
           !ok && root && nav.focus(root.querySelector('[data-act="copy-get"]'));
         });
       },
@@ -6874,7 +6985,7 @@
   }
 
   // src/js/updates.js
-  var BUNDLE = "3.2.6", shell = () => window.tiviShell || null;
+  var BUNDLE = "3.2.9", shell = () => window.tiviShell || null;
   function appVersion() {
     return shell() && shell().version || BUNDLE;
   }
@@ -7001,9 +7112,9 @@
       else if (sel === "sections")
         h = head("Menu sections", "Hide what you don\u2019t use. Hidden sections leave the menu, Home and Search. With Home hidden, Tivi opens on the first section shown.") + SECT.map((s) => '<div class="lrow" data-f data-sect="' + s[0] + '"><div class="fill t">' + s[1] + '</div><span class="tog' + (settings.sections[s[0]] ? " on" : "") + '"></span></div>').join("");
       else if (sel === "playlists")
-        h = '<div class="row" style="justify-content:space-between;margin-bottom:20px"><h2 class="h" style="margin:0;font-size:34px;font-weight:600">Playlists</h2><div class="row"><button class="btn" data-f data-act="phone" style="padding:16px 28px;font-size:22px;margin:0 16px 0 0">' + ic("phone", 22) + 'From phone</button><button class="btn pri" data-f data-act="add" style="padding:16px 28px;font-size:22px;margin:0">' + ic("plus", 22) + "Add playlist</button></div></div>", getPlaylists().forEach((x2) => {
+        h = '<div class="row" style="justify-content:space-between;margin-bottom:20px"><h2 class="h" style="margin:0;font-size:34px;font-weight:600">Playlists</h2><div class="row"><button class="btn" data-f data-act="pl-code" style="padding:16px 28px;font-size:22px;margin:0 16px 0 0">' + ic("link", 22) + 'Add with a code</button><button class="btn" data-f data-act="phone" style="padding:16px 28px;font-size:22px;margin:0 16px 0 0">' + ic("phone", 22) + 'From phone</button><button class="btn pri" data-f data-act="add" style="padding:16px 28px;font-size:22px;margin:0">' + ic("plus", 22) + "Add playlist</button></div></div>", getPlaylists().forEach((x2) => {
           let on2 = pl && x2.id === pl.id, c = x2.counts;
-          h += '<div class="card" style="padding:24px 26px;margin-bottom:18px;' + (on2 ? "border-color:rgba(255,181,71,.45)" : "") + '"><div class="row" style="justify-content:space-between"><span class="h ell" style="font-size:30px;font-weight:600">' + esc(x2.name) + "</span>" + (on2 ? '<span style="padding:6px 14px;border-radius:999px;background:rgba(255,181,71,.15);color:var(--acc);font-size:17px;font-weight:600">Active</span>' : "") + '</div><div class="m" style="font-size:19px;margin:8px 0">' + (c ? fmtNum(c.live) + " live \xB7 " + fmtNum(c.movies) + " movies \xB7 " + fmtNum(c.series) + " series" : "Not loaded") + " \xB7 refreshed " + when(x2.updated) + '</div><div class="m ell" style="font-size:17px;font-family:monospace">M3U  ' + esc(x2.url.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" + (x2.epgUrl ? '<div class="m ell" style="font-size:17px;font-family:monospace">EPG  ' + esc(x2.epgUrl.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" : "") + '<div style="margin-top:16px">' + (on2 ? "" : '<span class="chip" data-f data-pl="use" data-id="' + x2.id + '">' + ic("play", 18) + " Use this one</span>") + '<span class="chip" data-f data-pl="refresh" data-id="' + x2.id + '">' + ic("refresh", 18) + ' Refresh</span><span class="chip" data-f data-pl="edit" data-id="' + x2.id + '">' + ic("edit", 18) + " Edit</span>" + (hasAccount(x2) ? '<span class="chip" data-f data-pl="countries" data-id="' + x2.id + '">' + ic("folder", 18) + " Countries</span>" : "") + '<span class="chip" data-f data-pl="remove" data-id="' + x2.id + '">' + ic("trash", 18) + " Remove</span></div></div>";
+          h += '<div class="card" style="padding:24px 26px;margin-bottom:18px;' + (on2 ? "border-color:rgba(255,181,71,.45)" : "") + '"><div class="row" style="justify-content:space-between"><span class="h ell" style="font-size:30px;font-weight:600">' + esc(x2.name) + "</span>" + (on2 ? '<span style="padding:6px 14px;border-radius:999px;background:rgba(255,181,71,.15);color:var(--acc);font-size:17px;font-weight:600">Active</span>' : "") + '</div><div class="m" style="font-size:19px;margin:8px 0">' + (c ? fmtNum(c.live) + " live \xB7 " + fmtNum(c.movies) + " movies \xB7 " + fmtNum(c.series) + " series" : "Not loaded") + " \xB7 refreshed " + when(x2.updated) + '</div><div class="m ell" style="font-size:17px;font-family:monospace">M3U  ' + esc(x2.url.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" + (x2.epgUrl ? '<div class="m ell" style="font-size:17px;font-family:monospace">EPG  ' + esc(x2.epgUrl.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" : "") + '<div style="margin-top:16px">' + (on2 ? "" : '<span class="chip" data-f data-pl="use" data-id="' + x2.id + '">' + ic("play", 18) + " Use this one</span>") + '<span class="chip" data-f data-pl="refresh" data-id="' + x2.id + '">' + ic("refresh", 18) + ' Refresh</span><span class="chip" data-f data-pl="edit" data-id="' + x2.id + '">' + ic("edit", 18) + " Edit</span>" + (hasAccount(x2) ? '<span class="chip" data-f data-pl="countries" data-id="' + x2.id + '">' + ic("folder", 18) + " Countries</span>" : "") + '<span class="chip" data-f data-pl="send" data-id="' + x2.id + '">' + ic("phone", 18) + ' Send with a code</span><span class="chip" data-f data-pl="remove" data-id="' + x2.id + '">' + ic("trash", 18) + " Remove</span></div></div>";
         }), h += '<p class="m" style="margin:6px 0 0;font-size:19px;line-height:1.5">Tivi only plays the playlists you add. Links, favourites, channel order and watch progress stay on this TV.</p>';
       else if (sel === "account") {
         let a = pl && pl.account;
@@ -7100,6 +7211,7 @@
     async function plAction(act, id) {
       let list = getPlaylists(), x2 = list.find((p) => p.id === id);
       if (x2) {
+        if (act === "send") return sendPlaylistFlow(x2).then(() => nav.focus(root.querySelector('[data-pl="send"][data-id="' + id + '"]')));
         if (act === "use")
           return setActivePlaylist(id), app2.reload();
         if (act === "refresh")
@@ -7180,6 +7292,9 @@
         let a = el2.getAttribute("data-act");
         if (a === "add") return app2.go("setup", {}, { push: !0 });
         if (a === "phone") return app2.go("phone", {}, { push: !0 });
+        if (a === "pl-code") return getPlaylistFlow().then((pl) => {
+          pl ? app2.go("importing", { pl }, { reset: !0 }) : nav.focus(root.querySelector('[data-act="pl-code"]'));
+        });
         if (a === "ss-show") return showScreensaver({ style: settings.ssStyle });
         let tm = el2.getAttribute("data-team");
         if (tm != null)
