@@ -1,12 +1,12 @@
 {
- "version": "3.2.6",
- "notes": "Favourite movies and series: press RED on any poster (or GREEN Options while watching) to add it. Your favourites get a heart, their own chip in Movies and Series, and a row on Home.",
+ "version": "3.2.7",
+ "notes": "The fire and rain screensavers keep going: if the video stops, Tivi starts it again, and the fire switches to the drawn fire if the video keeps failing.",
  "minShell": 1,
  "date": "2026-12-17",
  "js": {
   "file": "app.js",
-  "n": 521861,
-  "sum": "de6257ba"
+  "n": 523142,
+  "sum": "7a83130c"
  },
  "css": {
   "file": "app.css",

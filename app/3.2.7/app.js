@@ -582,6 +582,17 @@
     "This stream could not be played": "Ky transmetim nuk mund t\xEB luhet",
     "Try another channel with CH \u25B2\u25BC, or press BACK.": "Provo nj\xEB kanal tjet\xEBr me CH \u25B2\u25BC, ose shtyp BACK.",
     "Press BACK to go back.": "Shtyp BACK p\xEBr t\u2019u kthyer.",
+    "Added to favourites": "U shtua te t\xEB preferuarat",
+    "Removed from favourites": "U hoq nga t\xEB preferuarat",
+    "Favourite movies & series": "Filmat dhe serialet e preferuara",
+    "Press RED on a poster to add it to your favourites.": "Shtyp t\xEB KUQEN mbi nj\xEB poster p\xEBr ta shtuar te t\xEB preferuarat.",
+    "RED on a poster adds it to your favourites": "E KUQJA mbi nj\xEB poster e shton te t\xEB preferuarat",
+    "Add to favourites": "Shto te t\xEB preferuarat",
+    "Remove from favourites": "Hiq nga t\xEB preferuarat",
+    Memory: "Memoria",
+    "TV memory": "Memoria e televizorit",
+    "Tivi is using": "Tivi po p\xEBrdor",
+    Loaded: "T\xEB ngarkuara",
     "Tivi keeps trying every 30 seconds. Press OK to try now.": "Tivi vazhdon t\xEB provoj\xEB \xE7do 30 sekonda. Shtyp OK p\xEBr t\xEB provuar tani.",
     "No other channels watched yet": "Ende nuk ke par\xEB kanale t\xEB tjera",
     "This channel has one audio track": "Ky kanal ka vet\xEBm nj\xEB z\xEB",
@@ -1309,6 +1320,10 @@
     [/^OpenSubtitles refused the API key or login \((.*)\)\. Check them in Settings → Subtitles\.$/, "OpenSubtitles nuk e pranoi \xE7el\xEBsin ose hyrjen ($1). Kontrolloji te Cil\xEBsimet \u2192 Titrat."],
     [/^You’ve used today’s OpenSubtitles downloads\. (.*)$/, "I ke p\xEBrdorur shkarkimet e sotme t\xEB OpenSubtitles. $1"],
     [/^The stream (dropped|froze|stopped loading)\. Attempt (\d+) of (\d+)\.$/, (m, a, b, c) => "Transmetimi " + { dropped: "u nd\xEBrpre", froze: "ngriu", "stopped loading": "ndaloi s\xEB ngarkuari" }[a] + ". P\xEBrpjekja " + b + " nga " + c + "."],
+    [/^([\d.,]+ MB) free of ([\d.,]+ MB)$/, "$1 t\xEB lira nga $2"],
+    [/^([\d.,]+ MB) \(it may use up to ([\d.,]+ MB)\)$/, "$1 (mund t\xEB p\xEBrdor\xEB deri n\xEB $2)"],
+    [/^([\d.,]+) channels · ([\d.,]+) movies · ([\d.,]+) series$/, "$1 kanale \xB7 $2 filma \xB7 $3 seriale"],
+    [/^([\d.,]+) programmes$/, "$1 emisione"],
     [/^Tivi tried to reconnect (\d+) times\. Press OK to try again\.$/, "Tivi u p\xEBrpoq t\xEB rilidhet $1 her\xEB. Shtyp OK p\xEBr t\xEB provuar p\xEBrs\xEBri."],
     [/^It did not start after (\d+) tries\. Press OK to try again\.$/, "Nuk nisi pas $1 p\xEBrpjekjesh. Shtyp OK p\xEBr t\xEB provuar p\xEBrs\xEBri."],
     [/^(\d+) of (\d+) shown · names, colours, icons$/, "$1 nga $2 t\xEB shfaqura \xB7 emra, ngjyra, ikona"],
@@ -1443,146 +1458,71 @@
     }
   };
 
-  // src/js/ui.js
-  var KEYCOL = { red: "#E5484D", green: "#30A46C", yellow: "#F5D90A", blue: "#3E63DD" };
-  function hints(items) {
-    return '<div class="kbd-hints">' + items.filter(Boolean).map((h) => KEYCOL[h[0]] ? '<span class="kh" data-key="' + h[0] + '"><i style="background:' + KEYCOL[h[0]] + '"></i>' + esc(h[1]) + "</span>" : '<span class="kh"><b>' + esc(h[0]) + "</b>" + esc(h[1]) + "</span>").join("") + "</div>";
+  // src/js/media.js
+  var live = [];
+  function track(el2) {
+    return el2 && live.indexOf(el2) < 0 && live.push(el2), el2;
   }
-  function img(src, cls) {
-    return src ? "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src) + '" onerror="this.parentNode&&this.parentNode.removeChild(this)" alt="">' : "";
+  function untrack(el2) {
+    let i2 = live.indexOf(el2);
+    i2 >= 0 && live.splice(i2, 1);
   }
-  function art(name, w) {
-    let p = palette(name), r = Math.round(w * 1.1);
-    return '<div class="art" style="background:linear-gradient(165deg,' + p[0] + " 10%," + p[1] + ' 130%)"><div class="ring" style="width:' + r + "px;height:" + r + "px;top:" + -Math.round(w * 0.25) + "px;right:" + -Math.round(w * 0.35) + 'px"></div></div>';
+  function parkMedia() {
+    live.forEach((el2) => {
+      if (el2._park) return;
+      let src = el2.getAttribute("src");
+      if (src) {
+        el2._park = { src, t: el2.currentTime || 0, play: !el2.paused, vol: el2.volume };
+        try {
+          el2.pause(), el2.removeAttribute("src"), el2.load();
+        } catch (e) {
+        }
+      }
+    }), closeTrailer();
   }
-  function thumb(url, size) {
-    return url ? String(url).replace(/(image\.tmdb\.org\/t\/p\/)[^\/]+\//, "$1" + (size || "w342") + "/") : "";
+  function unparkMedia() {
+    live.forEach((el2) => {
+      let p = el2._park;
+      if (p) {
+        el2._park = null;
+        try {
+          if (el2.src = p.src, p.t && (el2.currentTime = p.t), el2.volume = p.vol, p.play) {
+            let r = el2.play();
+            r && r.catch && r.catch(() => {
+            });
+          }
+        } catch (e) {
+        }
+      }
+    });
   }
-  function loadVisible(root, margin) {
-    if (!root) return;
-    let m = margin == null ? 200 : margin, W3 = window.innerWidth || 1920, H2 = window.innerHeight || 1080, list = root.querySelectorAll("img[data-src]");
-    for (let i2 = 0; i2 < list.length; i2++) {
-      let im = list[i2], r = (im.parentNode || im).getBoundingClientRect();
-      r.right < -m || r.left > W3 + m || r.bottom < -m || r.top > H2 + m || !r.width && !r.height || (im.src = im.getAttribute("data-src"), im.removeAttribute("data-src"));
+  function releaseAll() {
+    parkMedia();
+    try {
+      let av = window.webapis && window.webapis.avplay;
+      if (av) {
+        try {
+          av.stop();
+        } catch (e) {
+        }
+        try {
+          av.close();
+        } catch (e) {
+        }
+      }
+    } catch (e) {
     }
   }
-  function poster(item, o) {
-    let w = o.w, h = o.h, pic = thumb(item.logo), im = pic ? o.lazy ? '<img data-src="' + esc(pic) + '" onerror="this.parentNode&&this.parentNode.removeChild(this)" alt="">' : img(pic) : "", prog = o.prog ? '<div class="pb"><div class="bar"><i style="width:' + o.prog + '%"></i></div></div>' : "";
-    return '<div class="poster" data-f ' + (o.attrs || "") + ' style="' + (o.style || "") + "width:" + w + "px;height:" + h + 'px">' + art(item.name, w) + '<div class="pt" style="font-size:' + (w < 200 ? 22 : 26) + 'px">' + esc(item.name) + "</div>" + im + (o.prog ? '<div class="shade"></div>' : "") + (o.tag ? '<span class="tag">' + esc(o.tag) + "</span>" : "") + prog + "</div>";
+  var trailerClose = null;
+  function onTrailer(close) {
+    trailerClose = close;
   }
-  window.lumLogoErr = function(im) {
-    let p = im.parentNode;
-    p && (p.className = "logo-t", p.style.background = p.getAttribute("data-c"), p.textContent = p.getAttribute("data-t"));
-  };
-  function logoTile(ch, size) {
-    let s = size || 56;
-    return ch.logo ? '<div class="logo-t img" data-c="' + logoColor(ch.name) + '" data-t="' + esc(initials(ch.name)) + '" style="width:' + s + "px;height:" + s + "px;font-size:" + Math.round(s * 0.22) + 'px"><img src="' + esc(ch.logo) + '" alt="" onerror="lumLogoErr(this)"></div>' : '<div class="logo-t" style="width:' + s + "px;height:" + s + "px;background:" + logoColor(ch.name) + ";font-size:" + Math.round(s * 0.22) + 'px">' + esc(initials(ch.name)) + "</div>";
-  }
-  function wideCard(o) {
-    return '<div class="wide" data-f ' + (o.attrs || "") + '><div class="th">' + art(o.name, 380) + img(o.logo) + '<div class="play">' + ic("play", 26) + '</div></div><div class="bar"><i style="width:' + (o.pct || 0) + '%"></i></div><div class="wt"><div class="ell">' + esc(o.title) + '</div><div class="m ell" style="font-size:17px;margin-top:4px">' + esc(o.meta) + "</div></div></div>";
-  }
-  var toastT;
-  function toast(text, icon, ms) {
-    let t = $("#toast");
-    t.innerHTML = (icon ? ic(icon, 28) : "") + "<span>" + esc(text) + "</span>", t.classList.add("on"), clearTimeout(toastT), toastT = setTimeout(() => t.classList.remove("on"), ms || 3200);
-  }
-  function dialog(o) {
-    return new Promise((resolve) => {
-      let m = $("#modal"), html = '<div class="dlg">' + (o.title ? "<h2>" + esc(o.title) + "</h2>" : "") + (o.text ? "<p>" + esc(o.text) + "</p>" : "") + (o.html || "");
-      o.options && (html += '<div class="dlg-opts" data-scroll="y" data-pad="40" style="max-height:640px;overflow:hidden;padding:6px">', o.options.forEach((op, i2) => {
-        html += '<div class="lrow' + (op.on ? " sel" : "") + '" data-f data-i="' + i2 + '" data-kind="opt"><div class="fill"><div class="t">' + esc(op.label) + "</div>" + (op.sub ? '<div class="s">' + esc(op.sub) + "</div>" : "") + "</div>" + (op.on ? '<span class="ic" style="margin:0">' + ic("check", 28) + "</span>" : "") + "</div>";
-      }), html += "</div>"), o.buttons && (html += '<div class="row" style="margin-top:10px">', o.buttons.forEach((b, i2) => html += '<button class="btn' + (b.pri ? " pri" : "") + '" data-f data-i="' + i2 + '" data-kind="btn">' + (b.icon ? ic(b.icon, 24) : "") + esc(b.label) + "</button>"), html += "</div>"), html += "</div>", m.innerHTML = html, m.className = o.cls || "", m.classList.add("on");
-      let autoT = o.timeout ? setTimeout(() => close(null), o.timeout) : 0, close = (v) => {
-        clearTimeout(autoT), m.classList.contains("on") && (m.classList.remove("on"), m.innerHTML = "", nav.popLayer(), resolve(v));
-      };
-      nav.pushLayer(m, {
-        onSelect(el2) {
-          let i2 = +el2.getAttribute("data-i");
-          el2.getAttribute("data-kind") === "opt" ? close(o.options[i2].value) : el2.getAttribute("data-kind") === "btn" ? close(o.buttons[i2].value) : o.onSelect && o.onSelect(el2, close);
-        },
-        onBack() {
-          close(null);
-        },
-        onKey(a, e) {
-          return o.onKey ? o.onKey(a, e, close) : !1;
-        },
-        onRawKey: o.onRawKey
-      }), o.onReady && o.onReady(close);
-      let first = null;
-      o.options && (first = m.querySelector(".lrow.sel") || m.querySelector(".lrow")), !first && o.focus != null && (first = m.querySelectorAll("[data-f]")[o.focus]), nav.focus(first || nav.first(m));
-    });
-  }
-  function confirm(title, text, yes, no) {
-    return dialog({ title, text, buttons: [{ label: yes || "OK", value: !0, pri: !0 }, { label: no || "Cancel", value: !1 }] }).then((v) => !!v);
-  }
-  function promptText(title, value, label) {
-    let osk = null, closeFn = null, p = dialog({
-      title,
-      html: '<div class="field editing" id="pt-field" style="height:70px;margin-bottom:18px;font-size:30px"></div><div id="pt-osk"></div>',
-      onReady(close) {
-        closeFn = close;
-      },
-      onSelect(el2) {
-        osk && osk.select(el2);
-      },
-      onRawKey(e) {
-        return osk ? e.keyCode === 13 && !(nav.cur && nav.cur.getAttribute("data-k")) ? (closeFn(osk.value.trim() || null), !0) : e.keyCode === 8 || e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey ? osk.raw(e) : !1 : !1;
-      }
-    }), m = $("#modal"), f = m.querySelector("#pt-field");
-    return f.textContent = value || "", osk = new OSK(m.querySelector("#pt-osk"), {
-      mode: "text",
-      compact: !0,
-      value: value || "",
-      doneLabel: label || "Save",
-      onChange: (v) => f.textContent = v,
-      onDone: () => {
-        closeFn(osk.value.trim() || null);
-      },
-      refocus: (n) => nav.focus(n)
-    }), nav.focus(m.querySelector("#pt-osk .k")), window.tiviTextIn = (v) => {
-      osk.set ? osk.set(String(v)) : (osk.value = String(v), f.textContent = osk.value), toast("Text from your phone", "phone");
-    }, p.then(() => {
-      window.tiviTextIn = null;
-    }), p;
-  }
-  function playTrailer(id) {
-    let d = document.createElement("div");
-    d.id = "trailer", d.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe><div class="tr-hint">BACK to close</div>', $("#root").appendChild(d), nav.pushLayer(d, {
-      onBack() {
-        nav.popLayer(), d.remove();
-      },
-      onKey(a) {
-        return a === "stop" && (nav.popLayer(), d.remove()), !0;
-      }
-    }), nav.cur = null;
-  }
-  function askPin(title, text) {
-    let pin = "", dots = () => {
-      let d = document.getElementById("pin-dots");
-      d && (d.innerHTML = [0, 1, 2, 3].map((i2) => '<span class="pin-dot' + (i2 < pin.length ? " on" : "") + '"></span>').join(""));
-    };
-    return dialog({
-      title,
-      text: text || "",
-      html: '<div id="pin-dots" class="pin-dots"></div><div class="pin-pad">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok"].map((k) => '<button class="btn pin-k" data-f data-pin="' + k + '">' + (k === "del" ? "\u232B" : k === "ok" ? "OK" : k) + "</button>").join("") + "</div>",
-      onReady() {
-        dots();
-      },
-      onSelect(el2, close) {
-        let k = el2.getAttribute("data-pin");
-        if (k) {
-          if (k === "del") pin = pin.slice(0, -1);
-          else if (k === "ok") {
-            pin.length === 4 && close(pin);
-            return;
-          } else pin.length < 4 && (pin += k);
-          dots(), pin.length === 4 && setTimeout(() => close(pin), 150);
-        }
-      },
-      onKey(a, e, close) {
-        return /^d\d$/.test(a) ? (pin.length < 4 && (pin += a.charAt(1)), dots(), pin.length === 4 && setTimeout(() => close(pin), 150), !0) : !1;
-      }
-    });
+  function closeTrailer() {
+    let f = trailerClose;
+    if (trailerClose = null, f) try {
+      f();
+    } catch (e) {
+    }
   }
 
   // src/js/store.js
@@ -1812,6 +1752,152 @@
   }
   function dropState(pid) {
     ls.del("state." + pid);
+  }
+
+  // src/js/ui.js
+  var KEYCOL = { red: "#E5484D", green: "#30A46C", yellow: "#F5D90A", blue: "#3E63DD" };
+  function hints(items) {
+    return '<div class="kbd-hints">' + items.filter(Boolean).map((h) => KEYCOL[h[0]] ? '<span class="kh" data-key="' + h[0] + '"><i style="background:' + KEYCOL[h[0]] + '"></i>' + esc(h[1]) + "</span>" : '<span class="kh"><b>' + esc(h[0]) + "</b>" + esc(h[1]) + "</span>").join("") + "</div>";
+  }
+  function img(src, cls) {
+    return src ? "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(src) + '" onerror="this.parentNode&&this.parentNode.removeChild(this)" alt="">' : "";
+  }
+  function art(name, w) {
+    let p = palette(name), r = Math.round(w * 1.1);
+    return '<div class="art" style="background:linear-gradient(165deg,' + p[0] + " 10%," + p[1] + ' 130%)"><div class="ring" style="width:' + r + "px;height:" + r + "px;top:" + -Math.round(w * 0.25) + "px;right:" + -Math.round(w * 0.35) + 'px"></div></div>';
+  }
+  function thumb(url, size) {
+    return url ? String(url).replace(/(image\.tmdb\.org\/t\/p\/)[^\/]+\//, "$1" + (size || "w342") + "/") : "";
+  }
+  function loadVisible(root, margin) {
+    if (!root) return;
+    let m = margin == null ? 200 : margin, W3 = window.innerWidth || 1920, H2 = window.innerHeight || 1080, list = root.querySelectorAll("img[data-src]");
+    for (let i2 = 0; i2 < list.length; i2++) {
+      let im = list[i2], r = (im.parentNode || im).getBoundingClientRect();
+      r.right < -m || r.left > W3 + m || r.bottom < -m || r.top > H2 + m || !r.width && !r.height || (im.src = im.getAttribute("data-src"), im.removeAttribute("data-src"));
+    }
+  }
+  function poster(item, o) {
+    let w = o.w, h = o.h, pic = thumb(item.logo), im = pic ? o.lazy ? '<img data-src="' + esc(pic) + '" onerror="this.parentNode&&this.parentNode.removeChild(this)" alt="">' : img(pic) : "", prog = o.prog ? '<div class="pb"><div class="bar"><i style="width:' + o.prog + '%"></i></div></div>' : "", favId = item.id && (item.eps || item.url) ? item.id : "", fav = favId && state.myList && state.myList.indexOf(favId) >= 0 ? '<span class="fav-h">' + ic("heartf", 22) + "</span>" : "";
+    return '<div class="poster" data-f ' + (favId ? 'data-fav="' + esc(favId) + '" ' : "") + (o.attrs || "") + ' style="' + (o.style || "") + "width:" + w + "px;height:" + h + 'px">' + art(item.name, w) + '<div class="pt" style="font-size:' + (w < 200 ? 22 : 26) + 'px">' + esc(item.name) + "</div>" + im + (o.prog ? '<div class="shade"></div>' : "") + (o.tag ? '<span class="tag">' + esc(o.tag) + "</span>" : "") + prog + fav + "</div>";
+  }
+  window.lumLogoErr = function(im) {
+    let p = im.parentNode;
+    p && (p.className = "logo-t", p.style.background = p.getAttribute("data-c"), p.textContent = p.getAttribute("data-t"));
+  };
+  function logoTile(ch, size) {
+    let s = size || 56;
+    return ch.logo ? '<div class="logo-t img" data-c="' + logoColor(ch.name) + '" data-t="' + esc(initials(ch.name)) + '" style="width:' + s + "px;height:" + s + "px;font-size:" + Math.round(s * 0.22) + 'px"><img src="' + esc(ch.logo) + '" alt="" onerror="lumLogoErr(this)"></div>' : '<div class="logo-t" style="width:' + s + "px;height:" + s + "px;background:" + logoColor(ch.name) + ";font-size:" + Math.round(s * 0.22) + 'px">' + esc(initials(ch.name)) + "</div>";
+  }
+  function wideCard(o) {
+    return '<div class="wide" data-f ' + (o.attrs || "") + '><div class="th">' + art(o.name, 380) + img(o.logo) + '<div class="play">' + ic("play", 26) + '</div></div><div class="bar"><i style="width:' + (o.pct || 0) + '%"></i></div><div class="wt"><div class="ell">' + esc(o.title) + '</div><div class="m ell" style="font-size:17px;margin-top:4px">' + esc(o.meta) + "</div></div></div>";
+  }
+  var toastT;
+  function toast(text, icon, ms) {
+    let t = $("#toast");
+    t.innerHTML = (icon ? ic(icon, 28) : "") + "<span>" + esc(text) + "</span>", t.classList.add("on"), clearTimeout(toastT), toastT = setTimeout(() => t.classList.remove("on"), ms || 3200);
+  }
+  function dialog(o) {
+    return new Promise((resolve) => {
+      let m = $("#modal"), html = '<div class="dlg">' + (o.title ? "<h2>" + esc(o.title) + "</h2>" : "") + (o.text ? "<p>" + esc(o.text) + "</p>" : "") + (o.html || "");
+      o.options && (html += '<div class="dlg-opts" data-scroll="y" data-pad="40" style="max-height:640px;overflow:hidden;padding:6px">', o.options.forEach((op, i2) => {
+        html += '<div class="lrow' + (op.on ? " sel" : "") + '" data-f data-i="' + i2 + '" data-kind="opt"><div class="fill"><div class="t">' + esc(op.label) + "</div>" + (op.sub ? '<div class="s">' + esc(op.sub) + "</div>" : "") + "</div>" + (op.on ? '<span class="ic" style="margin:0">' + ic("check", 28) + "</span>" : "") + "</div>";
+      }), html += "</div>"), o.buttons && (html += '<div class="row" style="margin-top:10px">', o.buttons.forEach((b, i2) => html += '<button class="btn' + (b.pri ? " pri" : "") + '" data-f data-i="' + i2 + '" data-kind="btn">' + (b.icon ? ic(b.icon, 24) : "") + esc(b.label) + "</button>"), html += "</div>"), html += "</div>", m.innerHTML = html, m.className = o.cls || "", m.classList.add("on");
+      let autoT = o.timeout ? setTimeout(() => close(null), o.timeout) : 0, close = (v) => {
+        clearTimeout(autoT), m.classList.contains("on") && (m.classList.remove("on"), m.innerHTML = "", nav.popLayer(), resolve(v));
+      };
+      nav.pushLayer(m, {
+        onSelect(el2) {
+          let i2 = +el2.getAttribute("data-i");
+          el2.getAttribute("data-kind") === "opt" ? close(o.options[i2].value) : el2.getAttribute("data-kind") === "btn" ? close(o.buttons[i2].value) : o.onSelect && o.onSelect(el2, close);
+        },
+        onBack() {
+          close(null);
+        },
+        onKey(a, e) {
+          return o.onKey ? o.onKey(a, e, close) : !1;
+        },
+        onRawKey: o.onRawKey
+      }), o.onReady && o.onReady(close);
+      let first = null;
+      o.options && (first = m.querySelector(".lrow.sel") || m.querySelector(".lrow")), !first && o.focus != null && (first = m.querySelectorAll("[data-f]")[o.focus]), nav.focus(first || nav.first(m));
+    });
+  }
+  function confirm(title, text, yes, no) {
+    return dialog({ title, text, buttons: [{ label: yes || "OK", value: !0, pri: !0 }, { label: no || "Cancel", value: !1 }] }).then((v) => !!v);
+  }
+  function promptText(title, value, label) {
+    let osk = null, closeFn = null, p = dialog({
+      title,
+      html: '<div class="field editing" id="pt-field" style="height:70px;margin-bottom:18px;font-size:30px"></div><div id="pt-osk"></div>',
+      onReady(close) {
+        closeFn = close;
+      },
+      onSelect(el2) {
+        osk && osk.select(el2);
+      },
+      onRawKey(e) {
+        return osk ? e.keyCode === 13 && !(nav.cur && nav.cur.getAttribute("data-k")) ? (closeFn(osk.value.trim() || null), !0) : e.keyCode === 8 || e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey ? osk.raw(e) : !1 : !1;
+      }
+    }), m = $("#modal"), f = m.querySelector("#pt-field");
+    return f.textContent = value || "", osk = new OSK(m.querySelector("#pt-osk"), {
+      mode: "text",
+      compact: !0,
+      value: value || "",
+      doneLabel: label || "Save",
+      onChange: (v) => f.textContent = v,
+      onDone: () => {
+        closeFn(osk.value.trim() || null);
+      },
+      refocus: (n) => nav.focus(n)
+    }), nav.focus(m.querySelector("#pt-osk .k")), window.tiviTextIn = (v) => {
+      osk.set ? osk.set(String(v)) : (osk.value = String(v), f.textContent = osk.value), toast("Text from your phone", "phone");
+    }, p.then(() => {
+      window.tiviTextIn = null;
+    }), p;
+  }
+  function playTrailer(id) {
+    let d = document.createElement("div");
+    d.id = "trailer", d.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe><div class="tr-hint">BACK to close</div>', $("#root").appendChild(d);
+    let close = () => {
+      onTrailer(null), nav.top() && nav.top().el === d && nav.popLayer(), d.remove();
+    };
+    onTrailer(close), nav.pushLayer(d, {
+      onBack() {
+        close();
+      },
+      onKey(a) {
+        return a === "stop" && close(), !0;
+      }
+    }), nav.cur = null;
+  }
+  function askPin(title, text) {
+    let pin = "", dots = () => {
+      let d = document.getElementById("pin-dots");
+      d && (d.innerHTML = [0, 1, 2, 3].map((i2) => '<span class="pin-dot' + (i2 < pin.length ? " on" : "") + '"></span>').join(""));
+    };
+    return dialog({
+      title,
+      text: text || "",
+      html: '<div id="pin-dots" class="pin-dots"></div><div class="pin-pad">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "del", "0", "ok"].map((k) => '<button class="btn pin-k" data-f data-pin="' + k + '">' + (k === "del" ? "\u232B" : k === "ok" ? "OK" : k) + "</button>").join("") + "</div>",
+      onReady() {
+        dots();
+      },
+      onSelect(el2, close) {
+        let k = el2.getAttribute("data-pin");
+        if (k) {
+          if (k === "del") pin = pin.slice(0, -1);
+          else if (k === "ok") {
+            pin.length === 4 && close(pin);
+            return;
+          } else pin.length < 4 && (pin += k);
+          dots(), pin.length === 4 && setTimeout(() => close(pin), 150);
+        }
+      },
+      onKey(a, e, close) {
+        return /^d\d$/.test(a) ? (pin.length < 4 && (pin += a.charAt(1)), dots(), pin.length === 4 && setTimeout(() => close(pin), 150), !0) : !1;
+      }
+    });
   }
 
   // src/js/pair.js
@@ -2054,10 +2140,11 @@
     let a = parseAttrs(first);
     return (a["url-tvg"] || a["x-tvg-url"] || a["tvg-url"] || "").split(",")[0].trim();
   }
+  var own = (s) => s && s.length > 12 ? (" " + s).slice(1) : s;
   async function parseM3U(text, onProgress) {
     if (text.charCodeAt(0) === 65279 && (text = text.slice(1)), text.indexOf("#EXTM3U") < 0 && text.indexOf("#EXTINF") < 0)
       throw new Error("This link did not return an M3U playlist. Check the link and try again.");
-    let lines = text.split(/\r?\n/), out = { epgUrl: sniffEpgUrl(text), live: [], movies: [], series: [], groups: { live: [], movies: [], series: [] } }, seenGroup = { live: {}, movies: {}, series: {} }, showMap = {}, seenIds = {}, cur2 = null, extgrp = "", N = lines.length;
+    let lines = text.split(/\r?\n/), out = { epgUrl: sniffEpgUrl(text), live: [], movies: [], series: [], groups: { live: [], movies: [], series: [] } }, seenGroup = { live: {}, movies: {}, series: {} }, showMap = {}, seenIds = {}, cur2 = null, extgrp = "", G = {}, N = lines.length;
     for (let i2 = 0; i2 < N; i2++) {
       i2 % 5e3 === 0 && onProgress && (onProgress(i2 / N), await new Promise((r) => setTimeout(r, 0)));
       let line = lines[i2].trim();
@@ -2067,9 +2154,9 @@
         continue;
       }
       cur2 || (cur2 = { attrs: {}, name: line.split("/").pop() });
-      let a = cur2.attrs, url = line, rawName = cur2.name || a["tvg-name"] || url.split("/").pop(), group = (a["group-title"] || extgrp || "Other").trim() || "Other", logo = a["tvg-logo"] || a.logo || "", kind = classify(url, group, rawName), id = hash(url);
+      let a = cur2.attrs, url = own(line), rawName = own(cur2.name || a["tvg-name"] || url.split("/").pop()), g0 = (a["group-title"] || extgrp || "Other").trim() || "Other", group = G[g0] || (G[g0] = own(g0)), logo = own(a["tvg-logo"] || a.logo || ""), kind = classify(url, group, rawName), id = hash(url);
       if (seenIds[id] && (id = id + "_" + i2), seenIds[id] = 1, kind === "live")
-        out.live.push({ id, name: rawName, logo, group, url, epgId: a["tvg-id"] || "", tvgName: a["tvg-name"] || "", catchup: +(a["catchup-days"] || a["tvg-rec"] || 0) || 0 }), seenGroup.live[group] || (seenGroup.live[group] = 1, out.groups.live.push(group));
+        out.live.push({ id, name: rawName, logo, group, url, epgId: own(a["tvg-id"] || ""), tvgName: own(a["tvg-name"] || ""), catchup: +(a["catchup-days"] || a["tvg-rec"] || 0) || 0 }), seenGroup.live[group] || (seenGroup.live[group] = 1, out.groups.live.push(group));
       else if (kind === "movie") {
         let ym = rawName.match(YEAR_RE), title = cleanName(ym ? rawName.slice(0, ym.index) : rawName).replace(/[\s\-|]+$/, "");
         out.movies.push({ id, name: title || rawName, year: ym ? +ym[1] : 0, logo, group, url, n: out.movies.length }), seenGroup.movies[group] || (seenGroup.movies[group] = 1, out.groups.movies.push(group));
@@ -2628,6 +2715,52 @@
     var l = d.length;
     return (d[l - 4] | d[l - 3] << 8 | d[l - 2] << 16 | d[l - 1] << 24) >>> 0;
   };
+  var Inflate = /* @__PURE__ */ (function() {
+    function Inflate2(opts, cb) {
+      typeof opts == "function" && (cb = opts, opts = {}), this.ondata = cb;
+      var dict = opts && opts.dictionary && opts.dictionary.subarray(-32768);
+      this.s = { i: 0, b: dict ? dict.length : 0 }, this.o = new u8(32768), this.p = new u8(0), dict && this.o.set(dict);
+    }
+    return Inflate2.prototype.e = function(c) {
+      if (this.ondata || err(5), this.d && err(4), !this.p.length)
+        this.p = c;
+      else if (c.length) {
+        var n = new u8(this.p.length + c.length);
+        n.set(this.p), n.set(c, this.p.length), this.p = n;
+      }
+    }, Inflate2.prototype.c = function(final) {
+      this.s.i = +(this.d = final || !1);
+      var bts = this.s.b, dt = inflt(this.p, this.s, this.o);
+      if (this.ondata(slc(dt, bts, this.s.b), this.d), this.o = new u8(dt.buffer, dt.byteOffset), this.s.b > 262144) {
+        var w = this.o.subarray(this.s.b - 32768, this.s.b);
+        this.o.length > 1048575 && (this.o = new u8(524288)), this.o.set(w), this.s.b = 32768;
+      }
+      this.p = slc(this.p, this.s.p / 8 | 0), this.s.p &= 7;
+    }, Inflate2.prototype.push = function(chunk, final) {
+      this.e(chunk), this.c(final);
+    }, Inflate2;
+  })();
+  var Gunzip = /* @__PURE__ */ (function() {
+    function Gunzip2(opts, cb) {
+      this.v = 1, this.r = 0, Inflate.call(this, opts, cb);
+    }
+    return Gunzip2.prototype.push = function(chunk, final) {
+      for (; ; ) {
+        if (Inflate.prototype.e.call(this, chunk), this.r += chunk.length, this.v) {
+          var p = this.p.subarray(this.v - 1), s = p.length > 3 ? gzs(p) : 4;
+          if (s > p.length) {
+            if (!final)
+              return;
+          } else this.v > 1 && this.onmember && this.onmember(this.r - p.length);
+          this.p = p.subarray(s), this.v = 0;
+        }
+        if (Inflate.prototype.c.call(this, 0), !this.s.f || this.s.l)
+          break;
+        this.v = shft(this.s.p) + 9, this.s = { i: 0 }, this.o = new u8(0), chunk = new u8(0);
+      }
+      final && Inflate.prototype.c.call(this, final);
+    }, Gunzip2;
+  })();
   function gunzipSync(data, opts) {
     var st = gzs(data), sc = data.length - st - 8, su = gzl(data);
     return (sc < 0 || su > sc * 1032) && err(6, "invalid gzip data"), inflt(data.subarray(st, -8), { i: 2 }, opts && opts.out || new u8(su), opts && opts.dictionary);
@@ -2661,49 +2794,94 @@
     }
     return t;
   }
-  async function loadEpg(url, live, onProgress) {
+  async function loadEpg(url, live2, onProgress) {
+    if (window.fetch && window.ReadableStream && window.TextDecoder) {
+      let got = 0;
+      try {
+        return await streamEpg(url, live2, onProgress, (n) => got = n);
+      } catch (e) {
+        if (got) throw e;
+      }
+    }
     let buf = await fetchText(url, { binary: !0, timeout: 3e5, onProgress: (l, t) => onProgress && onProgress(t ? l / t * 0.5 : 0.25) }), bytes = new Uint8Array(buf);
     bytes[0] === 31 && bytes[1] === 139 && (bytes = gunzipSync(bytes));
     let text = new TextDecoder("utf-8").decode(bytes);
-    if (text.indexOf("<tv") < 0) throw new Error("The guide link did not return XMLTV data.");
-    return parseXmltv(text, live, onProgress);
+    if (bytes = null, text.indexOf("<tv") < 0) throw new Error("The guide link did not return XMLTV data.");
+    let P2 = xmltvParser(live2);
+    return await P2.push(text, (f) => onProgress && onProgress(0.5 + f * 0.5)), onProgress && onProgress(1), P2.end();
   }
-  async function parseXmltv(text, live, onProgress) {
+  async function streamEpg(url, live2, onProgress, onBytes) {
+    let ctl = window.AbortController ? new AbortController() : null, timer2 = setTimeout(() => ctl && ctl.abort(), 3e5);
+    try {
+      let r = await fetch(url, ctl ? { signal: ctl.signal } : {});
+      if (!r.ok) throw Object.assign(new Error("The server answered " + r.status + (r.statusText ? " " + r.statusText : "")), { http: !0 });
+      let total = +r.headers.get("content-length") || 0, reader = r.body.getReader(), P2 = xmltvParser(live2), dec = new TextDecoder("utf-8"), seen3 = 0, gz = null, first = !0, isXml = !1, pending = Promise.resolve(), feed = (txt) => {
+        !isXml && txt.indexOf("<tv") >= 0 && (isXml = !0), pending = pending.then(() => P2.push(txt));
+      };
+      for (; ; ) {
+        let x2 = await reader.read();
+        if (x2.done) break;
+        let u82 = x2.value;
+        seen3 += u82.length, onBytes(seen3), first && (first = !1, u82[0] === 31 && u82[1] === 139 && (gz = new Gunzip((d, fin) => feed(dec.decode(d, { stream: !fin }))))), gz ? gz.push(u82, !1) : feed(dec.decode(u82, { stream: !0 })), await pending, onProgress && onProgress(total ? Math.min(0.98, seen3 / total) : 0.5);
+      }
+      if (gz ? gz.push(new Uint8Array(0), !0) : feed(dec.decode()), await pending, !isXml) throw new Error("The guide link did not return XMLTV data.");
+      return onProgress && onProgress(1), P2.end();
+    } catch (e) {
+      throw e && e.http && onBytes(1), e;
+    } finally {
+      clearTimeout(timer2);
+    }
+  }
+  function own2(s) {
+    return s.length > 12 ? (" " + s).slice(1) : s;
+  }
+  function xmltvParser(live2) {
     let byId = {}, byName = {};
-    for (let i2 = 0; i2 < live.length; i2++) {
-      let c = live[i2];
+    for (let i2 = 0; i2 < live2.length; i2++) {
+      let c = live2[i2];
       c.epgId && (byId[c.epgId.toLowerCase()] = byId[c.epgId.toLowerCase()] || []).push(c.id);
       let n = norm(c.tvgName || c.name);
       n && (byName[n] = byName[n] || []).push(c.id);
     }
-    let target = {}, chRe = /<channel\b([^>]*)>([\s\S]*?)<\/channel>/g, m;
-    for (; m = chRe.exec(text); ) {
-      let xid = attr(m[1], "id");
-      if (!xid) continue;
+    let target = {}, map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, rest = "", count = 0;
+    function channel(head, body) {
+      let xid = attr(head, "id");
+      if (!xid) return;
       let ids = byId[xid.toLowerCase()];
       if (!ids) {
         let dn = /<display-name[^>]*>([\s\S]*?)<\/display-name>/g, d;
-        for (; !ids && (d = dn.exec(m[2])); ) ids = byName[norm(xmlDecode(d[1]))];
+        for (; !ids && (d = dn.exec(body)); ) ids = byName[norm(xmlDecode(d[1]))];
       }
       ids || (ids = byName[norm(xid.replace(/\.[a-z]{2,3}$/i, ""))]), ids && (target[xid] = ids);
     }
-    let map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, prRe = /<programme\b([^>]*)>([\s\S]*?)<\/programme>/g, count = 0, len = text.length;
-    for (; m = prRe.exec(text); ) {
-      ++count % 2e4 === 0 && (onProgress && onProgress(0.5 + m.index / len * 0.5), await new Promise((r) => setTimeout(r, 0)));
-      let a = m[1], xid = attr(a, "channel"), ids = target[xid];
+    function programme(a, body) {
+      let xid = attr(a, "channel"), ids = target[xid];
       if (!ids) {
-        if (ids = byId[xid.toLowerCase()], !ids) continue;
+        if (ids = byId[xid.toLowerCase()], !ids) return;
         target[xid] = ids;
       }
       let start = xmltvTime(attr(a, "start")), stop2 = xmltvTime(attr(a, "stop")) || start + 18e5;
-      if (stop2 < from || start > to) continue;
-      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(m[2]), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(m[2]), prog = [start, stop2, t ? xmlDecode(t[1]) : "", d ? xmlDecode(d[1]).slice(0, 400) : ""];
+      if (stop2 < from || start > to) return;
+      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(body), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(body), prog = [start, stop2, t ? own2(xmlDecode(t[1])) : "", d ? own2(xmlDecode(d[1]).slice(0, 400)) : ""];
       for (let i2 = 0; i2 < ids.length; i2++) (map[ids[i2]] = map[ids[i2]] || []).push(prog);
     }
-    let matched = 0;
-    for (let k in map)
-      map[k].sort((x2, y) => x2[0] - y[0]), matched++;
-    return onProgress && onProgress(1), { updated: now, matched, map };
+    return {
+      // onFrac(0..1) reports progress through this piece (used when the whole file comes at once).
+      async push(txt, onFrac) {
+        let s = rest ? rest + txt : txt, re = /<(channel|programme)\b([^>]*)>([\s\S]*?)<\/\1>/g, m, end = 0;
+        for (; m = re.exec(s); )
+          m[1] === "channel" ? channel(m[2], m[3]) : programme(m[2], m[3]), end = re.lastIndex, ++count % 2e4 === 0 && (onFrac && onFrac(m.index / s.length), await new Promise((r) => setTimeout(r, 0)));
+        let tail = s.slice(end), k = Math.max(tail.lastIndexOf("<channel"), tail.lastIndexOf("<programme"));
+        rest = k >= 0 ? tail.slice(k) : tail.slice(-12);
+      },
+      end() {
+        rest = "";
+        let matched = 0;
+        for (let k in map)
+          map[k].sort((x2, y) => x2[0] - y[0]), matched++;
+        return { updated: now, matched, map };
+      }
+    };
   }
   function progsFor(epg, chId) {
     return epg && epg.map && epg.map[chId] || null;
@@ -3489,7 +3667,7 @@
     if (!kind || kind === "off") return null;
     let target = VOL[vol || settings.ssSoundVol] || 0.7, src = "sounds/" + kind + ".mp3", a = [new Audio(src), new Audio(src)], cur2 = 0, dead = !1, master = 0;
     a.forEach((x2) => {
-      x2.preload = "auto", x2.volume = 0, x2.loop = !1;
+      x2.preload = "auto", x2.volume = 0, x2.loop = !1, track(x2);
     });
     function play(x2) {
       x2.currentTime = 0;
@@ -3519,7 +3697,7 @@
       kind,
       stop() {
         if (dead) return;
-        dead = !0, clearInterval(t);
+        dead = !0, clearInterval(t), a.forEach(untrack);
         let v = 1, f = setInterval(() => {
           v -= 0.15, a.forEach((x2) => {
             try {
@@ -3593,6 +3771,7 @@
     };
   }
   function videoScene(box, kind, opts) {
+    if (window.webapis && window.webapis.avplay || window.TiviNative) return loopScene(box, kind, opts);
     box.innerHTML = '<div class="ss-vid"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div class="ss-vid-shade"></div></div>';
     let v = box.querySelectorAll("video"), src = "video/" + kind + ".mp4", cur2 = 0, dead = !1, fb = null, FADE2 = 0.3;
     function start(x2) {
@@ -3602,8 +3781,8 @@
       });
     }
     v.forEach((x2, i2) => {
-      x2.src = src, x2.style.opacity = i2 ? 0 : 1, x2.addEventListener("error", () => {
-        dead || fb || kind === "fire" && (fb = fireplace(box, opts));
+      track(x2), x2.src = src, x2.style.opacity = i2 ? 0 : 1, x2.addEventListener("error", () => {
+        dead || fb || !x2.getAttribute("src") || kind === "fire" && (fb = fireplace(box, opts));
       });
     }), start(v[0]);
     let t = setInterval(() => {
@@ -3619,11 +3798,65 @@
     return {
       destroy() {
         dead = !0, clearInterval(t), v.forEach((x2) => {
+          untrack(x2);
           try {
             x2.pause(), x2.removeAttribute("src"), x2.load();
           } catch (e) {
           }
         }), snd && snd.stop(), fb && fb.destroy();
+      }
+    };
+  }
+  function loopScene(box, kind, opts) {
+    box.innerHTML = '<div class="ss-vid"><video muted playsinline loop preload="auto"></video><div class="ss-vid-shade"></div></div>';
+    let wrap = box.firstChild, x2 = track(box.querySelector("video")), src = "video/" + kind + ".mp4", dead = !1, fb = null, lastT = -1, okAt = Date.now(), fails = 0, nextTry = 0, play = () => {
+      let p = x2.play();
+      p && p.catch && p.catch(() => {
+      });
+    }, fallback = () => {
+      if (fb || kind !== "fire") return;
+      clearInterval(wd), untrack(x2);
+      try {
+        x2.pause(), x2.removeAttribute("src"), x2.load();
+      } catch (e) {
+      }
+      let d = document.createElement("div");
+      d.className = "ss-vid", wrap.parentNode && wrap.parentNode.replaceChild(d, wrap), fb = fireplace(d, opts);
+    }, reload = () => {
+      if (fails++, fails > 3 && kind === "fire") return fallback();
+      try {
+        x2.removeAttribute("src"), x2.load();
+      } catch (e) {
+      }
+      x2.src = src, play(), okAt = Date.now(), nextTry = fails > 3 ? Date.now() + 3e4 : 0;
+    };
+    x2.addEventListener("error", () => {
+      dead || fb || !x2.getAttribute("src") || reload();
+    }), x2.addEventListener("ended", () => {
+      !dead && !fb && (x2.currentTime = 0, play());
+    });
+    let wd = setInterval(() => {
+      if (dead || fb || document.hidden || !x2.getAttribute("src")) {
+        okAt = Date.now();
+        return;
+      }
+      let t = x2.currentTime;
+      if (t !== lastT) {
+        lastT = t, t > 0 && (okAt = Date.now(), fails = 0);
+        return;
+      }
+      x2.paused && Date.now() - okAt > 2500 && play(), Date.now() - okAt > 6e3 && Date.now() >= nextTry && reload();
+    }, 2e3);
+    x2.src = src, play();
+    let snd = opts && opts.sound && (!settings.ssSound || settings.ssSound === "off") ? startSound(kind === "rain" ? "rain" : "fire") : null;
+    return {
+      destroy() {
+        dead = !0, clearInterval(wd), untrack(x2);
+        try {
+          x2.pause(), x2.removeAttribute("src"), x2.load();
+        } catch (e) {
+        }
+        snd && snd.stop(), fb && fb.destroy();
       }
     };
   }
@@ -4093,6 +4326,24 @@
     }
     let e = cat.epById[id];
     return !e || p.done && !nextEpisode(e.show, e.ep) ? null : { screen: "series", id: e.show.id };
+  }
+
+  // src/js/vodfav.js
+  var FAV_HEART = () => '<span class="fav-h">' + ic("heartf", 22) + "</span>";
+  function toggleVodFav(id) {
+    if (!id) return !1;
+    let on2 = toggleMyList(id);
+    return toast(on2 ? "Added to favourites" : "Removed from favourites", on2 ? "heartf" : "heart"), markPosters(id, on2), on2;
+  }
+  function isVodFav(id) {
+    return inMyList(id);
+  }
+  function markPosters(id, on2) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"), (p) => {
+      if (p.getAttribute("data-fav") !== id) return;
+      let h = p.querySelector(".fav-h");
+      on2 && !h ? p.insertAdjacentHTML("beforeend", FAV_HEART()) : !on2 && h && h.parentNode.removeChild(h);
+    });
   }
 
   // src/js/subs.js
@@ -4687,7 +4938,7 @@
     },
     // Quick tries are used up. A stream that was playing keeps being tried every 30 s for 10 minutes.
     giveUp(at) {
-      clearTimeout(this.slowT), spin(!1);
+      clearTimeout(this.slowT), spin(!1), backend().close();
       let tries = this.retries - 1;
       if (this.retries = RETRY_WAIT.length, !this.okRun) {
         this.showMsg("This stream could not be played", "It did not start after " + tries + " tries. Press OK to try again."), this.gaveUp = !0;
@@ -4733,7 +4984,7 @@
         this.mode === "vod" && this.endedEarly() ? this.reconnect("ended") : this.mode === "vod" ? this.onEnded() : this.mode === "live" && this.reconnect("ended");
       else if (type === "error") {
         if (this.err = v, this.mode === "live" || this.mode === "vod")
-          return this.reconT ? void 0 : (this.bufSince = 0, this.okRun || (this.retries || 0) < 2 ? this.reconnect("error") : (spin(!1), this.gaveUp = !0, this.showMsg("This stream could not be played", niceErr(v) + " \xB7 Press OK to try again.")));
+          return this.reconT ? void 0 : (this.bufSince = 0, this.okRun || (this.retries || 0) < 2 ? this.reconnect("error") : (spin(!1), this.gaveUp = !0, backend().close(), this.showMsg("This stream could not be played", niceErr(v) + " \xB7 Press OK to try again.")));
         if (spin(!1), this.mode === "preview") {
           let box = $("#live-prev-msg");
           box && (box.textContent = "This channel is not available right now.");
@@ -4948,7 +5199,10 @@
         nn && nn.now && Date.now() - nn.now[0] > 6e4 && opts.unshift({ label: "Watch from the start", sub: nn.now[2] + " \xB7 started " + hhmm(nn.now[0]), value: "start" });
       }
       this.mode === "live" && opts.push({ label: "Multi-view", sub: "Up to 4 channels on screen at once", value: "multi" });
+      let fid = this.mode === "vod" && this.cur && (this.cur.kind === "movie" || this.cur.kind === "ep") && this.cur.item ? this.cur.item.id : null;
+      fid && opts.unshift(isVodFav(fid) ? { label: "Remove from favourites", sub: this.cur.item.name, value: "fav" } : { label: "Add to favourites", sub: this.cur.item.name, value: "fav" });
       let v = await dialog({ title: "Options", options: opts });
+      if (v === "fav") return toggleVodFav(fid);
       v === "pic" ? this.pickPicture() : v === "sleep" ? this.pickSleep() : v === "audio" ? this.pickTrack("AUDIO") : v === "subs" ? this.pickTrack("TEXT") : v === "sound" ? this.soundOnly() : v === "saver" ? this.toSaver() : v === "multi" ? this.multiView() : v === "rew" ? this.liveRewind() : v === "start" && this.fromStart();
     },
     // ---- Multi-view: 2 to 4 live channels at once (web player: Android TV, Fire TV, desktop) ----
@@ -5691,16 +5945,16 @@
         return wideCard({ title: c.item.name, meta: meta2, pct: c.next ? 0 : pct(c.p), logo: c.kind === "ep" && c.ep.logo || c.item.logo, name: c.item.name, attrs: 'data-act="cw" data-i="' + i2 + '" data-key="cw' + i2 + '"' });
       }).join("")));
       let ne = S.series ? newEpisodeShows() : [];
-      if (ne.length && (rows.ne = ne, html += section("ne", "New episodes", "in series you watch", ne.map((x2, i2) => poster(x2, { w: 200, h: 300, lazy: !0, tag: "+" + newCount(x2) + " new", attrs: 'data-act="show" data-row="ne" data-i="' + i2 + '" data-key="ne' + i2 + '"' })).join(""))), S.live && d.live.length) {
+      ne.length && (rows.ne = ne, html += section("ne", "New episodes", "in series you watch", ne.map((x2, i2) => poster(x2, { w: 200, h: 300, lazy: !0, tag: "+" + newCount(x2) + " new", attrs: 'data-act="show" data-row="ne" data-i="' + i2 + '" data-key="ne' + i2 + '"' })).join("")));
+      let ml = state.myList.map((id) => cat.byId[id]).filter((x2) => x2 && (x2.eps ? S.series : S.movies));
+      if (ml.length && (rows.ml = ml, html += section("ml", "Favourite movies & series", "", ml.map((x2, i2) => poster(x2, { w: 200, h: 300, lazy: !0, attrs: 'data-act="' + (x2.eps ? "show" : "movie") + '" data-row="ml" data-i="' + i2 + '" data-key="ml' + i2 + '"' })).join(""))), S.live && d.live.length) {
         let list = state.favorites.length ? channelsIn(FAV) : state.recentChannels.length ? channelsIn(RECENT) : channelsIn(liveGroupsVisible()[state.favorites.length ? 1 : 0]);
         list = list.slice(0, 20), rows.live = list, list.length && (html += section("live", "Live now", state.favorites.length ? "your favourite channels" : state.recentChannels.length ? "recently watched" : "", list.map((c, i2) => {
           let nn = epgNow(c);
           return '<div class="chc" data-f data-act="ch" data-i="' + i2 + '" data-key="ch' + i2 + '">' + logoTile(c, 60) + '<div class="fill"><div class="ell" style="font-size:20px;font-weight:600">' + esc(c.name) + '</div><div class="m ell" style="font-size:17px">' + esc(nn && nn.now ? nn.now[2] : c.group) + "</div></div></div>";
         }).join("")));
       }
-      sugM.items.length > 1 && (rows.sm = sugM.items.slice(1), html += section("sm", sugM.because ? "Because you watched " + sugM.because.name : "Suggested movies", "", posters(rows.sm, "movie", "sm"))), sugS.items.length && (rows.ss = hero && hero.kind === "show" ? sugS.items.slice(1) : sugS.items, rows.ss.length && (html += section("ss", sugS.because ? "More series like " + sugS.because.name : "Series for you", "", posters(rows.ss, "show", "ss"))));
-      let ml = state.myList.map((id) => cat.byId[id]).filter((x2) => x2 && (x2.eps ? S.series : S.movies));
-      return ml.length && (rows.ml = ml, html += section("ml", "My list", "", ml.map((x2, i2) => poster(x2, { w: 200, h: 300, lazy: !0, attrs: 'data-act="' + (x2.eps ? "show" : "movie") + '" data-row="ml" data-i="' + i2 + '" data-key="ml' + i2 + '"' })).join(""))), S.movies && d.movies.length && (rows.rm = recentlyAdded("movies", 20), html += section("rm", "Recently added movies", "", posters(rows.rm, "movie", "rm"))), S.series && d.series.length && (rows.rs = recentlyAdded("series", 20), html += section("rs", "Recently added series", "", posters(rows.rs, "show", "rs"))), html;
+      return sugM.items.length > 1 && (rows.sm = sugM.items.slice(1), html += section("sm", sugM.because ? "Because you watched " + sugM.because.name : "Suggested movies", "", posters(rows.sm, "movie", "sm"))), sugS.items.length && (rows.ss = hero && hero.kind === "show" ? sugS.items.slice(1) : sugS.items, rows.ss.length && (html += section("ss", sugS.because ? "More series like " + sugS.because.name : "Series for you", "", posters(rows.ss, "show", "ss")))), S.movies && d.movies.length && (rows.rm = recentlyAdded("movies", 20), html += section("rm", "Recently added movies", "", posters(rows.rm, "movie", "rm"))), S.series && d.series.length && (rows.rs = recentlyAdded("series", 20), html += section("rs", "Recently added series", "", posters(rows.rs, "show", "rs"))), html;
     }
     function posters(list, act, row) {
       return list.map((x2, i2) => poster(x2, { w: 200, h: 300, lazy: !0, attrs: 'data-act="' + act + '" data-row="' + row + '" data-i="' + i2 + '" data-key="' + row + i2 + '"', prog: act === "movie" ? pct(getProgress(x2.id)) : 0 })).join("");
@@ -5716,12 +5970,12 @@
       let it = hero.item, eyebrow, meta2 = "", desc = "", btns = "";
       if (hero.kind === "movie") {
         let p = getProgress(it.id);
-        eyebrow = hero.because ? "Suggested for you" : "Tonight\u2019s pick", meta2 = (it.year ? "<span>" + it.year + "</span>" : "") + "<span>" + esc(it.group) + "</span>" + (p && !p.done && p.pos > 30 ? "<span>" + fmtLeft(p.dur - p.pos) + "</span>" : ""), desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : "A pick from your playlist, chosen for today.", btns = '<button class="btn pri" data-f data-act="hero-play" data-key="hp">' + ic("play", 22) + (p && !p.done && p.pos > 30 ? "Resume" : "Play") + '</button><button class="btn" data-f data-act="hero-info" data-key="hi">More info</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="My list">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
+        eyebrow = hero.because ? "Suggested for you" : "Tonight\u2019s pick", meta2 = (it.year ? "<span>" + it.year + "</span>" : "") + "<span>" + esc(it.group) + "</span>" + (p && !p.done && p.pos > 30 ? "<span>" + fmtLeft(p.dur - p.pos) + "</span>" : ""), desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : "A pick from your playlist, chosen for today.", btns = '<button class="btn pri" data-f data-act="hero-play" data-key="hp">' + ic("play", 22) + (p && !p.done && p.pos > 30 ? "Resume" : "Play") + '</button><button class="btn" data-f data-act="hero-info" data-key="hi">More info</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="Favourite">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
       } else if (hero.kind === "show" && !it.eps.length)
-        eyebrow = hero.because ? "Suggested for you" : "Series pick", meta2 = "<span>" + esc(it.group) + "</span>", desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : esc((it.plot || "A series from your playlist, chosen for today.").slice(0, 160)), btns = '<button class="btn pri" data-f data-act="hero-info" data-key="hp">' + ic("play", 22) + 'Episodes</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="My list">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
+        eyebrow = hero.because ? "Suggested for you" : "Series pick", meta2 = "<span>" + esc(it.group) + "</span>", desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : esc((it.plot || "A series from your playlist, chosen for today.").slice(0, 160)), btns = '<button class="btn pri" data-f data-act="hero-info" data-key="hp">' + ic("play", 22) + 'Episodes</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="Favourite">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
       else if (hero.kind === "show") {
         let r = resumeEpisode(it);
-        eyebrow = hero.because ? "Suggested for you" : "Series pick", meta2 = "<span>" + esc(it.group) + "</span><span>" + countSeasons(it) + "</span>", desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : "A series from your playlist, chosen for today.", btns = '<button class="btn pri" data-f data-act="hero-play" data-key="hp">' + ic("play", 22) + (r.p ? "Resume S" + r.ep.s + " E" + r.ep.e : "Play S" + r.ep.s + " E" + r.ep.e) + '</button><button class="btn" data-f data-act="hero-info" data-key="hi">Episodes</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="My list">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
+        eyebrow = hero.because ? "Suggested for you" : "Series pick", meta2 = "<span>" + esc(it.group) + "</span><span>" + countSeasons(it) + "</span>", desc = hero.because ? 'Because you watched <b style="color:var(--tx)">' + esc(hero.because.name) + "</b>." : "A series from your playlist, chosen for today.", btns = '<button class="btn pri" data-f data-act="hero-play" data-key="hp">' + ic("play", 22) + (r.p ? "Resume S" + r.ep.s + " E" + r.ep.e : "Play S" + r.ep.s + " E" + r.ep.e) + '</button><button class="btn" data-f data-act="hero-info" data-key="hi">Episodes</button><button class="btn icon" data-f data-act="hero-list" data-key="hl" aria-label="Favourite">' + ic(inMyList(it.id) ? "heartf" : "heart", 26) + "</button>";
       } else {
         let nn = epgNow(it);
         eyebrow = state.lastChannel === it.id ? "Pick up where you left off" : "Live TV", meta2 = '<span class="badge">LIVE</span><span>' + esc(it.group) + "</span>", desc = nn && nn.now ? 'Now: <b style="color:var(--tx)">' + esc(nn.now[2]) + "</b>" : "", btns = '<button class="btn pri" data-f data-act="hero-play" data-key="hp">' + ic("play", 22) + 'Watch</button><button class="btn" data-f data-act="go-live" data-key="hi">All channels</button>';
@@ -5763,6 +6017,15 @@
       unmount() {
         clearTimeout(imgT), lastKey = nav.cur && nav.cur.getAttribute("data-key");
       },
+      // RED on the big film or series at the top: favourite on/off.
+      favItem() {
+        let c = nav.cur, a = c && c.getAttribute("data-act");
+        return hero && hero.kind !== "ch" && a && a.indexOf("hero-") === 0 ? hero.item.id : null;
+      },
+      onFavChange(id) {
+        let b = root && hero && hero.item.id === id && root.querySelector('[data-act="hero-list"]');
+        b && (b.innerHTML = ic(inMyList(id) ? "heartf" : "heart", 26));
+      },
       onFocus(el2) {
         root.contains(el2) && scrollTo(el2), clearTimeout(imgT), imgT = setTimeout(() => loadVisible(root), 180);
       },
@@ -5779,8 +6042,8 @@
           } else player.playLive(hero.item, channelsIn(liveGroupsVisible()[0]), () => app2.refresh());
         else if (a === "hero-info") app2.go(hero.kind === "movie" ? "movie" : "show", { item: hero.item }, { push: !0 });
         else if (a === "hero-list") {
-          let on2 = toggleMyList(hero.item.id);
-          toast(on2 ? "Added to My list" : "Removed from My list", "heart"), el2.innerHTML = ic(on2 ? "heartf" : "heart", 26);
+          let on2 = toggleVodFav(hero.item.id);
+          el2.innerHTML = ic(on2 ? "heartf" : "heart", 26);
         } else a === "go-live" ? app2.go("live") : a === "cw" ? playCw(rows.cw[i2]) : a === "kw" ? player.playLive(rows.kw[i2], channelsIn(rows.kw[i2].group), () => app2.refresh(), rows.kw[i2].group) : a === "ch" ? player.playLive(rows.live[i2], rows.live, () => app2.refresh()) : a === "movie" ? app2.go("movie", { item: rows[row][i2] }, { push: !0 }) : a === "show" && app2.go("show", { item: rows[row][i2] }, { push: !0 });
       }
     };
@@ -6101,9 +6364,9 @@
     function detail(p) {
       let ch = list[ci], box = root.querySelector("#gd-info");
       if (!ch) return box.innerHTML = '<div class="h" style="font-size:30px">No channels in this folder</div>';
-      let now = Date.now(), live = p && p[0] <= now && now < p[1], badge = "", act = "";
-      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
-      let t = p && !p[4] ? p[2] : ch.name, sub = p && !p[4] ? ch.name + " \xB7 " + hhmm(p[0]) + " \u2013 " + hhmm(p[1]) + (live ? " \xB7 " + Math.round((p[1] - now) / 6e4) + " min left" : "") : ch.group;
+      let now = Date.now(), live2 = p && p[0] <= now && now < p[1], badge = "", act = "";
+      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live2 ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
+      let t = p && !p[4] ? p[2] : ch.name, sub = p && !p[4] ? ch.name + " \xB7 " + hhmm(p[0]) + " \u2013 " + hhmm(p[1]) + (live2 ? " \xB7 " + Math.round((p[1] - now) / 6e4) + " min left" : "") : ch.group;
       box.innerHTML = logoTile(ch, 96) + '<div class="fill" style="margin:0 34px"><div class="row" style="font-size:19px"><span style="margin-right:14px">' + badge + '</span><span class="m ell">' + esc(sub) + '</span></div><div class="h ell" style="font-size:38px;font-weight:700;margin:8px 0">' + esc(t) + '</div><div class="m ell" style="font-size:20px">' + esc(p && p[3] ? p[3] : "") + '</div></div><div class="row" style="pointer-events:none">' + act + '</div><div class="m" style="font-size:18px;margin-left:16px;white-space:nowrap">press OK</div>';
     }
     function ensureRow() {
@@ -6288,7 +6551,7 @@
       return kind === "movies" ? list.some((m) => {
         let p = state.progress[m.id];
         return p && !p.done && p.pos > 30;
-      }) && c.push({ id: "_cw", label: "Continue watching" }) : Object.keys(state.progress).some((id) => state.progress[id].kind === "ep") && c.push({ id: "_cw", label: "Continue watching" }), state.myList.some((id) => cat.byId[id] && (kind === "series" ? cat.byId[id].eps : !cat.byId[id].eps)) && c.push({ id: "_my", label: "My list" }), kind === "series" && newEpisodeShows().length && c.push({ id: "_newep", label: "New episodes \xB7 " + newEpisodeShows().length }), c.push({ id: "_new", label: "Recently added" }), list.some((x2) => rating(x2) >= 7) && c.push({ id: "_top", label: "Top rated" }), orderCats(kind, cat.data.groups[kind]).forEach((g) => {
+      }) && c.push({ id: "_cw", label: "Continue watching" }) : Object.keys(state.progress).some((id) => state.progress[id].kind === "ep") && c.push({ id: "_cw", label: "Continue watching" }), state.myList.some((id) => cat.byId[id] && (kind === "series" ? cat.byId[id].eps : !cat.byId[id].eps)) && c.push({ id: "_my", label: "Favourites" }), kind === "series" && newEpisodeShows().length && c.push({ id: "_newep", label: "New episodes \xB7 " + newEpisodeShows().length }), c.push({ id: "_new", label: "Recently added" }), list.some((x2) => rating(x2) >= 7) && c.push({ id: "_top", label: "Top rated" }), orderCats(kind, cat.data.groups[kind]).forEach((g) => {
         lockedGroup(g) || c.push({ id: g, label: catName(kind, g) });
       }), c;
     }
@@ -6371,7 +6634,7 @@
       let inf = x2.info || {}, out = [], y = yearOf(x2), r = rating(x2);
       r && out.push('<span class="hr-rate">\u2605 ' + r.toFixed(1) + "</span>"), y && out.push("<span>" + y + "</span>"), kind === "series" && x2.eps && x2.eps.length && out.push("<span>" + x2.eps.length + " episodes</span>"), inf.runtime && out.push("<span>" + (inf.runtime >= 60 ? Math.floor(inf.runtime / 60) + " h " + inf.runtime % 60 + " min" : inf.runtime + " min") + "</span>");
       let p = kind === "movies" ? pct(getProgress(x2.id)) : 0;
-      return p && out.push('<span class="hr-cw">' + Math.round(p) + "% watched</span>"), inMyList(x2.id) && out.push('<span class="hr-my">' + ic("heartf", 18) + " My list</span>"), out.join("");
+      return p && out.push('<span class="hr-cw">' + Math.round(p) + "% watched</span>"), inMyList(x2.id) && out.push('<span class="hr-my">' + ic("heartf", 18) + " Favourite</span>"), out.join("");
     }
     function heroText(x2) {
       let inf = x2.info || {}, plot = inf.plot || x2.plot || "", genre = inf.genre || "";
@@ -6432,14 +6695,14 @@
           keyed: !0,
           over: 1,
           onRender: () => vl && loadImgs(),
-          empty: '<div class="empty-st"><b>Nothing here yet</b>' + (chips[cur2].id === "_my" ? "Add titles with the heart button." : "Try another category.") + "</div>",
+          empty: '<div class="empty-st"><b>Nothing here yet</b>' + (chips[cur2].id === "_my" ? "Press RED on a poster to add it to your favourites." : "Try another category.") + "</div>",
           onFocus: (i2) => {
             idx = i2, heroDeb(i2);
           }
         }), loadImgs(), items.length ? (vl.focusIndex(Math.min(idx, items.length - 1)), hero(items[Math.min(idx, items.length - 1)], !0)) : nav.focus(el2.querySelector('[data-chip="' + cur2 + '"]'));
       },
       onFocus(el2) {
-        el2.getAttribute("data-chip") != null && !window.__vodCatHint && (window.__vodCatHint = 1, toast("OK opens a category \xB7 RED to rename, hide or pin \xB7 YELLOW to move", "info", 4500));
+        el2.getAttribute("data-vi") != null && !window.__vodFavHint && ls.get("favHint", 0) < 3 && (window.__vodFavHint = 1, ls.set("favHint", ls.get("favHint", 0) + 1), toast("RED on a poster adds it to your favourites", "heart", 4e3)), el2.getAttribute("data-chip") != null && !window.__vodCatHint && (window.__vodCatHint = 1, toast("OK opens a category \xB7 RED to rename, hide or pin \xB7 YELLOW to move", "info", 4500));
       },
       onKey(a) {
         let f = nav.cur && nav.cur.getAttribute("data-chip");
@@ -6466,6 +6729,16 @@
           }), !0);
         }
         return !1;
+      },
+      // A title became a favourite (or stopped being one).
+      onFavChange(id) {
+        if (!root) return;
+        if (!chips.some((c) => c.id === "_my")) {
+          let curId = chips[cur2].id, nc = buildChips();
+          nc.some((c) => c.id === "_my") && (chips = nc, cur2 = Math.max(0, chips.findIndex((c) => c.id === curId)), drawChips());
+        }
+        let x2 = items[idx], t = root.querySelector("#hr-text");
+        cinema && t && x2 && x2.id === id && (t.innerHTML = heroText(x2));
       },
       unmount() {
         moving != null && endMove(), clearTimeout(infoT), root = null;
@@ -6527,7 +6800,7 @@
       mount(el2) {
         root = el2;
         let p = getProgress(m.id), resumable = p && !p.done && p.pos > 30;
-        more = similar(m, "movies", 14), el2.innerHTML = '<div class="scr det">' + backdrop(m) + '<div class="main hero" style="top:80px"><div class="eyebrow" style="color:var(--mut)">Movies \xB7 ' + esc(m.group) + '</div><h1 style="font-size:' + (m.name.length > 22 ? 64 : 80) + 'px;max-width:1050px">' + esc(m.name) + '</h1><div class="meta" id="mv-meta">' + metaHtml() + '</div><div id="mv-info">' + infoHtml(m.info, 1e3) + "</div>" + (resumable ? '<div style="max-width:520px;margin:18px 0 28px"><div class="row" style="justify-content:space-between;font-size:20px;margin-bottom:10px"><span>Resume from ' + fmtTime(p.pos) + '</span><span class="m">' + fmtLeft(p.dur - p.pos) + '</span></div><div class="bar"><i style="width:' + pct(p) + '%"></i></div></div>' : '<div style="height:20px"></div>') + '<div class="row"><button class="btn pri" data-f data-act="play" data-key="play">' + ic("play", 22) + (resumable ? "Resume" : "Play") + "</button>" + (resumable || p && p.done ? '<button class="btn" data-f data-act="restart" data-key="restart">' + ic("restart", 24) + "Start over</button>" : "") + '<button class="btn" data-f data-act="list" data-key="list">' + ic(inMyList(m.id) ? "heartf" : "heart", 24) + "My list</button>" + (p ? '<button class="btn" data-f data-act="unwatch" data-key="unwatch">' + (p.done ? "Mark unwatched" : "Mark watched") + "</button>" : "") + "</div>" + (more.length ? '<section data-zone style="position:absolute;left:0;right:-60px;top:600px"><h2 class="sect" style="font-size:30px">More like this</h2><div class="prow" data-scroll="x" data-pad="80">' + more.map((x2, i2) => poster(x2, { w: 180, h: 270, attrs: 'data-act="more" data-i="' + i2 + '" data-key="m' + i2 + '"', prog: pct(getProgress(x2.id)) })).join("") + "</div></section>" : "") + "</div></div>";
+        more = similar(m, "movies", 14), el2.innerHTML = '<div class="scr det">' + backdrop(m) + '<div class="main hero" style="top:80px"><div class="eyebrow" style="color:var(--mut)">Movies \xB7 ' + esc(m.group) + '</div><h1 style="font-size:' + (m.name.length > 22 ? 64 : 80) + 'px;max-width:1050px">' + esc(m.name) + '</h1><div class="meta" id="mv-meta">' + metaHtml() + '</div><div id="mv-info">' + infoHtml(m.info, 1e3) + "</div>" + (resumable ? '<div style="max-width:520px;margin:18px 0 28px"><div class="row" style="justify-content:space-between;font-size:20px;margin-bottom:10px"><span>Resume from ' + fmtTime(p.pos) + '</span><span class="m">' + fmtLeft(p.dur - p.pos) + '</span></div><div class="bar"><i style="width:' + pct(p) + '%"></i></div></div>' : '<div style="height:20px"></div>') + '<div class="row"><button class="btn pri" data-f data-act="play" data-key="play">' + ic("play", 22) + (resumable ? "Resume" : "Play") + "</button>" + (resumable || p && p.done ? '<button class="btn" data-f data-act="restart" data-key="restart">' + ic("restart", 24) + "Start over</button>" : "") + '<button class="btn" data-f data-act="list" data-key="list">' + ic(inMyList(m.id) ? "heartf" : "heart", 24) + "Favourite</button>" + (p ? '<button class="btn" data-f data-act="unwatch" data-key="unwatch">' + (p.done ? "Mark unwatched" : "Mark watched") + "</button>" : "") + "</div>" + (more.length ? '<section data-zone style="position:absolute;left:0;right:-60px;top:600px"><h2 class="sect" style="font-size:30px">More like this</h2><div class="prow" data-scroll="x" data-pad="80">' + more.map((x2, i2) => poster(x2, { w: 180, h: 270, attrs: 'data-act="more" data-i="' + i2 + '" data-key="m' + i2 + '"', prog: pct(getProgress(x2.id)) })).join("") + "</div></section>" : "") + "</div></div>";
         let back = lastKey && el2.querySelector('[data-key="' + lastKey + '"]');
         nav.focus(back || el2.querySelector('[data-act="play"]')), !m.info && canGetInfo(cat.pl, m) ? movieInfo(cat.pl, m).then(() => {
           !root || !root.querySelector("#mv-info") || (root.querySelector("#mv-info").innerHTML = infoHtml(m.info, 1e3), root.querySelector("#mv-meta").innerHTML = metaHtml(), addTrailer(), m.info && m.info.backdrop ? setBackdrop(m.info.backdrop) : m.info && m.info.poster && !m.logo && root.querySelector(".hero-bg").insertAdjacentHTML("beforeend", img(thumb(m.info.poster, "w154"), "blur") + img(thumb(m.info.poster, "w500"), "post")));
@@ -6537,14 +6810,22 @@
       unmount() {
         lastKey = nav.cur && nav.cur.getAttribute("data-key"), root = null;
       },
+      // RED anywhere on the page (except on another poster): this film is a favourite on/off.
+      favItem() {
+        return m.id;
+      },
+      onFavChange(id) {
+        let b = root && id === m.id && root.querySelector('[data-act="list"]');
+        b && (b.innerHTML = ic(inMyList(m.id) ? "heartf" : "heart", 24) + "Favourite");
+      },
       onSelect(el2) {
         let a = el2.getAttribute("data-act");
         if (a === "trailer") return playTrailer(m.info.trailer);
         if (a === "play") player.playVod({ kind: "movie", item: m }, () => app2.refresh());
         else if (a === "restart") player.playVod({ kind: "movie", item: m, start: 0 }, () => app2.refresh());
         else if (a === "list") {
-          let on2 = toggleMyList(m.id);
-          el2.innerHTML = ic(on2 ? "heartf" : "heart", 24) + "My list", toast(on2 ? "Added to My list" : "Removed from My list", "heart");
+          let on2 = toggleVodFav(m.id);
+          el2.innerHTML = ic(on2 ? "heartf" : "heart", 24) + "Favourite";
         } else if (a === "unwatch") {
           let p = getProgress(m.id);
           p.done ? delete state.progress[m.id] : setProgress(m.id, p.dur || 1e4, p.dur || 1e4, { kind: "movie" }), saveState(), app2.refresh();
@@ -6572,6 +6853,14 @@
     }
     return {
       sidebarKey: "series",
+      // RED anywhere on the page (except on another poster): this series is a favourite on/off.
+      favItem() {
+        return sh.id;
+      },
+      onFavChange(id) {
+        let b = root && id === sh.id && root.querySelector('[data-act="list"]');
+        b && (b.innerHTML = ic(inMyList(sh.id) ? "heartf" : "heart", 26));
+      },
       mount(el2) {
         if (root = el2, !sh.eps.length) {
           el2.innerHTML = '<div class="scr"><div class="main"><div class="empty-st" style="padding-top:260px;text-align:center"><h1 class="title">' + esc(sh.name) + '</h1><p class="m" style="font-size:24px">This series has no episodes yet.</p><button class="btn" data-f data-act="back-empty">Back</button></div></div></div>';
@@ -6580,7 +6869,7 @@
         let s = {};
         sh.eps.forEach((e) => s[e.s] = 1), seasons = Object.keys(s).map(Number).sort((a, b) => a - b);
         let r = resumeEpisode(sh);
-        if (epIdx == null && (si = Math.max(0, seasons.indexOf(r.ep.s))), more = similar(sh, "series", 8), markSeen(sh), el2.innerHTML = '<div class="scr det"><div class="hero-bg" style="width:1920px;height:600px">' + art(sh.name, 1920) + (sh.logo ? img(thumb(sh.logo, "w154"), "blur") : "") + '</div><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#07090E 22%,rgba(7,9,14,.35) 70%),linear-gradient(0deg,#07090E 48%,rgba(7,9,14,0) 85%)"></div><div class="main"><section style="position:absolute;left:0;top:14px;width:620px"><div class="eyebrow" style="color:var(--mut)">Series \xB7 ' + esc(sh.group) + '</div><h1 class="h" style="margin:14px 0 14px;font-size:' + (sh.name.length > 16 ? 58 : 72) + 'px;font-weight:800;line-height:.98">' + esc(sh.name) + '</h1><div class="meta">' + (sh.info && sh.info.rating ? '<span class="rate">\u2605 ' + sh.info.rating.toFixed(1) + "</span>" : "") + (sh.info && sh.info.year ? "<span>" + sh.info.year + "</span>" : "") + "<span>" + seasons.length + (seasons.length === 1 ? " season" : " seasons") + "</span><span>" + sh.eps.length + " episodes</span></div>" + infoHtml(sh.info || (sh.plot ? { plot: sh.plot } : null), 600, 3) + upNextHtml() + '<div class="row"><button class="btn pri" data-f data-act="resume">' + ic("play", 22) + (r.p && !r.again ? "Resume" : "Play") + " S" + r.ep.s + " E" + r.ep.e + '</button><button class="btn icon" data-f data-act="list" aria-label="My list">' + ic(inMyList(sh.id) ? "heartf" : "heart", 26) + "</button></div>" + (more.length ? '<h2 class="h" style="margin:34px 0 14px;font-size:26px;font-weight:600">You might also like</h2><div class="prow" data-scroll="x" data-zone data-pad="40" style="margin:0 -20px;padding:12px 20px 30px">' + more.map((x2, i2) => poster(x2, { w: 130, h: 195, attrs: 'data-act="more" data-i="' + i2 + '"' })).join("") + "</div>" : "") + '</section><section style="position:absolute;left:680px;right:0;top:40px;bottom:0"><div class="chips" data-scroll="x" data-zone style="margin:0 -6px 6px">' + seasons.map((n, i2) => '<span class="chip' + (i2 === si ? " on" : "") + '" data-f data-season="' + i2 + '">Season ' + n + "</span>").join("") + '</div><div class="m" id="sh-sum" style="font-size:20px;margin:8px 0 14px"></div><div id="sh-eps" style="position:absolute;left:-10px;right:0;top:120px;bottom:0;padding:0 10px"></div></section></div></div>', vl = new VList(el2.querySelector("#sh-eps"), { count: 0, rowH: 166, height: 860, padTop: 8, padBottom: 40, margin: 20, render: epRow, onFocus: (i2) => epIdx = i2 }), loadSeason(si), epIdx != null) vl.focusIndex(epIdx);
+        if (epIdx == null && (si = Math.max(0, seasons.indexOf(r.ep.s))), more = similar(sh, "series", 8), markSeen(sh), el2.innerHTML = '<div class="scr det"><div class="hero-bg" style="width:1920px;height:600px">' + art(sh.name, 1920) + (sh.logo ? img(thumb(sh.logo, "w154"), "blur") : "") + '</div><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#07090E 22%,rgba(7,9,14,.35) 70%),linear-gradient(0deg,#07090E 48%,rgba(7,9,14,0) 85%)"></div><div class="main"><section style="position:absolute;left:0;top:14px;width:620px"><div class="eyebrow" style="color:var(--mut)">Series \xB7 ' + esc(sh.group) + '</div><h1 class="h" style="margin:14px 0 14px;font-size:' + (sh.name.length > 16 ? 58 : 72) + 'px;font-weight:800;line-height:.98">' + esc(sh.name) + '</h1><div class="meta">' + (sh.info && sh.info.rating ? '<span class="rate">\u2605 ' + sh.info.rating.toFixed(1) + "</span>" : "") + (sh.info && sh.info.year ? "<span>" + sh.info.year + "</span>" : "") + "<span>" + seasons.length + (seasons.length === 1 ? " season" : " seasons") + "</span><span>" + sh.eps.length + " episodes</span></div>" + infoHtml(sh.info || (sh.plot ? { plot: sh.plot } : null), 600, 3) + upNextHtml() + '<div class="row"><button class="btn pri" data-f data-act="resume">' + ic("play", 22) + (r.p && !r.again ? "Resume" : "Play") + " S" + r.ep.s + " E" + r.ep.e + '</button><button class="btn icon" data-f data-act="list" aria-label="Favourite">' + ic(inMyList(sh.id) ? "heartf" : "heart", 26) + "</button></div>" + (more.length ? '<h2 class="h" style="margin:34px 0 14px;font-size:26px;font-weight:600">You might also like</h2><div class="prow" data-scroll="x" data-zone data-pad="40" style="margin:0 -20px;padding:12px 20px 30px">' + more.map((x2, i2) => poster(x2, { w: 130, h: 195, attrs: 'data-act="more" data-i="' + i2 + '"' })).join("") + "</div>" : "") + '</section><section style="position:absolute;left:680px;right:0;top:40px;bottom:0"><div class="chips" data-scroll="x" data-zone style="margin:0 -6px 6px">' + seasons.map((n, i2) => '<span class="chip' + (i2 === si ? " on" : "") + '" data-f data-season="' + i2 + '">Season ' + n + "</span>").join("") + '</div><div class="m" id="sh-sum" style="font-size:20px;margin:8px 0 14px"></div><div id="sh-eps" style="position:absolute;left:-10px;right:0;top:120px;bottom:0;padding:0 10px"></div></section></div></div>', vl = new VList(el2.querySelector("#sh-eps"), { count: 0, rowH: 166, height: 860, padTop: 8, padBottom: 40, margin: 20, render: epRow, onFocus: (i2) => epIdx = i2 }), loadSeason(si), epIdx != null) vl.focusIndex(epIdx);
         else {
           let k = eps.indexOf(r.ep);
           k >= 0 ? vl.focusIndex(k) : nav.focus(el2.querySelector('[data-act="resume"]'));
@@ -6602,8 +6891,9 @@
           return player.playVod({ kind: "ep", item: sh, ep: r.ep, start: r.again ? 0 : void 0 }, () => app2.refresh());
         }
         if (a === "list") {
-          let on2 = toggleMyList(sh.id);
-          return el2.innerHTML = ic(on2 ? "heartf" : "heart", 26), toast(on2 ? "Added to My list" : "Removed from My list", "heart");
+          let on2 = toggleVodFav(sh.id);
+          el2.innerHTML = ic(on2 ? "heartf" : "heart", 26);
+          return;
         }
         if (a === "more") return app2.go("show", { item: more[+el2.getAttribute("data-i")] }, { push: !0 });
         let vi = el2.getAttribute("data-vi");
@@ -6616,7 +6906,7 @@
   }
 
   // src/js/updates.js
-  var BUNDLE = "3.2.4", shell = () => window.tiviShell || null;
+  var BUNDLE = "3.2.7", shell = () => window.tiviShell || null;
   function appVersion() {
     return shell() && shell().version || BUNDLE;
   }
@@ -6800,8 +7090,20 @@
       else if (sel === "updates") {
         let pend = pendingVersion(), lc = lastCheck(), nt0 = updateNotes(), nt = nt0 && (nt0.version === pend || nt0.version === appVersion()) ? nt0 : null, sh = window.tiviShell, status = pend ? "Tivi " + pend + " is downloaded and starts the next time you open Tivi." : lc && lc.err ? lc.err : lc && lc.r && lc.r.state === "shell" ? "Tivi " + lc.r.version + " needs a new install from Apps2Samsung (or the APK) one time. After that it updates itself again." : lc ? "You have the newest version \xB7 checked " + hhmm(lc.t) : "";
         h = head("App updates", "Tivi downloads new versions by itself and keeps them on the TV, so you only install from Apps2Samsung once. If a new version ever fails to open, Tivi goes back to the one that worked.") + '<div class="card" style="padding:22px 26px;font-size:22px;line-height:1.6;margin-bottom:18px"><b>Running Tivi ' + esc(appVersion()) + "</b>" + (sh && sh.builtin !== appVersion() ? '<span class="m"> \xB7 installed package ' + esc(sh.builtin) + "</span>" : "") + '<div class="m" id="up-st" style="margin-top:6px">' + esc(status || (canUpdate() ? "Press Check now to look for a new version." : "Updates work in the TV and Android apps.")) + "</div>" + (nt && nt.text ? '<div class="m" style="margin-top:10px;font-size:19px"><b style="color:var(--tx)">What\u2019s new in ' + esc(nt.version) + "</b><br>" + esc(nt.text) + "</div>" : "") + '</div><div class="row" style="margin:0 0 8px">' + (pend ? '<button class="btn pri" data-f data-act="up-restart">' + ic("restart", 24) + "Restart now</button>" : "") + '<button class="btn" data-f data-act="up-check">' + ic("refresh", 24) + 'Check now</button></div><div class="eyebrow" style="margin:24px 0 12px">Automatic updates</div>' + optRow([[1, "On", "Looks when Tivi opens and twice a day, downloads quietly"], [0, "Off", "Only when you press Check now"]], "appUpdates", "47%");
-      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
+      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + memoryCard() + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
       p.innerHTML = h;
+    }
+    function memoryCard() {
+      let MB = (b) => fmtNum(Math.round(b / 1048576)) + " MB", tv = "";
+      try {
+        let si = window.tizen && tizen.systeminfo;
+        si && si.getTotalMemory && (tv = MB(si.getAvailableMemory()) + " free of " + MB(si.getTotalMemory()));
+      } catch (e) {
+      }
+      let pm = window.performance && performance.memory, d = cat.data, progs = 0;
+      if (cat.epg && cat.epg.map) for (let k in cat.epg.map) progs += cat.epg.map[k].length;
+      let rows2 = [];
+      return tv && rows2.push(["TV memory", tv]), pm && pm.usedJSHeapSize && rows2.push(["Tivi is using", MB(pm.usedJSHeapSize) + (pm.jsHeapSizeLimit ? " (it may use up to " + MB(pm.jsHeapSizeLimit) + ")" : "")]), d && rows2.push(["Loaded", fmtNum(d.live.length) + " channels \xB7 " + fmtNum(d.movies.length) + " movies \xB7 " + fmtNum(d.series.length) + " series"]), progs && rows2.push(["TV guide", fmtNum(progs) + " programmes"]), rows2.length ? '<div class="card" style="padding:22px 26px;font-size:21px;line-height:1.7;margin-bottom:18px"><b>Memory</b>' + rows2.map((r) => '<div class="row" style="justify-content:space-between"><span class="m">' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>").join("") + "</div>" : "";
     }
     async function pickDrive() {
       let d = await usbDrives();
@@ -7516,7 +7818,13 @@
       return {
         onKey(a, e) {
           let s = self.screen;
-          return !!(s && s.onKey && s.onKey(a, e));
+          if (s && s.onKey && s.onKey(a, e)) return !0;
+          if (a === "red") {
+            let c = nav.cur, id = c && $("#screen").contains(c) ? c.getAttribute("data-fav") || (s && s.favItem ? s.favItem() : null) : null;
+            if (id)
+              return toggleVodFav(id), s && s.onFavChange && s.onFavChange(id), !0;
+          }
+          return !1;
         },
         onSelect(el2) {
           let n = el2.getAttribute("data-nav");
@@ -7672,8 +7980,16 @@
       let t = (e.clipboardData || window.clipboardData).getData("text"), s = app.screen;
       t && s && s.onPaste && s.onPaste(t);
     }), document.addEventListener("visibilitychange", () => {
-      document.hidden ? (player.saveProgress(), saveState(!0), player.suspend()) : player.resume();
-    }), nav.pushLayer($("#app"), app.handler()), initScreensaver(() => player.mode === "live" || player.mode === "vod" ? !0 : (player.mode === "preview" && player.stopPreview(), !1)), window.lumina = { app, nav, player, cat, drawClock, applyTextSize, settings, checkNewEpisodes, get state() {
+      document.hidden ? (player.saveProgress(), saveState(!0), player.suspend(), parkMedia()) : (unparkMedia(), player.resume());
+    });
+    let leave = () => {
+      try {
+        player.saveProgress(), player.suspend();
+      } catch (e) {
+      }
+      releaseAll();
+    };
+    window.addEventListener("pagehide", leave), window.addEventListener("beforeunload", leave), nav.pushLayer($("#app"), app.handler()), initScreensaver(() => player.mode === "live" || player.mode === "vod" ? !0 : (player.mode === "preview" && player.stopPreview(), !1)), window.lumina = { app, nav, player, cat, drawClock, applyTextSize, settings, checkNewEpisodes, refreshEpg, get state() {
       return state;
     } }, setTimeout(checkSubscription, 5e3), setInterval(checkSubscription, 30 * 6e4), startNewEpisodeChecks(), startSports((m) => {
       if (document.getElementById("modal").classList.contains("on")) return;
