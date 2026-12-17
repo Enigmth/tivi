@@ -1,16 +1,16 @@
 {
- "version": "3.2.7",
- "notes": "The fire and rain screensavers keep going: if the video stops, Tivi starts it again, and the fire switches to the drawn fire if the video keeps failing.",
+ "version": "3.2.8",
+ "notes": "Clocks and numbers no longer make the screen jump when they change. Dim screensaver with Night dimming is a bit brighter.",
  "minShell": 1,
  "date": "2026-12-17",
  "js": {
   "file": "app.js",
-  "n": 523142,
-  "sum": "7a83130c"
+  "n": 523143,
+  "sum": "3c55abb7"
  },
  "css": {
   "file": "app.css",
-  "n": 51826,
-  "sum": "0c5b7fbe"
+  "n": 52007,
+  "sum": "4056b42e"
  }
 }
