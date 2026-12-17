@@ -1,12 +1,12 @@
 {
- "version": "3.2.9",
- "notes": "Add a playlist with a 10-digit code: Send with a code in Settings → Playlists, Add with a code on the first screen and in Settings",
+ "version": "3.3.0",
+ "notes": "Admin: each TV gets an ID, and playlists can be given to a TV from your admin page. Albanian for playlist codes.",
  "minShell": 1,
  "date": "2026-12-17",
  "js": {
   "file": "app.js",
-  "n": 528180,
-  "sum": "984736ea"
+  "n": 538523,
+  "sum": "626288da"
  },
  "css": {
   "file": "app.css",
