@@ -1,16 +1,16 @@
 {
- "version": "3.3.0",
- "notes": "Admin: each TV gets an ID, and playlists can be given to a TV from your admin page. Albanian for playlist codes.",
+ "version": "3.3.1",
+ "notes": "Phones and tablets: swipe to move, tap to choose, hold or the corner button for the colour keys, a Back button, and bigger text.",
  "minShell": 1,
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "js": {
   "file": "app.js",
-  "n": 538523,
-  "sum": "626288da"
+  "n": 541920,
+  "sum": "8728aa1f"
  },
  "css": {
   "file": "app.css",
-  "n": 52007,
-  "sum": "4056b42e"
+  "n": 52815,
+  "sum": "d8b33bce"
  }
 }
