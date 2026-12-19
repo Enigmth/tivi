@@ -1,12 +1,12 @@
 {
- "version": "3.4.0",
- "notes": "My media (USB, Jellyfin/Emby, shared folders), reminders every time a show is on, Dashboard screensaver with calendar, news and football, multi-view on Samsung (test), kids content only.",
+ "version": "3.4.1",
+ "notes": "Dashboard news near you, in Albanian (plus a Kosovo choice).",
  "minShell": 1,
  "date": "2026-12-19",
  "js": {
   "file": "app.js",
-  "n": 573802,
-  "sum": "e045c816"
+  "n": 575019,
+  "sum": "05ec237d"
  },
  "css": {
   "file": "app.css",
