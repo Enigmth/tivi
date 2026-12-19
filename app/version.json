@@ -1,16 +1,16 @@
 {
- "version": "3.4.1",
- "notes": "Dashboard news near you, in Albanian (plus a Kosovo choice).",
+ "version": "3.5.0",
+ "notes": "Movie player: sound modes (Clear voice, Night, Louder, Bass, Cinema, lip sync), scene previews while seeking, OK/BACK while jumping, playback speed, ends-at time, skip intro",
  "minShell": 1,
  "date": "2026-12-19",
  "js": {
   "file": "app.js",
-  "n": 575019,
-  "sum": "05ec237d"
+  "n": 601678,
+  "sum": "90f9c02e"
  },
  "css": {
   "file": "app.css",
-  "n": 55890,
-  "sum": "c3c5efa8"
+  "n": 56836,
+  "sum": "c299165c"
  }
 }
