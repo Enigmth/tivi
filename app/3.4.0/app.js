@@ -393,8 +393,8 @@
       this.o.anchor != null ? top = rowTop - this.o.anchor : (rowTop - top < margin && (top = rowTop - margin), rowTop + this.rowH - top > this.h - margin && (top = rowTop + this.rowH - this.h + margin)), top = Math.max(0, Math.min(top, Math.max(0, total - this.h + (this.o.padBottom || 0)))), instant && this.el.classList.add("noanim"), this.top = top, this.inner.style.transform = "translateY(" + -top + "px)", instant && (this.el.offsetHeight, this.el.classList.remove("noanim"));
     }
     _range() {
-      let ov = this.o.over != null ? this.o.over : 2, first = Math.max(0, Math.floor(this.top / this.rowH) - ov), last = Math.min(this.rows() - 1, Math.floor((this.top + this.h) / this.rowH) + ov);
-      return [first, last];
+      let ov = this.o.over != null ? this.o.over : 2, first = Math.max(0, Math.floor(this.top / this.rowH) - ov), last2 = Math.min(this.rows() - 1, Math.floor((this.top + this.h) / this.rowH) + ov);
+      return [first, last2];
     }
     render(force) {
       let r = this._range();
@@ -687,7 +687,6 @@
     "Starts playing straight away": "Fillon menj\xEBher\xEB",
     "Programme grid": "Tabela e programeve",
     "Poster grid": "Rrjeta e posterave",
-    "Add playlist": "Shto list\xEB",
     "Use this one": "P\xEBrdor k\xEBt\xEB",
     Refresh: "Rifresko",
     Edit: "Ndrysho",
@@ -703,7 +702,6 @@
     Connections: "Lidhje",
     Started: "Filloi",
     "No end date": "Pa dat\xEB mbarimi",
-    "Check now": "Kontrollo tani",
     "Subscription checked": "Abonimi u kontrollua",
     "Refresh guide now": "Rifresko guid\xEBn tani",
     "Change link": "Ndrysho lidhjen",
@@ -842,7 +840,6 @@
     "Check channels now": "Kontrollo kanalet tani",
     "Stop checking": "Ndalo kontrollin",
     "No problems found yet.": "Asnj\xEB problem ende.",
-    "Checking\u2026": "Po kontrollohet\u2026",
     "Checks your favourite channels and the folders you show, one at a time, to see which ones are working right now. It pauses while you watch, so it never cuts off your channel. Channels that don\u2019t work get a red dot.": "Kontrollon kanalet e preferuara dhe dosjet q\xEB shfaq, nj\xEB nga nj\xEB, p\xEBr t\xEB par\xEB cilat punojn\xEB tani. Ndalon kur shikon, q\xEB t\xEB mos ta nd\xEBrpres\xEB kanalin. Kanalet q\xEB nuk punojn\xEB marrin nj\xEB pik\xEB t\xEB kuqe.",
     "Tip: the number keys type letters too (2 = ABC, 3 = DEF\u2026), or type from your phone.": "K\xEBshill\xEB: tastet me numra shkruajn\xEB edhe shkronja (2 = ABC, 3 = DEF\u2026), ose shkruaj nga telefoni.",
     "Keep watching": "Vazhdo t\xEB shikosh",
@@ -1247,7 +1244,57 @@
     "Allow \u201CDisplay over other apps\u201D": "Lejo \u201CShfaq mbi aplikacionet e tjera\u201D",
     "Tivi opens a few seconds after the TV starts.": "Tivi hapet disa sekonda pasi ndizet TV-ja.",
     "Tivi opens a few seconds after the TV starts, and comes back when the TV wakes up.": "Tivi hapet disa sekonda pasi ndizet TV-ja, dhe rikthehet kur TV-ja zgjohet.",
-    "This TV has no setting for it, so Tivi can\u2019t open by itself here": "Kjo TV nuk e ka k\xEBt\xEB cil\xEBsim, ndaj Tivi nuk mund t\xEB hapet vet\xEB k\xEBtu"
+    "This TV has no setting for it, so Tivi can\u2019t open by itself here": "Kjo TV nuk e ka k\xEBt\xEB cil\xEBsim, ndaj Tivi nuk mund t\xEB hapet vet\xEB k\xEBtu",
+    // playlist by code (3.2.9) and admin (3.3)
+    "Add with a code": "Shto me kod",
+    "Send with a code": "D\xEBrgo me kod",
+    "Playlist code": "Kodi i list\xEBs",
+    "Add playlist": "Shto list\xEB",
+    "Playlist added": "Lista u shtua",
+    "This TV": "Kjo TV",
+    "Check now": "Kontrollo tani",
+    "From your admin": "Nga administratori",
+    "Getting an ID\u2026": "Po merret nj\xEB ID\u2026",
+    "Checking\u2026": "Po kontrollohet\u2026",
+    "Turned off by your admin": "E fikur nga administratori",
+    "Your playlist has arrived": "Lista jote mb\xEBrriti",
+    "Your playlist was updated": "Lista jote u p\xEBrdit\xEBsua",
+    "That playlist was removed.": "Ajo list\xEB u hoq.",
+    "Whoever manages your Tivi uses this ID to send you playlists. Tivi checks every 10 minutes.": "Kush e menaxhon Tivi-n t\xEBnd e p\xEBrdor k\xEBt\xEB ID p\xEBr t\xEB t\xEB d\xEBrguar lista. Tivi kontrollon \xE7do 10 minuta.",
+    "Give it to whoever set up Tivi for you. Your playlist then arrives by itself.": "Jepja atij q\xEB ta rregulloi Tivi-n. Pastaj lista jote vjen vet\xEB.",
+    // 3.4: My media, reminders, dashboard, kids
+    "My media": "Media ime",
+    "Add a media server": "Shto nj\xEB server mediash",
+    "Jellyfin, Emby or a shared folder": "Jellyfin, Emby ose nj\xEB dosje e ndar\xEB",
+    "Jellyfin or Emby": "Jellyfin ose Emby",
+    "Shared folder (web)": "Dosje e ndar\xEB (web)",
+    "Open \xB7 play": "Hap \xB7 luaj",
+    "Remove a server": "Hiq nj\xEB server",
+    "Up a folder": "Nj\xEB dosje lart",
+    "Nothing to play in this folder.": "Asgj\xEB p\xEBr t\xEB luajtur n\xEB k\xEBt\xEB dosje.",
+    "Pick a source on the left.": "Zgjidh nj\xEB burim majtas.",
+    "Could not add it": "Nuk u shtua",
+    "Signing in\u2026": "Po hyn\u2026",
+    "Opening the folder\u2026": "Po hapet dosja\u2026",
+    "User name on the server": "Emri i p\xEBrdoruesit n\xEB server",
+    "Password (leave empty if there is none)": "Fjal\xEBkalimi (l\xEBre bosh n\xEBse s\u2019ka)",
+    "Sign in": "Hyr",
+    Next: "Tjetri",
+    Reminders: "Kujtesat",
+    "Set them in the TV guide": "Vendosi te guida TV",
+    "No reminders yet.": "Ende pa kujtesa.",
+    "OK to remove": "OK p\xEBr ta hequr",
+    "Remind me this time": "M\xEB kujto k\xEBt\xEB her\xEB",
+    "Remind me every time it\u2019s on": "M\xEB kujto sa her\xEB q\xEB jepet",
+    "Remove all reminders for it": "Hiq t\xEB gjitha kujtesat p\xEBr t\xEB",
+    "Only this one": "Vet\xEBm k\xEBt\xEB",
+    Dashboard: "Paneli",
+    "Calendar, news and football scores": "Kalendari, lajmet dhe rezultatet e futbollit",
+    "Dashboard news": "Lajmet e panelit",
+    "Kids content only": "Vet\xEBm p\xEBr f\xEBmij\xEB",
+    "Only cartoon and kids folders, movies and series": "Vet\xEBm dosje, filma dhe seriale p\xEBr f\xEBmij\xEB",
+    "No adult content": "Pa p\xEBrmbajtje p\xEBr t\xEB rritur",
+    "Everything except adult folders": "Gjith\xE7ka p\xEBrve\xE7 dosjeve p\xEBr t\xEB rritur"
   }, PRE = [
     ["Added to ", "U shtua te "],
     ["Removed from ", "U hoq nga "],
@@ -1293,6 +1340,11 @@
     ["Resume S", "Vazhdo S"],
     ["All ", "T\xEB gjitha "]
   ], PAT = [
+    [/^This TV’s ID:$/, "ID e k\xEBsaj TV:"],
+    [/^Checked (\S+) · (\d+) playlists? from your admin$/, "Kontrolluar $1 \xB7 $2 lista nga administratori"],
+    [/^Could not reach the admin server at (\S+)$/, "Serveri i administratorit nuk u arrit n\xEB $1"],
+    [/^That playlist was removed\. Switching to (.+)\.$/, "Ajo list\xEB u hoq. Po kalon te $1."],
+    [/^New playlist: (.+)\. Find it in Settings → Playlists\.$/, "List\xEB e re: $1. E gjen te Cil\xEBsimet \u2192 Listat."],
     [/^Tivi (\S+) is downloaded and starts the next time you open Tivi\.$/, "Tivi $1 \xEBsht\xEB shkarkuar dhe nis her\xEBn tjet\xEBr q\xEB hap Tivi."],
     [/^Tivi (\S+) is ready · it starts the next time you open Tivi$/, "Tivi $1 \xEBsht\xEB gati \xB7 nis her\xEBn tjet\xEBr q\xEB hap Tivi"],
     [/^Tivi (\S+) is ready · restart to use it$/, "Tivi $1 \xEBsht\xEB gati \xB7 rinise p\xEBr ta p\xEBrdorur"],
@@ -1619,7 +1671,7 @@
     // home | live | lastChannel | guide | movies | series
     resumeVod: 1,
     // open Movies/Series on an unfinished film or series when that was the last thing watched
-    sections: { home: !0, live: !0, guide: !0, movies: !0, series: !0 },
+    sections: { home: !0, live: !0, guide: !0, movies: !0, series: !0, media: !0 },
     autoRefreshHours: 0,
     // 0 = playlist is kept on the TV and only re-downloaded when the user asks
     epgRefreshHours: 24,
@@ -1669,6 +1721,8 @@
     subSize: "m",
     // s | m | l
     subBg: 0,
+    kidsOnly: 1,
+    // kids profiles see only kids folders and categories
     appUpdates: 1
     // look for new Tivi versions online (1) or only when asked (0)
   }, settings = Object.assign({}, DEFAULT_SETTINGS, ls.get("settings", {}));
@@ -2080,14 +2134,14 @@
   }
   function startPoll(since) {
     clearInterval(pollT);
-    let last = since;
+    let last2 = since;
     pollT = setInterval(() => {
       let x2 = new XMLHttpRequest();
-      x2.open("GET", RELAY + sess.topic + "/json?poll=1&since=" + last, !0), x2.timeout = 1e4, x2.onload = () => {
+      x2.open("GET", RELAY + sess.topic + "/json?poll=1&since=" + last2, !0), x2.timeout = 1e4, x2.onload = () => {
         (x2.responseText || "").split("\n").forEach((l) => {
           try {
             let m = JSON.parse(l);
-            m.event === "message" && !seen[m.id] && (seen[m.id] = 1, last = m.time, handle(m.message, m.time));
+            m.event === "message" && !seen[m.id] && (seen[m.id] = 1, last2 = m.time, handle(m.message, m.time));
           } catch (e) {
           }
         });
@@ -2979,11 +3033,11 @@
     }
   }
   async function refreshPlaylist(pl, onStep) {
-    let lg = parseLogin(pl.url), servers2 = [lg ? lg.server : null].concat(lg ? (pl.altServers || []).filter((x2) => x2 !== lg.server) : []), got = null, lastErr = null, usedUrl = pl.url, unreachable = 0;
+    let lg = parseLogin(pl.url), servers3 = [lg ? lg.server : null].concat(lg ? (pl.altServers || []).filter((x2) => x2 !== lg.server) : []), got = null, lastErr = null, usedUrl = pl.url, unreachable = 0;
     for (let round = 0; round < 2 && !got && !(lastErr && lastErr.auth); round++) {
       round && (onStep && onStep("No answer yet \xB7 trying the servers again", 0.03), await new Promise((r) => setTimeout(r, 4e3)), unreachable = 0);
-      for (let i2 = 0; i2 < servers2.length && !got; i2++) {
-        let url = i2 === 0 ? pl.url : loginUrl(servers2[i2], lg.user, lg.pass), tag = servers2.length > 1 ? " (server " + (i2 + 1) + " of " + servers2.length + ")" : "";
+      for (let i2 = 0; i2 < servers3.length && !got; i2++) {
+        let url = i2 === 0 ? pl.url : loginUrl(servers3[i2], lg.user, lg.pass), tag = servers3.length > 1 ? " (server " + (i2 + 1) + " of " + servers3.length + ")" : "";
         try {
           got = await loadFrom(url, pl, onStep, tag), usedUrl = url;
         } catch (e) {
@@ -2992,16 +3046,16 @@
       }
     }
     if (!got) {
-      if (servers2.length > 1 && unreachable === servers2.length) {
+      if (servers3.length > 1 && unreachable === servers3.length) {
         let off = navigator.onLine === !1;
-        throw new Error(off ? "The TV is not connected to the internet. Check the network in the TV settings, then try again." : "None of your provider\u2019s " + servers2.length + " servers answered (tried twice). The provider is probably down or busy right now: try again in a few minutes. If it keeps happening, check that the TV is online.");
+        throw new Error(off ? "The TV is not connected to the internet. Check the network in the TV settings, then try again." : "None of your provider\u2019s " + servers3.length + " servers answered (tried twice). The provider is probably down or busy right now: try again in a few minutes. If it keeps happening, check that the TV is online.");
       }
       throw lastErr;
     }
     let data = got.data, source = got.source;
     if (usedUrl !== pl.url) {
       let nl = parseLogin(usedUrl), oldAutoEpg = pl.epgUrl === loginEpg(lg.server, lg.user, lg.pass);
-      pl.altServers = servers2.filter((x2) => x2 !== nl.server), (oldAutoEpg || !pl.epgUrl) && (pl.epgUrl = loginEpg(nl.server, nl.user, nl.pass)), pl.url = usedUrl;
+      pl.altServers = servers3.filter((x2) => x2 !== nl.server), (oldAutoEpg || !pl.epgUrl) && (pl.epgUrl = loginEpg(nl.server, nl.user, nl.pass)), pl.url = usedUrl;
     }
     pl.source = source, await idb.set("pl." + pl.id, data);
     let list = getPlaylists(), p = list.find((x2) => x2.id === pl.id);
@@ -3070,11 +3124,19 @@
         a[g].hide && (hid[(k === "series" ? "s|" : "m|") + g] = any = !0);
       });
     });
-    let lock = adultLocked();
-    return !lock && !any ? l : l.filter((x2) => !(lock && isAdultGroup(x2.group)) && !(any && hid[(x2.eps ? "s|" : "m|") + x2.group]));
+    let lock = adultLocked(), kid = kidsOnlyOn();
+    return !lock && !any && !kid ? l : l.filter((x2) => !(lock && isAdultGroup(x2.group)) && !(kid && kidsHidden(x2.group)) && !(any && hid[(x2.eps ? "s|" : "m|") + x2.group]));
+  }
+  var KIDS = /kids|kid'?s|kinder|f[eë]mij|cartoon|junior|disney|nick|baby|anim|pixar|dreamworks|boomerang|cbeebies|minimax|duck ?tv|baby ?tv|jim ?jam|femije/i;
+  function kidsOnlyOn() {
+    let p = state.profiles && state.profiles.filter((x2) => x2.id === state.activeProfile)[0];
+    return !!(p && p.kids && settings.kidsOnly);
+  }
+  function kidsHidden(g) {
+    return kidsOnlyOn() && !KIDS.test(g || "");
   }
   function lockedGroup(g) {
-    return isAdultGroup(g) && adultLocked();
+    return isAdultGroup(g) && adultLocked() || kidsHidden(g);
   }
   function isGroupHidden(g) {
     return lockedGroup(g) ? !0 : (state.hiddenGroups || []).indexOf(g) >= 0;
@@ -3176,7 +3238,7 @@
     let l = channelsIn_(group);
     group !== FAV && group !== RECENT && !listByName(group) && (l = collapse(l));
     let h = state.hiddenCh;
-    return h && h.length ? l.filter((c) => h.indexOf(c.id) < 0) : l;
+    return (group === FAV || group === RECENT || listByName(group)) && (kidsOnlyOn() || adultLocked()) && (l = l.filter((c) => !lockedGroup(c.group))), h && h.length ? l.filter((c) => h.indexOf(c.id) < 0) : l;
   }
   function channelsIn_(group) {
     if (!cat.data) return [];
@@ -3265,15 +3327,15 @@
     return i2 >= 0 && i2 + 1 < show.eps.length ? show.eps[i2 + 1] : null;
   }
   function resumeEpisode(show) {
-    let last = null, lt = 0;
+    let last2 = null, lt = 0;
     if (show.eps.forEach((e) => {
       let p2 = state.progress[e.id];
-      p2 && p2.t > lt && (lt = p2.t, last = e);
-    }), !last) return { ep: show.eps[0] || null, p: null };
-    let p = state.progress[last.id];
-    if (p && !p.done) return { ep: last, p };
-    let nx = nextEpisode(show, last);
-    return { ep: nx || last, p: nx ? state.progress[nx.id] || null : p, again: !nx };
+      p2 && p2.t > lt && (lt = p2.t, last2 = e);
+    }), !last2) return { ep: show.eps[0] || null, p: null };
+    let p = state.progress[last2.id];
+    if (p && !p.done) return { ep: last2, p };
+    let nx = nextEpisode(show, last2);
+    return { ep: nx || last2, p: nx ? state.progress[nx.id] || null : p, again: !nx };
   }
   function inMyList(id) {
     return state.myList.indexOf(id) >= 0;
@@ -3307,11 +3369,11 @@
   var sugMemo = {};
   function suggestions(kind, n) {
     if (!cat.data) return { items: [], because: null };
-    let ids = Object.keys(state.progress), last = 0;
+    let ids = Object.keys(state.progress), last2 = 0;
     ids.forEach((id) => {
-      state.progress[id].t > last && (last = state.progress[id].t);
+      state.progress[id].t > last2 && (last2 = state.progress[id].t);
     });
-    let key = [kind, n, seedToday(), ids.length, last, adultLocked(), state.activeProfile, (kind === "series" ? cat.data.series : cat.data.movies).length, cat.pl && cat.pl.id].join("|");
+    let key = [kind, n, seedToday(), ids.length, last2, adultLocked(), state.activeProfile, (kind === "series" ? cat.data.series : cat.data.movies).length, cat.pl && cat.pl.id].join("|");
     if (sugMemo[kind] && sugMemo[kind].key === key) return sugMemo[kind].v;
     let v = suggestions_(kind, n);
     return sugMemo[kind] = { key, v }, v;
@@ -3362,15 +3424,15 @@
   async function fetchCategories(pl) {
     let lg = parseLogin(pl.url);
     if (!lg) throw new Error("This playlist has no login");
-    let servers2 = [lg.server].concat((pl.altServers || []).filter((x2) => x2 !== lg.server)), last = null;
-    for (let i2 = 0; i2 < servers2.length; i2++)
+    let servers3 = [lg.server].concat((pl.altServers || []).filter((x2) => x2 !== lg.server)), last2 = null;
+    for (let i2 = 0; i2 < servers3.length; i2++)
       try {
-        let c = await loadCategories({ server: servers2[i2], user: lg.user, pass: lg.pass });
-        return i2 > 0 && (pl.url = loginUrl(servers2[i2], lg.user, lg.pass), pl.altServers = servers2.filter((x2) => x2 !== servers2[i2])), c;
+        let c = await loadCategories({ server: servers3[i2], user: lg.user, pass: lg.pass });
+        return i2 > 0 && (pl.url = loginUrl(servers3[i2], lg.user, lg.pass), pl.altServers = servers3.filter((x2) => x2 !== servers3[i2])), c;
       } catch (e) {
-        if (last = e, e.auth) break;
+        if (last2 = e, e.auth) break;
       }
-    throw last;
+    throw last2;
   }
 
   // src/js/sports.js
@@ -3459,8 +3521,8 @@
   }
   async function checkNewEpisodes(force) {
     if (running || !cat.data || !cat.pl) return 0;
-    let last = state.newEpsAt || 0;
-    if (!force && Date.now() - last < EVERY) return 0;
+    let last2 = state.newEpsAt || 0;
+    if (!force && Date.now() - last2 < EVERY) return 0;
     running = !0;
     let found = 0, changed = !1;
     try {
@@ -3734,7 +3796,7 @@
     box.innerHTML = '<div class="ss-fire"><div class="ss-fire-glow"></div><canvas width="' + W + '" height="' + H + '"></canvas>' + LOGS + "</div>";
     let cv = box.querySelector("canvas"), cx = cv.getContext("2d"), img2 = cx.createImageData(W, H), px = new Uint8Array(W * H);
     for (let x2 = 0; x2 < W; x2++) px[(H - 1) * W + x2] = 36;
-    let raf = 0, last = 0, dead = !1, t = 0;
+    let raf = 0, last2 = 0, dead = !1, t = 0;
     function step() {
       t++;
       for (let x2 = 0; x2 < W; x2++) {
@@ -3759,7 +3821,7 @@
       cx.putImageData(img2, 0, 0);
     }
     function loop(ts) {
-      dead || (raf = requestAnimationFrame(loop), !(ts - last < 45) && (last = ts, step()));
+      dead || (raf = requestAnimationFrame(loop), !(ts - last2 < 45) && (last2 = ts, step()));
     }
     for (let i2 = 0; i2 < 140; i2++) step();
     raf = requestAnimationFrame(loop);
@@ -3950,6 +4012,73 @@
     let text = await getText(settings.ssIcs.replace(/^webcal:/i, "https:")), now = Date.now(), list = parseIcs(text, now, now + 7 * 864e5).slice(0, 12);
     return ls.set("ssCal", { url: settings.ssIcs, t: now, list }), list;
   }
+  var NEWS = [
+    ["al", "Albania", "https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq"],
+    ["mk", "North Macedonia", "https://news.google.com/rss?hl=mk&gl=MK&ceid=MK:mk"],
+    ["world", "World (BBC)", "https://feeds.bbci.co.uk/news/world/rss.xml"],
+    ["football", "Football (BBC)", "https://feeds.bbci.co.uk/sport/football/rss.xml"],
+    ["off", "Off", ""]
+  ], LEAGUES = [
+    ["uefa.champions", "Champions League"],
+    ["eng.1", "Premier League"],
+    ["esp.1", "La Liga"],
+    ["ita.1", "Serie A"],
+    ["ger.1", "Bundesliga"],
+    ["fra.1", "Ligue 1"],
+    ["uefa.europa", "Europa League"],
+    ["uefa.europa.conf", "Conference League"],
+    ["tur.1", "S\xFCper Lig"]
+  ], unent = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/<[^>]+>/g, "").trim();
+  function parseRss(text) {
+    let out = [], re = /<item[\s>][\s\S]*?<\/item>/gi, m;
+    for (; (m = re.exec(text)) && out.length < 12; ) {
+      let it = m[0], t = (it.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
+      if (!t) continue;
+      let title = unent(t), src = unent((it.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || "");
+      src && title.slice(-src.length - 3) === " - " + src && (title = title.slice(0, -src.length - 3));
+      let d = Date.parse(unent((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || "")) || 0;
+      out.push({ title, src, t: d });
+    }
+    return out;
+  }
+  async function newsHeadlines() {
+    let key = settings.dashNews || (settings.lang === "sq" ? "al" : "world"), n = NEWS.filter((x2) => x2[0] === key)[0];
+    if (!n || !n[2]) return null;
+    let c = ls.get("dashNewsC", null);
+    if (c && c.k === key && Date.now() - c.t < 20 * 6e4) return c.list;
+    let list = parseRss(await getText(n[2]));
+    return ls.set("dashNewsC", { k: key, t: Date.now(), list }), list;
+  }
+  function espn(lg) {
+    return getText("https://site.api.espn.com/apis/site/v2/sports/soccer/" + lg + "/scoreboard").then((t) => {
+      let j = JSON.parse(t), name = (LEAGUES.filter((x2) => x2[0] === lg)[0] || [lg, j.leagues && j.leagues[0] && j.leagues[0].name || lg])[1];
+      return (j.events || []).map((e) => {
+        let c = e.competitions && e.competitions[0];
+        if (!c) return null;
+        let side = (h) => c.competitors.filter((x2) => x2.homeAway === h)[0] || {}, H2 = side("home"), A = side("away"), st = e.status && e.status.type || {};
+        return {
+          lg: name,
+          t: Date.parse(e.date) || 0,
+          home: H2.team && (H2.team.shortDisplayName || H2.team.displayName) || "",
+          away: A.team && (A.team.shortDisplayName || A.team.displayName) || "",
+          hs: H2.score,
+          as: A.score,
+          state: st.state || "pre",
+          detail: st.shortDetail || ""
+        };
+      }).filter(Boolean);
+    }, () => []);
+  }
+  async function footballScores() {
+    let lgs = settings.dashLeagues || ["uefa.champions", "eng.1", "esp.1", "ita.1"];
+    if (!lgs.length) return null;
+    let c = ls.get("dashFootC", null), live2 = c && c.list.some((m) => m.state === "in");
+    if (c && c.k === lgs.join() && Date.now() - c.t < (live2 ? 2 : 15) * 6e4) return c.list;
+    let all2 = [].concat.apply([], await Promise.all(lgs.map(espn))), d0 = /* @__PURE__ */ new Date();
+    d0.setHours(0, 0, 0, 0);
+    let today2 = all2.filter((m) => m.t >= d0.getTime() - 6 * 36e5 && m.t < d0.getTime() + 864e5), pick2 = today2.length ? today2 : all2.filter((m) => m.state === "pre").slice(0, 10), rank = { in: 0, pre: 1, post: 2 };
+    return pick2.sort((a, b) => rank[a.state] - rank[b.state] || a.t - b.t), ls.set("dashFootC", { k: lgs.join(), t: Date.now(), list: pick2.slice(0, 14) }), pick2.slice(0, 14);
+  }
 
   // src/js/photos.js
   var MAX = 200, index = null;
@@ -4125,6 +4254,20 @@
       let k = cond(wx.code)[0];
       return '<div class="ss-weather sky-' + (wx.day ? k === "clear" || k === "mostly" ? "sun" : k === "partly" ? "part" : "grey" : "night") + '"><div class="ss-drift"><div class="ss-w-head"><div><div class="ss-w-c">' + wxIcon(wx.code, wx.day, 64) + "<span>" + esc(condName(wx.code)) + '</span></div><div class="ss-w-hl">H:' + deg(wx.hi) + " L:" + deg(wx.lo) + " \xB7 " + esc(wx.place || "") + '</div></div><div class="ss-w-time">' + hhmm(d.getTime()) + '</div></div><div class="ss-w-temp">' + deg(wx.temp) + '</div><div class="ss-w-hours">' + wx.hours.map((x2) => '<div><div class="hh">' + pad(new Date(x2.t).getHours()) + ":00</div>" + wxIcon(x2.code, x2.day, 70) + '<div class="ht">' + deg(x2.temp) + "</div></div>").join("") + "</div></div></div>";
     },
+    // Dashboard: clock, weather and calendar on the left, news in the middle, football on the right.
+    dash(d) {
+      let ev = (extra.events || []).filter((e) => e.t > Date.now() - (e.allDay ? 864e5 : 18e5)).slice(0, 5), d0 = /* @__PURE__ */ new Date();
+      d0.setHours(0, 0, 0, 0);
+      let when2 = (e) => {
+        let days = Math.floor((e.t - d0.getTime()) / 864e5);
+        return (days <= 0 ? sq() ? "Sot" : "Today" : days === 1 ? sq() ? "Nes\xEBr" : "Tomorrow" : DAYS2()[new Date(e.t).getDay()]) + (e.allDay ? "" : " " + hhmm(e.t));
+      }, news = extra.news || [], off = news.length > 6 ? Math.floor(d.getTime() / 3e4) * 3 % news.length : 0, shown = news.length > 6 ? news.slice(off).concat(news.slice(0, off)).slice(0, 6) : news, ago = (t) => {
+        if (!t) return "";
+        let m = Math.round((Date.now() - t) / 6e4);
+        return m < 60 ? m + (sq() ? " min m\xEB par\xEB" : " min ago") : Math.round(m / 60) + (sq() ? " or\xEB m\xEB par\xEB" : " h ago");
+      }, teams2 = (settings.teams || []).map((t) => t.toLowerCase()), mine = (m) => teams2.some((t) => (m.home + " " + m.away).toLowerCase().indexOf(t) >= 0), foot = extra.foot || [], score = (m) => m.state === "pre" ? '<span class="db-ko">' + hhmm(m.t) + "</span>" : '<span class="db-sc' + (m.state === "in" ? " live" : "") + '">' + esc(String(m.hs)) + " \u2013 " + esc(String(m.as)) + "</span>";
+      return '<div class="ss-dash"><div class="db-col db-l"><div class="ss-time">' + hhmm(d.getTime()) + '</div><div class="ss-date">' + esc(dateLine(d)) + "</div>" + (wx ? '<div class="db-wx">' + wxIcon(wx.code, wx.day, 64) + "<b>" + deg(wx.temp) + "</b><span>" + esc(condName(wx.code)) + "<br>" + esc(wx.place || "") + " \xB7 H " + deg(wx.hi) + " L " + deg(wx.lo) + "</span></div>" : "") + '<div class="db-h">' + (sq() ? "Kalendari" : "Calendar") + "</div>" + (ev.length ? ev.map((e) => '<div class="db-ev"><b>' + esc(when2(e)) + "</b>" + esc(e.title) + "</div>").join("") : '<div class="db-none">' + (settings.ssIcs ? sq() ? "Asgj\xEB k\xEBto dit\xEB" : "Nothing in the next days" : sq() ? "Shto kalendarin nga telefoni te Cil\xEBsimet \u2192 Mbrojt\xEBsi i ekranit" : "Add your calendar from the phone in Settings \u2192 Screensaver") + "</div>") + '</div><div class="db-col db-c"><div class="db-h">' + (sq() ? "Lajme" : "News") + "</div>" + (shown.length ? shown.map((n) => '<div class="db-news"><div class="db-nt">' + esc(n.title) + '</div><div class="db-ns">' + esc([n.src, ago(n.t)].filter(Boolean).join(" \xB7 ")) + "</div></div>").join("") : '<div class="db-none">' + (settings.dashNews === "off" ? sq() ? "Lajmet jan\xEB fikur" : "News is off" : sq() ? "Po ngarkohen lajmet\u2026" : "Loading the news\u2026") + "</div>") + '</div><div class="db-col db-r"><div class="db-h">' + (sq() ? "Futboll sot" : "Football today") + "</div>" + (foot.length ? foot.map((m) => '<div class="db-m' + (mine(m) ? " mine" : "") + '"><div class="db-lg">' + esc(m.lg) + (m.state === "in" ? " \xB7 <i>" + esc(m.detail) + "</i>" : m.state === "post" ? " \xB7 " + (sq() ? "P\xEBrfundoi" : "Full time") : "") + '</div><div class="db-row"><span class="db-tm">' + esc(m.home) + "</span>" + score(m) + '<span class="db-tm r">' + esc(m.away) + "</span></div></div>").join("") : '<div class="db-none">' + (extra.foot ? sq() ? "Asnj\xEB ndeshje sot" : "No matches today" : sq() ? "Po ngarkohen rezultatet\u2026" : "Loading scores\u2026") + "</div>") + "</div></div>";
+    },
     clock(d) {
       return '<div class="ss-clock ss-drift"><div class="ss-time">' + hhmm(d.getTime()) + '</div><div class="ss-date">' + esc(dateLine(d)) + (wx ? '<span class="ss-c-wx">' + wxIcon(wx.code, wx.day, 46) + deg(wx.temp) + "</span>" : "") + "</div></div>";
     },
@@ -4241,7 +4384,15 @@
     }), calendarEvents().then((e) => {
       extra.events = e, render();
     }, () => {
-    }), (style === "world" || style === "cycle") && worldData().then((w) => {
+    }), style === "dash" && (newsHeadlines().then((n) => {
+      extra.news = n || [], render();
+    }, () => {
+      extra.news = [], render();
+    }), footballScores().then((f) => {
+      extra.foot = f || [], render();
+    }, () => {
+      extra.foot = [], render();
+    })), (style === "world" || style === "cycle") && worldData().then((w) => {
       extra.world = w, render();
     }, () => {
     });
@@ -4252,7 +4403,7 @@
     let tick = 0;
     timer = setInterval(() => {
       ++tick % 6 === 0 && cycleN++, render();
-    }, 1e4), wxT = setInterval(() => loadWx(), 20 * 6e4), setTimeout(() => el && el.classList.add("on"), 30), setSystemSaver(!1), !playing && settings.ssSound && settings.ssSound !== "off" && playBackground();
+    }, 1e4), wxT = setInterval(() => loadWx(), (style === "dash" ? 2 : 20) * 6e4), setTimeout(() => el && el.classList.add("on"), 30), setSystemSaver(!1), !playing && settings.ssSound && settings.ssSound !== "off" && playBackground();
   }
   function hideScreensaver() {
     if (!el) return !1;
@@ -4825,12 +4976,12 @@
     // ---- Online subtitles (OpenSubtitles), drawn by Tivi over the picture ----
     extOn(sub) {
       this.ext = sub, clearInterval(this.extT);
-      let last = null;
+      let last2 = null;
       this.extT = setInterval(() => {
         if (this.mode !== "vod" || !this.ext) return;
         let txt = cueAt(this.ext.cues, (backend().time || 0) + (this.ext.off || 0));
-        if (txt === last) return;
-        last = txt;
+        if (txt === last2) return;
+        last2 = txt;
         let el2 = $(".pl-sub", ui());
         el2 && (el2.innerHTML = txt ? "<span>" + esc(txt).replace(/&lt;(\/?[ibu])&gt;/g, "<$1>").replace(/\n/g, "<br>") + "</span>" : "");
       }, 200);
@@ -4892,7 +5043,7 @@
     saveProgress() {
       if (this.mode !== "vod" || this.cur.kind === "catchup") return;
       let o = this.cur, b = backend(), t = b.time || this.t, d = b.duration || this.dur;
-      !d || t < 5 || (o.kind === "movie" ? setProgress(o.item.id, t, d, { kind: "movie" }) : setProgress(o.ep.id, t, d, { kind: "ep", sid: o.item.id }));
+      !d || t < 5 || (o.kind === "movie" || o.kind === "media" ? setProgress(o.item.id, t, d, { kind: o.kind }) : setProgress(o.ep.id, t, d, { kind: "ep", sid: o.item.id }));
     },
     close(silent) {
       this.stopTimers(), this.extOff(), (this.mode === "live" || this.mode === "vod") && this.setSleepSilent(), this.mode === "vod" && this.saveProgress(), backend().close();
@@ -5078,7 +5229,7 @@
     },
     // ------------------------------------------------------------ VOD UI
     renderVod() {
-      let o = this.cur, title = (o.kind === "ep", o.item.name), eyebrow = o.kind === "catchup" ? "Catch-up \xB7 " + o.ch.name + " \xB7 " + dayLabel(o.prog[0]) + " " + hhmm(o.prog[0]) : o.kind === "ep" ? "S" + o.ep.s + " \xB7 E" + o.ep.e + (o.ep.t && o.ep.t !== o.item.name ? " \xB7 " + o.ep.t : "") : "Movie" + (o.item.year ? " \xB7 " + o.item.year : ""), hasNext = o.kind === "ep" && nextEpisode(o.item, o.ep);
+      let o = this.cur, title = (o.kind === "ep", o.item.name), eyebrow = o.kind === "catchup" ? "Catch-up \xB7 " + o.ch.name + " \xB7 " + dayLabel(o.prog[0]) + " " + hhmm(o.prog[0]) : o.kind === "ep" ? "S" + o.ep.s + " \xB7 E" + o.ep.e + (o.ep.t && o.ep.t !== o.item.name ? " \xB7 " + o.ep.t : "") : o.kind === "media" ? "My media" + (o.item.sub ? " \xB7 " + o.item.sub : "") : "Movie" + (o.item.year ? " \xB7 " + o.item.year : ""), hasNext = o.kind === "ep" && nextEpisode(o.item, o.ep);
       ui().innerHTML = '<div class="pl-sub" style="position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:42px;text-shadow:0 2px 8px #000;z-index:1"></div><div class="pl-top"><div><div class="eyebrow ell" style="max-width:1300px">' + esc(eyebrow) + '</div><div class="h ell" style="font-size:48px;font-weight:700;margin-top:6px;max-width:1400px">' + esc(title) + '</div></div><div class="h pl-clock" style="font-size:40px;font-weight:600">' + hhmm(Date.now()) + '</div></div><div class="pl-bot"><div class="ptimes"><span id="pt-cur">0:00</span><span class="m" id="pt-left"></span></div><div class="seek" data-f id="pl-seek" data-act="seek"><i id="pl-fill"></i><b id="pl-knob"></b></div><div class="row" style="justify-content:space-between"><div class="row"><button class="btn icon" data-f data-act="rw" aria-label="Back 10 seconds">' + ic("back10", 34) + '</button><button class="btn pri icon" data-f data-act="pp" id="pl-pp" style="border-radius:50%;padding:24px" aria-label="Play or pause">' + ic("pause", 40) + '</button><button class="btn icon" data-f data-act="ff" aria-label="Forward 10 seconds">' + ic("fwd10", 34) + '</button></div><div class="row"><button class="btn" data-f data-act="subs">' + ic("sub", 26) + 'Subtitles</button><button class="btn" data-f data-act="audio">' + ic("audio", 26) + "Audio</button>" + (o.kind === "movie" ? '<button class="btn" data-f data-act="restart">' + ic("restart", 26) + "Start over</button>" : "") + '<button class="btn" data-f data-act="opts">' + ic("list", 24) + "Options</button>" + (hasNext ? '<button class="btn" data-f data-act="next" style="margin-right:0">' + ic("next", 24) + "Next episode</button>" : "") + "</div></div></div>", nav.focus($("#pl-pp", ui()));
     },
     updateVod() {
@@ -5208,29 +5359,32 @@
     // ---- Multi-view: 2 to 4 live channels at once (web player: Android TV, Fire TV, desktop) ----
     // Sound comes from the tile with the focus. OK makes a tile full screen, BACK keeps the focused one.
     multiView() {
-      if (!(backend() instanceof HtmlBackend)) return toast("Multi-view needs Android TV or Fire TV: Samsung TVs can play only one stream at a time", "info", 5e3);
+      let sam = !(backend() instanceof HtmlBackend);
       if (this.mode !== "live" || this.mv) return;
       let RECTS = [[0, 0, 960, 540], [960, 0, 960, 540], [0, 540, 960, 540], [960, 540, 960, 540]], mv = this.mv = { ch: [this.cur, null, null, null], be: [backend(), null, null, null], focus: 0 };
       backend().setRect(RECTS[0]), ui().style.display = "none";
       let el2 = document.createElement("div");
       el2.id = "mv", document.getElementById("root").appendChild(el2);
       let draw = (f) => {
-        el2.innerHTML = RECTS.map((r, i2) => '<div class="mv-t' + (mv.ch[i2] ? "" : " empty") + '" data-f data-mv="' + i2 + '" style="left:' + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:" + r[3] + 'px">' + (mv.ch[i2] ? '<div class="mv-n">' + esc(mv.ch[i2].name) + '<span class="mv-snd">' + ic("audio", 22) + '</span></div><div class="mv-msg" id="mv-msg' + i2 + '"></div>' : '<div class="mv-add">' + ic("plus", 50) + "<div>Add a channel</div></div>") + "</div>").join("") + '<div class="mv-hint">OK: full screen or add \xB7 RED: remove \xB7 BACK: leave multi-view \xB7 Sound follows the highlighted channel</div>', nav.focus(el2.querySelector('[data-mv="' + (f == null ? mv.focus : f) + '"]'));
+        el2.innerHTML = RECTS.map((r, i2) => '<div class="mv-t' + (mv.ch[i2] ? "" : " empty") + '" data-f data-mv="' + i2 + '" style="left:' + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:" + r[3] + 'px">' + (mv.ch[i2] ? '<div class="mv-n">' + esc(mv.ch[i2].name) + '<span class="mv-snd">' + ic("audio", 22) + '</span></div><div class="mv-msg" id="mv-msg' + i2 + '"></div>' : '<div class="mv-add">' + ic("plus", 50) + "<div>Add a channel</div></div>") + "</div>").join("") + '<div class="mv-hint">OK: full screen or add \xB7 RED: remove \xB7 BACK: leave multi-view \xB7 ' + (sam ? "Sound comes from the first channel" : "Sound follows the highlighted channel") + "</div>", nav.focus(el2.querySelector('[data-mv="' + (f == null ? mv.focus : f) + '"]'));
       }, sound = (i2) => {
         mv.focus = i2, mv.be.forEach((b, k) => {
-          b && b.v && (b.v.muted = k !== i2);
+          b && b.v && (b.v.muted = sam || k !== i2);
         });
       }, openTile = (i2, ch) => {
-        mv.be[i2] || (mv.be[i2] = new HtmlBackend());
+        if (!mv.be[i2] && (mv.be[i2] = new HtmlBackend(), sam)) {
+          let av = document.getElementById("av-player");
+          av && (av.style.display = "");
+        }
         let b = mv.be[i2];
-        mv.ch[i2] = ch, b.setRect(RECTS[i2]), b.v.muted = i2 !== mv.focus, b.open(urlFor(ch), 0, (t, v) => {
+        mv.ch[i2] = ch, b.setRect(RECTS[i2]), b.v.muted = sam || i2 !== mv.focus, b.open(urlFor(ch), 0, (t, v) => {
           let m = document.getElementById("mv-msg" + i2);
           m && (m.textContent = t === "error" ? "Not available" : t === "buffering" && v ? "Loading\u2026" : t === "playing" ? "" : m.textContent);
         }), draw(i2), sound(i2);
       }, leave = (keep) => {
         nav.popLayer(), el2.remove(), mv.be.forEach((b, k) => {
           b && k > 0 && (b.close(), b.v.remove());
-        }), this.mv = null, backend().setRect(null), backend().v.muted = !1, ui().style.display = "", keep && keep !== this.cur && this.switchTo(keep), this.showBanner();
+        }), this.mv = null, backend().setRect(null), backend().v && (backend().v.muted = !1), ui().style.display = "", keep && keep !== this.cur && this.switchTo(keep), this.showBanner();
       };
       nav.pushLayer(el2, {
         onFocus: (t) => {
@@ -5251,7 +5405,7 @@
           return !1;
         },
         onBack: () => leave(mv.ch[mv.focus] || mv.ch[0])
-      }), draw(0), sound(0), toast("Multi-view: each channel uses one connection to your provider", "info", 4500);
+      }), draw(0), sound(0), toast(sam ? "Multi-view on Samsung is new: if a tile stays black, this TV can\u2019t play that many at once. Each channel uses one provider connection." : "Multi-view: each channel uses one connection to your provider", "info", sam ? 7e3 : 4500);
     },
     // Radio mode: picture hidden behind the screensaver, sound keeps playing. CH/▲▼ change station; other keys bring the picture back.
     toSaver() {
@@ -5857,6 +6011,159 @@
     return pl || (pl = { id: "p" + Date.now().toString(36), name: got.name || "Playlist", url: got.url, epgUrl: got.epgUrl || "", altServers: got.altServers || [], added: Date.now() }, list.push(pl), savePlaylists(list)), setActivePlaylist(pl.id), toast("Playlist added", "check", 3e3), pl;
   }
 
+  // src/js/updates.js
+  var BUNDLE = "3.4.0", shell = () => window.tiviShell || null;
+  function appVersion() {
+    return shell() && shell().version || BUNDLE;
+  }
+  function canUpdate() {
+    return !!shell();
+  }
+  function pendingVersion() {
+    return shell() ? shell().pending() : null;
+  }
+  function lastCheck() {
+    return shell() ? shell().last() : null;
+  }
+  function updateNotes() {
+    return shell() ? shell().notes() : null;
+  }
+  function checkUpdate() {
+    return new Promise((resolve, reject) => {
+      if (!shell()) return reject(new Error("Updates work in the TV and Android apps"));
+      shell().check((err2, r) => err2 ? reject(err2) : resolve(r));
+    });
+  }
+  function restartNow() {
+    shell() ? shell().apply() : location.reload();
+  }
+  var hiddenAt = 0;
+  function startUpdates(isBusy) {
+    if (!shell()) return;
+    shell().booted();
+    let auto = () => {
+      settings.appUpdates !== 0 && checkUpdate().then((r) => {
+        r.state === "ready" && toast("Tivi " + r.version + " is ready \xB7 it starts the next time you open Tivi", "refresh", 7e3);
+      }, () => {
+      });
+    };
+    setTimeout(auto, 3e4), setInterval(auto, 12 * 36e5), document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return hiddenAt = Date.now();
+      hiddenAt && Date.now() - hiddenAt > 4 * 36e5 && pendingVersion() && !isBusy() && restartNow();
+    });
+  }
+
+  // src/js/fleet.js
+  var ADMIN = typeof window < "u" && window.TIVI_ADMIN != null ? window.TIVI_ADMIN : "https://tivi-admin.tivi15e703.workers.dev", EVERY2 = 10 * 6e4, hooks = null, busy = !1, fastT = 0, last = { t: 0, ok: !1, n: 0 }, subs = [], LOCAL = typeof location < "u" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (typeof window > "u" || window.TIVI_ADMIN == null);
+  function enabled() {
+    return !!ADMIN && !LOCAL && !/REPLACE/.test(ADMIN);
+  }
+  function tvId() {
+    let r = ls.get("tvReg", null);
+    return r && r.id ? r.id : "";
+  }
+  function fmtId(id) {
+    return id ? id.slice(0, 3) + "-" + id.slice(3) : "";
+  }
+  function lastCheck2() {
+    return last;
+  }
+  function onFleet(fn) {
+    subs.push(fn);
+  }
+  function post(path, body, headers) {
+    return new Promise((resolve) => {
+      let x2 = new XMLHttpRequest();
+      x2.open("POST", ADMIN + path, !0), x2.timeout = 2e4, x2.setRequestHeader("Content-Type", "application/json"), Object.keys(headers || {}).forEach((k) => x2.setRequestHeader(k, headers[k])), x2.onload = () => {
+        let j = null;
+        try {
+          j = JSON.parse(x2.responseText);
+        } catch (e) {
+        }
+        resolve({ status: x2.status, j });
+      }, x2.onerror = x2.ontimeout = () => resolve({ status: 0, j: null }), x2.send(JSON.stringify(body || {}));
+    });
+  }
+  function device() {
+    let model = "", platform = "browser";
+    try {
+      window.webapis && webapis.productinfo && (model = "Samsung " + (webapis.productinfo.getRealModel ? webapis.productinfo.getRealModel() : webapis.productinfo.getModel()), platform = "tizen");
+    } catch (e) {
+    }
+    try {
+      window.TiviNative && (platform = "android", model || (model = (TiviNative.maker ? TiviNative.maker() : "") + (TiviNative.model ? " " + TiviNative.model() : "")));
+    } catch (e) {
+    }
+    if (!model) {
+      let m = navigator.userAgent.match(/\(([^;)]+);/);
+      model = m ? m[1] : "";
+    }
+    return { model: model.trim().slice(0, 80), platform, ver: appVersion() };
+  }
+  function hostUser(url) {
+    try {
+      let m = url.match(/^(https?:\/\/[^/?#]+)/i), u = url.match(/[?&]username=([^&]*)/i);
+      return { host: m ? m[1] : "", user: u ? decodeURIComponent(u[1]) : "" };
+    } catch (e) {
+      return { host: "", user: "" };
+    }
+  }
+  async function register() {
+    let r = await post("/api/tv/register", device());
+    return r.status === 200 && r.j && r.j.id && r.j.key ? (ls.set("tvReg", { id: r.j.id, key: r.j.key }), !0) : !1;
+  }
+  function apply2(res) {
+    let before = getPlaylists(), act = activePlaylist(), want = res.blocked ? [] : res.playlists || [], list = [], out = { added: [], removed: [], changed: [], activeChanged: !1, activeRemoved: !1, hadNone: !before.length };
+    return before.forEach((p) => {
+      if (!p.managed) return list.push(p);
+      let s = want.find((w) => w.id === p.managed);
+      if (!s) {
+        out.removed.push(p), act && act.id === p.id && (out.activeRemoved = !0);
+        return;
+      }
+      if (s.url !== p.url || (s.epgUrl || "") !== (p.epgUrl || "") || s.name !== p.name) {
+        let urlChanged = s.url !== p.url, n = Object.assign({}, p, { name: s.name, url: s.url, epgUrl: s.epgUrl || "" });
+        urlChanged && (delete n.source, delete n.cats, delete n.streamHost), list.push(n), out.changed.push(n), act && act.id === p.id && urlChanged && (out.activeChanged = !0);
+      } else list.push(p);
+    }), want.forEach((s) => {
+      if (list.some((p) => p.managed === s.id)) return;
+      let n = { id: "m" + s.id, managed: s.id, name: s.name, url: s.url, epgUrl: s.epgUrl || "", altServers: [], added: Date.now() };
+      list.push(n), out.added.push(n);
+    }), (out.added.length || out.removed.length || out.changed.length) && (savePlaylists(list), out.activeRemoved && setActivePlaylist(list.length ? list[0].id : null), out.hadNone && out.added.length && setActivePlaylist(out.added[0].id)), out;
+  }
+  async function syncNow() {
+    if (!enabled() || busy) return null;
+    busy = !0;
+    try {
+      if (!tvId() && !await register())
+        return last = { t: Date.now(), ok: !1, n: last.n }, null;
+      let reg = ls.get("tvReg", {}), act = activePlaylist(), local = getPlaylists().map((p) => Object.assign({ name: p.name, managed: p.managed ? 1 : 0 }, p.managed ? { host: "", user: "" } : hostUser(p.url))), body = Object.assign(device(), { local, active: act ? act.name : "" }), r = await post("/api/tv/sync", body, { "X-Tivi-Id": reg.id, "X-Tivi-Key": reg.key });
+      if (r.status === 401 && (ls.del("tvReg"), await register())) {
+        let g = ls.get("tvReg", {});
+        r = await post("/api/tv/sync", body, { "X-Tivi-Id": g.id, "X-Tivi-Key": g.key });
+      }
+      if (r.status !== 200 || !r.j)
+        return last = { t: Date.now(), ok: !1, n: last.n }, null;
+      let out = apply2(r.j);
+      return out.label = r.j.label || "", out.blocked = !!r.j.blocked, last = { t: Date.now(), ok: !0, n: (r.j.playlists || []).length, label: out.label, blocked: out.blocked }, hooks && hooks(out), subs.forEach((f) => {
+        try {
+          f(out);
+        } catch (e) {
+        }
+      }), out;
+    } finally {
+      busy = !1;
+    }
+  }
+  function fast(on2) {
+    clearInterval(fastT), on2 && enabled() && (fastT = setInterval(syncNow, 15e3));
+  }
+  function startFleet(onChange) {
+    enabled() && (hooks = onChange, setTimeout(syncNow, 4e3), setInterval(syncNow, EVERY2), document.addEventListener("visibilitychange", () => {
+      !document.hidden && Date.now() - last.t > 6e4 && syncNow();
+    }));
+  }
+
   // src/js/screens/setup.js
   var DEFAULT_SERVER = "";
   function setupScreen(app2, params) {
@@ -5901,10 +6208,17 @@
       let list = getPlaylists(), pl;
       edit ? (pl = list.find((p) => p.id === edit.id), pl.name = f.name.trim() || pl.name, pl.url = url, pl.epgUrl = epgUrl, pl.altServers = alt, delete pl.source, parseLogin(url) || delete pl.cats) : (pl = { id: hash(url + Date.now()), name: f.name.trim() || "Home", url, epgUrl, altServers: alt, added: Date.now() }, list.push(pl)), savePlaylists(list), setActivePlaylist(pl.id), app2.go("importing", { pl }, { reset: !0 });
     }
-    return {
+    function idLine() {
+      let id = tvId();
+      return 'This TV\u2019s ID: <b style="color:var(--acc);font:700 30px Outfit,sans-serif;letter-spacing:.08em">' + (id ? fmtId(id) : "\u2026") + '</b><br><span style="font-size:18px">Give it to whoever set up Tivi for you. Your playlist then arrives by itself.</span>';
+    }
+    return onFleet(() => {
+      let e = root && root.querySelector("#tvid");
+      e && (e.innerHTML = idLine());
+    }), {
       noSidebar: !0,
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:-500px;top:-700px"></div><div style="position:absolute;left:130px;top:60px;width:780px"><div class="row">' + LOGO + '<span class="h" style="font-size:40px;font-weight:700;margin-left:18px">Tivi</span></div>' + (edit ? '<h1 class="big" style="font-size:60px;margin:26px 0 8px">Edit playlist</h1>' : '<h1 class="big" style="font-size:60px;margin:26px 0 10px">Your playlist.<br><span style="color:var(--acc)">Beautifully played.</span></h1>') + '<p class="m" style="margin:0 0 18px;font-size:23px;line-height:1.4">' + (edit ? "Change the details, then load it again." : quick ? "Your account is saved. Press Load playlist, or pick another server." : "Sign in with your provider details, or choose M3U link to type the full playlist address.") + '</p><div id="fields"></div><div class="row" style="margin-top:26px"><button class="btn pri" data-f data-act="load">' + ic("play", 22) + (edit ? "Save and reload" : "Load playlist") + '</button><button class="btn" data-f data-act="phone">' + ic("phone", 22) + (edit ? "Send from phone" : "Use my phone") + "</button>" + (edit ? "" : '<button class="btn" data-f data-act="code-get">' + ic("link", 22) + 'Add with a code</button><button class="btn" data-f data-act="copy-get">' + ic("restart", 22) + "Copy from another TV</button>") + (getPlaylists().length ? '<button class="btn" data-f data-act="cancel">Cancel</button>' : "") + '</div></div><div id="osk" style="position:absolute;right:110px;top:160px;width:820px"></div>' + (quick ? "" : hints([["OK", "Type"], ["\u25B2\u25BC\u25C0\u25B6", "Move"], ["BACK", "Delete letter"]]).replace('kbd-hints"', 'kbd-hints" style="left:130px"')) + "</div>", osk = new OSK(el2.querySelector("#osk"), {
+        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:-500px;top:-700px"></div><div style="position:absolute;left:130px;top:60px;width:780px"><div class="row">' + LOGO + '<span class="h" style="font-size:40px;font-weight:700;margin-left:18px">Tivi</span></div>' + (edit ? '<h1 class="big" style="font-size:60px;margin:26px 0 8px">Edit playlist</h1>' : '<h1 class="big" style="font-size:60px;margin:26px 0 10px">Your playlist.<br><span style="color:var(--acc)">Beautifully played.</span></h1>') + '<p class="m" style="margin:0 0 18px;font-size:23px;line-height:1.4">' + (edit ? "Change the details, then load it again." : quick ? "Your account is saved. Press Load playlist, or pick another server." : "Sign in with your provider details, or choose M3U link to type the full playlist address.") + '</p><div id="fields"></div><div class="row" style="margin-top:26px"><button class="btn pri" data-f data-act="load">' + ic("play", 22) + (edit ? "Save and reload" : "Load playlist") + '</button><button class="btn" data-f data-act="phone">' + ic("phone", 22) + (edit ? "Send from phone" : "Use my phone") + "</button>" + (edit ? "" : '<button class="btn" data-f data-act="code-get">' + ic("link", 22) + 'Add with a code</button><button class="btn" data-f data-act="copy-get">' + ic("restart", 22) + "Copy from another TV</button>") + (getPlaylists().length ? '<button class="btn" data-f data-act="cancel">Cancel</button>' : "") + '</div></div><div id="osk" style="position:absolute;right:110px;top:160px;width:820px"></div>' + (!edit && enabled() ? '<div id="tvid" class="m" style="position:absolute;right:110px;bottom:56px;font-size:22px;text-align:right">' + idLine() + "</div>" : "") + (quick ? "" : hints([["OK", "Type"], ["\u25B2\u25BC\u25C0\u25B6", "Move"], ["BACK", "Delete letter"]]).replace('kbd-hints"', 'kbd-hints" style="left:130px"')) + "</div>", osk = new OSK(el2.querySelector("#osk"), {
           mode: oskMode(active),
           value: active ? f[active] : "",
           doneLabel: "Done",
@@ -5918,7 +6232,10 @@
             nav.focus(el2.querySelector('[data-act="load"]'));
           },
           refocus: (n) => nav.focus(n)
-        }), drawFields(), nav.focus(el2.querySelector('[data-k="h"]') || el2.querySelector(".k"));
+        }), drawFields(), nav.focus(el2.querySelector('[data-k="h"]') || el2.querySelector(".k")), !edit && enabled() && (fast(!0), tvId() || syncNow());
+      },
+      unmount() {
+        fast(!1);
       },
       onSelect(el2) {
         if (osk.select(el2)) return;
@@ -6229,6 +6546,7 @@
       !c || reorder || !settings.previewOnFocus || !root || cvl.hasFocus() && startPreview(c);
     }, 900);
     function startPreview(c) {
+      if (!root || !root.querySelector("#live-prev-name")) return;
       let msg = root.querySelector("#live-prev-msg");
       msg && (msg.textContent = ""), root.querySelector("#live-prev-name").innerHTML = logoTile(c, 52) + '<div style="margin-left:16px"><div style="font-size:24px;font-weight:600">' + esc(c.name) + '</div><div style="font-size:18px;color:#D6E4F0">Channel ' + c.num + " \xB7 OK for full screen</div></div>", player.preview(c, PREV);
       let had = cvl.hasFocus();
@@ -6390,6 +6708,28 @@
     };
   }
 
+  // src/js/reminders.js
+  function hasReminder(chId, start) {
+    return state.reminders.some((r) => r.ch === chId && r.start === start);
+  }
+  function nextShowing(chId, title, after) {
+    let l = progsFor(cat.epg, chId) || [];
+    for (let p of l) if (p[0] > after && p[2] === title) return p;
+    return null;
+  }
+  function addReminder(ch, p, rep) {
+    hasReminder(ch.id, p[0]) || (state.reminders.push({ ch: ch.id, start: p[0], title: p[2], chName: ch.name, rep: rep ? 1 : 0 }), state.reminders.sort((a, b) => a.start - b.start), saveState());
+  }
+  function removeReminder(chId, start, all2) {
+    let r = state.reminders.find((x2) => x2.ch === chId && x2.start === start);
+    state.reminders = state.reminders.filter((x2) => !(x2.ch === chId && (x2.start === start || all2 && r && x2.title === r.title))), saveState();
+  }
+  function rescheduled(r) {
+    if (!r.rep) return null;
+    let p = nextShowing(r.ch, r.title, r.start + 6e4);
+    return p ? (state.reminders.push({ ch: r.ch, start: p[0], title: r.title, chName: r.chName, rep: 1 }), state.reminders.sort((a, b) => a.start - b.start), saveState(), p) : (state.reminders.push(Object.assign({}, r, { start: r.start + 7 * 864e5, guess: 1 })), saveState(), null);
+  }
+
   // src/js/screens/guide.js
   var HALF = 18e5, SPAN = 3 * 36e5, W2 = 1390, ROWS = 6, ROWH = 90, PX = W2 / SPAN;
   function guideScreen(app2, params) {
@@ -6414,7 +6754,7 @@
       for (let i2 = 0; i2 < bl.length; i2++) if (bl[i2][0] <= t && t < bl[i2][1]) return bl[i2];
       return null;
     }
-    function hasReminder(ch, start) {
+    function hasReminder2(ch, start) {
       return state.reminders.some((r) => r.ch === ch.id && r.start === start);
     }
     function draw() {
@@ -6428,7 +6768,7 @@
           let s = Math.max(p[0], a), e = Math.min(p[1], b), x2 = Math.round((s - a) * PX), w = Math.round((e - s) * PX) - 6;
           if (w < 4) return;
           let isF = r === ci && fp && p[0] === fp[0], cls = p[4] ? "empty" : p[1] <= now ? "past" + (canCatchup(ch) && p[0] > now - ch.catchup * 864e5 ? " cu" : "") : p[0] <= now ? "now" : "";
-          h += '<div class="gd-p ' + cls + (isF ? " focused" : "") + '" data-f data-ci="' + r + '" data-s="' + p[0] + '" data-e="' + p[1] + '" style="left:' + x2 + "px;width:" + w + 'px">' + (!p[4] && hasReminder(ch, p[0]) ? '<span class="bell">' + ic("bell", 20) + "</span>" : "") + '<div class="t">' + (p[0] < a ? "\u25C0 " : "") + esc(p[4] ? progsFor(cat.epg, ch.id) ? "No information" : ch.group : p[2]) + "</div>" + (p[4] ? "" : '<div class="s">' + hhmm(p[0]) + " \xB7 " + Math.round((p[1] - p[0]) / 6e4) + " min</div>") + "</div>";
+          h += '<div class="gd-p ' + cls + (isF ? " focused" : "") + '" data-f data-ci="' + r + '" data-s="' + p[0] + '" data-e="' + p[1] + '" style="left:' + x2 + "px;width:" + w + 'px">' + (!p[4] && hasReminder2(ch, p[0]) ? '<span class="bell">' + ic("bell", 20) + "</span>" : "") + '<div class="t">' + (p[0] < a ? "\u25C0 " : "") + esc(p[4] ? progsFor(cat.epg, ch.id) ? "No information" : ch.group : p[2]) + "</div>" + (p[4] ? "" : '<div class="s">' + hhmm(p[0]) + " \xB7 " + Math.round((p[1] - p[0]) / 6e4) + " min</div>") + "</div>";
         }), h += "</div></div>";
       }
       if (h += "</div>", now >= a && now < b) {
@@ -6444,7 +6784,7 @@
       let ch = list[ci], box = root.querySelector("#gd-info");
       if (!ch) return box.innerHTML = '<div class="h" style="font-size:30px">No channels in this folder</div>';
       let now = Date.now(), live2 = p && p[0] <= now && now < p[1], badge = "", act = "";
-      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live2 ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
+      !p || p[4] ? (badge = '<span class="badge">LIVE</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : live2 ? (badge = '<span class="badge">ON NOW</span>', act = '<button class="btn pri" tabindex="-1">' + ic("play", 22) + "Watch</button>") : p[0] > now ? (badge = '<span class="badge out">' + (new Date(p[0]).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? "Later today" : dayShort(p[0])) + "</span>", act = '<button class="btn" tabindex="-1">' + ic("bell", 24) + (hasReminder2(ch, p[0]) ? "Reminder set" : "Remind me") + "</button>") : badge = '<span class="badge out">Ended</span>';
       let t = p && !p[4] ? p[2] : ch.name, sub = p && !p[4] ? ch.name + " \xB7 " + hhmm(p[0]) + " \u2013 " + hhmm(p[1]) + (live2 ? " \xB7 " + Math.round((p[1] - now) / 6e4) + " min left" : "") : ch.group;
       box.innerHTML = logoTile(ch, 96) + '<div class="fill" style="margin:0 34px"><div class="row" style="font-size:19px"><span style="margin-right:14px">' + badge + '</span><span class="m ell">' + esc(sub) + '</span></div><div class="h ell" style="font-size:38px;font-weight:700;margin:8px 0">' + esc(t) + '</div><div class="m ell" style="font-size:20px">' + esc(p && p[3] ? p[3] : "") + '</div></div><div class="row" style="pointer-events:none">' + act + '</div><div class="m" style="font-size:18px;margin-left:16px;white-space:nowrap">press OK</div>';
     }
@@ -6466,9 +6806,10 @@
       let p = progAt(ci, ft), now = Date.now();
       if (!p || p[4] || p[0] <= now && now < p[1]) return player.playLive(ch, list, () => app2.refresh());
       if (p[0] > now) {
-        let i2 = state.reminders.findIndex((r) => r.ch === ch.id && r.start === p[0]);
-        i2 >= 0 ? (state.reminders.splice(i2, 1), toast("Reminder removed", "bell")) : (state.reminders.push({ ch: ch.id, start: p[0], title: p[2], chName: ch.name }), toast("We\u2019ll remind you when " + p[2] + " starts", "bell")), saveState(), draw();
-        return;
+        let r = state.reminders.find((x2) => x2.ch === ch.id && x2.start === p[0]);
+        return r ? (removeReminder(ch.id, p[0], !!r.rep), toast(r.rep ? "Reminders for " + p[2] + " removed" : "Reminder removed", "bell"), draw()) : dialog({ title: p[2], text: "Starts " + hhmm(p[0]) + " on " + ch.name + ".", options: [{ label: "Remind me this time", value: 1, icon: "bell" }, { label: "Remind me every time it\u2019s on", sub: "Each time " + ch.name + " shows it", value: 2, icon: "restart" }] }).then((v) => {
+          v && (addReminder(ch, p, v === 2), toast(v === 2 ? "We\u2019ll remind you every time " + p[2] + " is on" : "We\u2019ll remind you when " + p[2] + " starts", "bell")), draw(), root && nav.focus(root.querySelector(".focused") || root.querySelector("[data-f]"));
+        });
       }
       if (canCatchup(ch) && p[0] > now - ch.catchup * 864e5) {
         catchupUrl(ch, p).then((url) => {
@@ -6622,8 +6963,8 @@
       cat.data.groups[kind].forEach((g) => {
         catHidden(kind, g) && (hid[g] = any = !0);
       });
-      let lock = adultLocked();
-      return lock || any ? l.filter((x2) => !hid[x2.group] && !(lock && isAdultGroup(x2.group))) : l;
+      let lock = adultLocked(), kid = kidsOnlyOn();
+      return lock || any || kid ? l.filter((x2) => !hid[x2.group] && !(lock && isAdultGroup(x2.group)) && !(kid && kidsHidden(x2.group))) : l;
     }
     function buildChips() {
       let c = [{ id: "_all", label: "All" }], list = source();
@@ -6984,55 +7325,14 @@
     };
   }
 
-  // src/js/updates.js
-  var BUNDLE = "3.2.9", shell = () => window.tiviShell || null;
-  function appVersion() {
-    return shell() && shell().version || BUNDLE;
-  }
-  function canUpdate() {
-    return !!shell();
-  }
-  function pendingVersion() {
-    return shell() ? shell().pending() : null;
-  }
-  function lastCheck() {
-    return shell() ? shell().last() : null;
-  }
-  function updateNotes() {
-    return shell() ? shell().notes() : null;
-  }
-  function checkUpdate() {
-    return new Promise((resolve, reject) => {
-      if (!shell()) return reject(new Error("Updates work in the TV and Android apps"));
-      shell().check((err2, r) => err2 ? reject(err2) : resolve(r));
-    });
-  }
-  function restartNow() {
-    shell() ? shell().apply() : location.reload();
-  }
-  var hiddenAt = 0;
-  function startUpdates(isBusy) {
-    if (!shell()) return;
-    shell().booted();
-    let auto = () => {
-      settings.appUpdates !== 0 && checkUpdate().then((r) => {
-        r.state === "ready" && toast("Tivi " + r.version + " is ready \xB7 it starts the next time you open Tivi", "refresh", 7e3);
-      }, () => {
-      });
-    };
-    setTimeout(auto, 3e4), setInterval(auto, 12 * 36e5), document.addEventListener("visibilitychange", () => {
-      if (document.hidden) return hiddenAt = Date.now();
-      hiddenAt && Date.now() - hiddenAt > 4 * 36e5 && pendingVersion() && !isBusy() && restartNow();
-    });
-  }
-
   // src/js/screens/settings.js
-  var START = [["home", "Home", "Featured, continue watching"], ["live", "Live TV", "Channel list"], ["lastChannel", "Last channel", "Starts playing straight away"], ["guide", "TV Guide", "Programme grid"], ["movies", "Movies", "Poster grid"], ["series", "Series", "Poster grid"]], SECT = [["home", "Home"], ["live", "Live TV"], ["guide", "TV Guide"], ["movies", "Movies"], ["series", "Series"]], REFRESH = [[0, "Never"], [24, "Every day"], [72, "Every 3 days"], [168, "Every week"]], UPDOWN = [["controls", "Line and buttons", "Yellow line to go back, pause, options"], ["channels", "Change channel", "Same as CH \u25B2\u25BC"]], BUFFER = [[0, "Automatic"], [2, "2 seconds"], [5, "5 seconds"], [10, "10 seconds"], [20, "20 seconds"], [30, "30 seconds"]], ENGINE = [["avplay", "Samsung player", "Hardware decoding, all TV formats (recommended)"], ["web", "Web player", "Browser video engine. Try it if a channel stutters or has no sound"]], PICS = [["fit", "Fit", "Whole picture"], ["fill", "Stretch", "Fill, may look wider"], ["zoom", "Zoom", "Fill, edges cut off"]], CLK_SHOW = [["off", "Off"], ["always", "Always"], ["watching", "While watching"]], CLK_POS = [["tl", "Top left"], ["tr", "Top right"]], CLK_STYLE = [["plain", "Simple", "21:45"], ["pill", "Pill", "With the date"], ["amber", "Amber", "Bright pill"], ["big", "Large", "Big time and date"]], QUAL = [["all", "Every version", "Show HD, FHD, 4K... separately"], ["sd", "SD"], ["hd", "HD", "720p"], ["fhd", "Full HD", "1080p"], ["uhd", "4K"]], SS_DELAY = [[0, "Off"], [5, "5 min"], [10, "10 min"], [15, "15 min"], [30, "30 min"], [60, "1 hour"]], SS_STYLE = [
+  var DASH_LG = ["uefa.champions", "eng.1", "esp.1", "ita.1"], START = [["home", "Home", "Featured, continue watching"], ["live", "Live TV", "Channel list"], ["lastChannel", "Last channel", "Starts playing straight away"], ["guide", "TV Guide", "Programme grid"], ["movies", "Movies", "Poster grid"], ["series", "Series", "Poster grid"]], SECT = [["home", "Home"], ["live", "Live TV"], ["guide", "TV Guide"], ["movies", "Movies"], ["series", "Series"], ["media", "My media"]], REFRESH = [[0, "Never"], [24, "Every day"], [72, "Every 3 days"], [168, "Every week"]], UPDOWN = [["controls", "Line and buttons", "Yellow line to go back, pause, options"], ["channels", "Change channel", "Same as CH \u25B2\u25BC"]], BUFFER = [[0, "Automatic"], [2, "2 seconds"], [5, "5 seconds"], [10, "10 seconds"], [20, "20 seconds"], [30, "30 seconds"]], ENGINE = [["avplay", "Samsung player", "Hardware decoding, all TV formats (recommended)"], ["web", "Web player", "Browser video engine. Try it if a channel stutters or has no sound"]], PICS = [["fit", "Fit", "Whole picture"], ["fill", "Stretch", "Fill, may look wider"], ["zoom", "Zoom", "Fill, edges cut off"]], CLK_SHOW = [["off", "Off"], ["always", "Always"], ["watching", "While watching"]], CLK_POS = [["tl", "Top left"], ["tr", "Top right"]], CLK_STYLE = [["plain", "Simple", "21:45"], ["pill", "Pill", "With the date"], ["amber", "Amber", "Bright pill"], ["big", "Large", "Big time and date"]], QUAL = [["all", "Every version", "Show HD, FHD, 4K... separately"], ["sd", "SD"], ["hd", "HD", "720p"], ["fhd", "Full HD", "1080p"], ["uhd", "4K"]], SS_DELAY = [[0, "Off"], [5, "5 min"], [10, "10 min"], [15, "15 min"], [30, "30 min"], [60, "1 hour"]], SS_STYLE = [
     ["night", "Nightstand", "Clock, weather, calendar"],
     ["weather", "Weather", "Today and the next hours"],
     ["clock", "Clock", "Big time, dimmed"],
     ["fire", "Fireplace", "Real fire with the clock"],
     ["rain", "Rain", "Rain on the window with the clock"],
+    ["dash", "Dashboard", "Calendar, news and football scores"],
     ["photos", "Photo frame", "Your photos from the phone"],
     ["art", "Art gallery", "Famous paintings"],
     ["world", "World clocks", "Time and weather in other cities"],
@@ -7070,6 +7370,7 @@
         hasAccount(pl) ? ["account", "clock", "Subscription", accSummary(pl.account)] : null,
         ["epg", "guide", "TV guide (EPG)", pl && pl.epgUrl ? cat.epg ? "Updated " + when(cat.epg.updated) + " \xB7 " + fmtNum(cat.epg.matched) + " channels matched" : "Not loaded yet" : "No guide link added"],
         ["lists", "heart", "Favourite lists", favLists().length ? "Favourites + " + favLists().map((l) => l.name).join(", ") : "Favourites only"],
+        ["reminders", "bell", "Reminders", state.reminders.length ? state.reminders.length + " set \xB7 next " + esc(state.reminders[0].title) : "Set them in the TV guide"],
         ["sports", "bell", "Sports alerts", teams().length ? teams().join(", ") : "Get told when your team plays"],
         ["parental", "eye", "Parental controls", settings.pin ? "PIN on" + (state.profiles.some((p) => p.kids) ? " \xB7 kids profile" : "") : "Kids profiles and PIN"],
         ["remote", "phone", "Phone remote", settings.remoteOn ? "On \xB7 your phone controls the TV" : "Use your phone as a remote"],
@@ -7114,7 +7415,7 @@
       else if (sel === "playlists")
         h = '<div class="row" style="justify-content:space-between;margin-bottom:20px"><h2 class="h" style="margin:0;font-size:34px;font-weight:600">Playlists</h2><div class="row"><button class="btn" data-f data-act="pl-code" style="padding:16px 28px;font-size:22px;margin:0 16px 0 0">' + ic("link", 22) + 'Add with a code</button><button class="btn" data-f data-act="phone" style="padding:16px 28px;font-size:22px;margin:0 16px 0 0">' + ic("phone", 22) + 'From phone</button><button class="btn pri" data-f data-act="add" style="padding:16px 28px;font-size:22px;margin:0">' + ic("plus", 22) + "Add playlist</button></div></div>", getPlaylists().forEach((x2) => {
           let on2 = pl && x2.id === pl.id, c = x2.counts;
-          h += '<div class="card" style="padding:24px 26px;margin-bottom:18px;' + (on2 ? "border-color:rgba(255,181,71,.45)" : "") + '"><div class="row" style="justify-content:space-between"><span class="h ell" style="font-size:30px;font-weight:600">' + esc(x2.name) + "</span>" + (on2 ? '<span style="padding:6px 14px;border-radius:999px;background:rgba(255,181,71,.15);color:var(--acc);font-size:17px;font-weight:600">Active</span>' : "") + '</div><div class="m" style="font-size:19px;margin:8px 0">' + (c ? fmtNum(c.live) + " live \xB7 " + fmtNum(c.movies) + " movies \xB7 " + fmtNum(c.series) + " series" : "Not loaded") + " \xB7 refreshed " + when(x2.updated) + '</div><div class="m ell" style="font-size:17px;font-family:monospace">M3U  ' + esc(x2.url.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" + (x2.epgUrl ? '<div class="m ell" style="font-size:17px;font-family:monospace">EPG  ' + esc(x2.epgUrl.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" : "") + '<div style="margin-top:16px">' + (on2 ? "" : '<span class="chip" data-f data-pl="use" data-id="' + x2.id + '">' + ic("play", 18) + " Use this one</span>") + '<span class="chip" data-f data-pl="refresh" data-id="' + x2.id + '">' + ic("refresh", 18) + ' Refresh</span><span class="chip" data-f data-pl="edit" data-id="' + x2.id + '">' + ic("edit", 18) + " Edit</span>" + (hasAccount(x2) ? '<span class="chip" data-f data-pl="countries" data-id="' + x2.id + '">' + ic("folder", 18) + " Countries</span>" : "") + '<span class="chip" data-f data-pl="send" data-id="' + x2.id + '">' + ic("phone", 18) + ' Send with a code</span><span class="chip" data-f data-pl="remove" data-id="' + x2.id + '">' + ic("trash", 18) + " Remove</span></div></div>";
+          h += '<div class="card" style="padding:24px 26px;margin-bottom:18px;' + (on2 ? "border-color:rgba(255,181,71,.45)" : "") + '"><div class="row" style="justify-content:space-between"><span class="h ell" style="font-size:30px;font-weight:600">' + esc(x2.name) + "</span><span>" + (x2.managed ? '<span style="padding:6px 14px;border-radius:999px;background:rgba(95,211,155,.14);color:#5FD39B;font-size:17px;font-weight:600;margin-right:10px">From your admin</span>' : "") + (on2 ? '<span style="padding:6px 14px;border-radius:999px;background:rgba(255,181,71,.15);color:var(--acc);font-size:17px;font-weight:600">Active</span>' : "") + '</span></div><div class="m" style="font-size:19px;margin:8px 0">' + (c ? fmtNum(c.live) + " live \xB7 " + fmtNum(c.movies) + " movies \xB7 " + fmtNum(c.series) + " series" : "Not loaded") + " \xB7 refreshed " + when(x2.updated) + '</div><div class="m ell" style="font-size:17px;font-family:monospace">M3U  ' + esc(x2.url.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" + (x2.epgUrl ? '<div class="m ell" style="font-size:17px;font-family:monospace">EPG  ' + esc(x2.epgUrl.replace(/(password|pass|pwd)=[^&]*/i, "$1=\u2022\u2022\u2022")) + "</div>" : "") + '<div style="margin-top:16px">' + (on2 ? "" : '<span class="chip" data-f data-pl="use" data-id="' + x2.id + '">' + ic("play", 18) + " Use this one</span>") + '<span class="chip" data-f data-pl="refresh" data-id="' + x2.id + '">' + ic("refresh", 18) + ' Refresh</span><span class="chip" data-f data-pl="edit" data-id="' + x2.id + '">' + ic("edit", 18) + " Edit</span>" + (hasAccount(x2) ? '<span class="chip" data-f data-pl="countries" data-id="' + x2.id + '">' + ic("folder", 18) + " Countries</span>" : "") + '<span class="chip" data-f data-pl="send" data-id="' + x2.id + '">' + ic("phone", 18) + ' Send with a code</span><span class="chip" data-f data-pl="remove" data-id="' + x2.id + '">' + ic("trash", 18) + " Remove</span></div></div>";
         }), h += '<p class="m" style="margin:6px 0 0;font-size:19px;line-height:1.5">Tivi only plays the playlists you add. Links, favourites, channel order and watch progress stay on this TV.</p>';
       else if (sel === "account") {
         let a = pl && pl.account;
@@ -7144,8 +7445,10 @@
         h = head("Sports alerts", "Add your teams. Tivi looks through the TV guide, and when a match starts on any of your channels, a message pops up in the corner: press OK to watch. Needs a TV guide link for your playlist.") + teams().map((t, i2) => '<div class="lrow" data-f data-team="' + i2 + '"><div class="fill"><div class="t">' + esc(t) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (teams().length < 10 ? '<div class="lrow" data-f data-act="team-add"><div class="fill t">+ Add a team</div></div>' : "") + '<div class="eyebrow" style="margin:26px 0 12px">Coming up</div>' + (up.length ? up.slice(0, 12).map((m, i2) => '<div class="lrow" data-f data-match="' + i2 + '"><div class="fill"><div class="t ell">' + esc(m.title) + '</div><div class="s ell">' + (m.start <= Date.now() ? "On now" : dayLabel(m.start) + " " + hhmm(m.start)) + " \xB7 " + esc(m.chans[0].name) + (m.chans.length > 1 ? " +" + (m.chans.length - 1) : "") + "</div></div></div>").join("") : '<div class="card" style="padding:22px;font-size:20px">' + (teams().length ? cat.epg ? "No matches in the next 24 hours." : "The TV guide isn\u2019t loaded yet." : "Add a team to see its matches here.") + "</div>");
       } else if (sel === "parental") {
         let eb = (t) => '<div class="eyebrow" style="margin:22px 0 12px">' + t + "</div>";
-        h = head("Parental controls", "Kids profiles never see adult folders, movies or series. With a PIN, adult folders stay hidden for everyone until you unlock them, and leaving a kids profile needs the PIN.") + eb("PIN") + (settings.pin ? '<div class="row"><button class="btn" data-f data-act="pin-set">Change PIN</button><button class="btn" data-f data-act="pin-off">Remove PIN</button></div>' + eb("Adult folders") + optRow([[1, "Hidden"], [0, "Shown"]], "adultLock", "31%") + (settings.adultLock && !adultLocked() ? '<p class="m" style="font-size:19px;margin:12px 0 0">Unlocked until Tivi restarts.</p>' : settings.adultLock ? '<div class="lrow" data-f data-act="pin-unlock" style="margin-top:14px"><div class="fill"><div class="t">Unlock adult folders now</div><div class="s">Until Tivi restarts \xB7 needs the PIN</div></div></div>' : "") : '<button class="btn pri" data-f data-act="pin-set">' + ic("plus", 24) + "Set a PIN</button>") + eb("Kids profiles") + state.profiles.map((p2) => '<div class="lrow" data-f data-kids="' + esc(p2.id) + '"><div class="fill"><div class="t">' + esc(p2.name) + '</div><div class="s">' + (p2.kids ? "Kids profile \xB7 no adult content" : "Everything") + '</div></div><span class="tog' + (p2.kids ? " on" : "") + '"></span></div>').join("");
-      } else if (sel === "remote")
+        h = head("Parental controls", "Kids profiles never see adult folders, movies or series. With a PIN, adult folders stay hidden for everyone until you unlock them, and leaving a kids profile needs the PIN.") + eb("PIN") + (settings.pin ? '<div class="row"><button class="btn" data-f data-act="pin-set">Change PIN</button><button class="btn" data-f data-act="pin-off">Remove PIN</button></div>' + eb("Adult folders") + optRow([[1, "Hidden"], [0, "Shown"]], "adultLock", "31%") + (settings.adultLock && !adultLocked() ? '<p class="m" style="font-size:19px;margin:12px 0 0">Unlocked until Tivi restarts.</p>' : settings.adultLock ? '<div class="lrow" data-f data-act="pin-unlock" style="margin-top:14px"><div class="fill"><div class="t">Unlock adult folders now</div><div class="s">Until Tivi restarts \xB7 needs the PIN</div></div></div>' : "") : '<button class="btn pri" data-f data-act="pin-set">' + ic("plus", 24) + "Set a PIN</button>") + eb("Kids profiles") + optRow([[1, "Kids content only", "Only cartoon and kids folders, movies and series"], [0, "No adult content", "Everything except adult folders"]], "kidsOnly", "47%") + '<div style="height:14px"></div>' + state.profiles.map((p2) => '<div class="lrow" data-f data-kids="' + esc(p2.id) + '"><div class="fill"><div class="t">' + esc(p2.name) + '</div><div class="s">' + (p2.kids ? settings.kidsOnly ? "Kids profile \xB7 kids content only" : "Kids profile \xB7 no adult content" : "Everything") + '</div></div><span class="tog' + (p2.kids ? " on" : "") + '"></span></div>').join("");
+      } else if (sel === "reminders")
+        h = head("Reminders", "In the TV guide, press OK on a programme that hasn\u2019t started to be reminded, once or every time it\u2019s on. Tivi asks if you want to watch it when it starts.") + (state.reminders.length ? state.reminders.map((r) => '<div class="lrow" data-f data-rem="' + esc(r.ch) + "|" + r.start + '"><div class="fill"><div class="t">' + esc(r.title) + '</div><div class="s">' + (r.guess ? "Same time next week (not in the guide yet)" : dayLabel(r.start) + " " + hhmm(r.start)) + " \xB7 " + esc(r.chName) + (r.rep ? " \xB7 every time" : "") + '</div></div><span class="m" style="font-size:18px">OK to remove</span></div>').join("") : '<p class="m" style="font-size:21px">No reminders yet.</p>');
+      else if (sel === "remote")
         h = head("Phone remote", "Scan the code with your phone\u2019s camera. Your phone becomes a remote: arrows, OK, channels and colour keys, and you can type or dictate a search, or send a link to play. The phone stays paired, so you can add the page to its home screen.") + '<div class="row" style="align-items:flex-start"><div id="rm-qr" style="width:300px;height:300px;border-radius:18px;overflow:hidden;background:#fff;flex:none;margin-right:30px"></div><div class="fill">' + optRow([[0, "Off"], [1, "On"]], "remoteOn", "47%") + '<p class="m" style="margin:16px 0;font-size:19px;line-height:1.5">Everything is encrypted on the phone. Only phones that scanned this code can control the TV.</p><div class="lrow" data-f data-act="rm-new"><div class="fill"><div class="t">New code</div><div class="s">Unpairs every phone that scanned the old one</div></div></div></div></div>', setTimeout(drawRemoteQr, 0);
       else if (sel === "health") {
         let run2 = checking(), dead = deadChannels();
@@ -7157,7 +7460,7 @@
         h = head("Language \xB7 Gjuha", "Menus and buttons in English or Albanian. Channel, film and programme names stay as your provider sends them.") + optRow(LANGS, "lang", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Text size</div>' + optRow(TXT, "textSize", "31%") + '<p class="m" style="margin:14px 0 0;font-size:19px">Makes channel names, lists, details and messages easier to read from the sofa.</p>';
       else if (sel === "saver") {
         let loc = ls.get("ssLoc", null), eb = (t) => '<div class="eyebrow" style="margin:22px 0 12px">' + t + "</div>";
-        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Brightness") + optRow(SS_BRIGHT, "ssBright", "23%") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + '<p class="m" style="font-size:19px;margin:10px 0 0">' + (settings.ssNight !== "off" ? "Between these hours it gets darker still, on top of the brightness above." : "Turn it on to make the screen darker at night by itself.") + "</p>" + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
+        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + (settings.ssStyle === "dash" ? eb("Dashboard news") + optRow(NEWS.map((n) => [n[0], n[1]]), "dashNews", "18.5%") + eb("Dashboard football \xB7 OK to turn a league on or off") + LEAGUES.map((l) => '<div class="lrow" data-f data-lg="' + l[0] + '"><div class="fill t">' + l[1] + '</div><span class="tog' + ((settings.dashLeagues || DASH_LG).indexOf(l[0]) >= 0 ? " on" : "") + '"></span></div>').join("") + '<p class="m" style="font-size:18px;margin:8px 0 0">Your teams from Sports alerts are highlighted. Scores come from ESPN.</p>' : "") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Brightness") + optRow(SS_BRIGHT, "ssBright", "23%") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + '<p class="m" style="font-size:19px;margin:10px 0 0">' + (settings.ssNight !== "off" ? "Between these hours it gets darker still, on top of the brightness above." : "Turn it on to make the screen darker at night by itself.") + "</p>" + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
       } else if (sel === "clock")
         h = head("Clock on screen", "Shows the time in a corner of the screen, over menus and while you watch.") + '<div class="eyebrow" style="margin:6px 0 14px">Show</div>' + optRow(CLK_SHOW, "clockShow", "31%") + '<div class="eyebrow" style="margin:26px 0 14px">Position</div>' + optRow(CLK_POS, "clockPos", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Style</div>' + optRow(CLK_STYLE, "clockStyle", "23%");
       else if (sel === "preview")
@@ -7169,8 +7472,13 @@
       else if (sel === "updates") {
         let pend = pendingVersion(), lc = lastCheck(), nt0 = updateNotes(), nt = nt0 && (nt0.version === pend || nt0.version === appVersion()) ? nt0 : null, sh = window.tiviShell, status = pend ? "Tivi " + pend + " is downloaded and starts the next time you open Tivi." : lc && lc.err ? lc.err : lc && lc.r && lc.r.state === "shell" ? "Tivi " + lc.r.version + " needs a new install from Apps2Samsung (or the APK) one time. After that it updates itself again." : lc ? "You have the newest version \xB7 checked " + hhmm(lc.t) : "";
         h = head("App updates", "Tivi downloads new versions by itself and keeps them on the TV, so you only install from Apps2Samsung once. If a new version ever fails to open, Tivi goes back to the one that worked.") + '<div class="card" style="padding:22px 26px;font-size:22px;line-height:1.6;margin-bottom:18px"><b>Running Tivi ' + esc(appVersion()) + "</b>" + (sh && sh.builtin !== appVersion() ? '<span class="m"> \xB7 installed package ' + esc(sh.builtin) + "</span>" : "") + '<div class="m" id="up-st" style="margin-top:6px">' + esc(status || (canUpdate() ? "Press Check now to look for a new version." : "Updates work in the TV and Android apps.")) + "</div>" + (nt && nt.text ? '<div class="m" style="margin-top:10px;font-size:19px"><b style="color:var(--tx)">What\u2019s new in ' + esc(nt.version) + "</b><br>" + esc(nt.text) + "</div>" : "") + '</div><div class="row" style="margin:0 0 8px">' + (pend ? '<button class="btn pri" data-f data-act="up-restart">' + ic("restart", 24) + "Restart now</button>" : "") + '<button class="btn" data-f data-act="up-check">' + ic("refresh", 24) + 'Check now</button></div><div class="eyebrow" style="margin:24px 0 12px">Automatic updates</div>' + optRow([[1, "On", "Looks when Tivi opens and twice a day, downloads quietly"], [0, "Off", "Only when you press Check now"]], "appUpdates", "47%");
-      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + memoryCard() + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
+      } else sel === "about" && (h = head("Tivi " + appVersion(), "A player for your own M3U playlists. Tivi doesn\u2019t provide any channels or videos.") + tvCard() + memoryCard() + '<div class="card" style="padding:24px;font-size:21px;line-height:1.7"><b>Remote shortcuts</b><br><span class="m">Red</span> favourite channel \xB7 <span class="m">Yellow</span> reorder channels \xB7 <span class="m">Blue</span> choose folders \xB7 <span class="m">Green</span> TV guide<br><span class="m">CH \u25B2\u25BC</span> change channel or page \xB7 <span class="m">0\u20139</span> channel number \xB7 <span class="m">\u25C0\u25C0 \u25B6\u25B6</span> seek faster</div><p class="m" style="margin:18px 0 0;font-size:18px;line-height:1.5">Background sounds from freesound.org: Fireplace by inchadney and Wind by felix.blume (CC0); Heavy Rain by D W, Forest Rain by Corsica_S, Stream by mystiscool and Thunderstorm by RHumphries (CC BY 3.0).</p>');
       p.innerHTML = h;
+    }
+    function tvCard() {
+      if (!enabled()) return "";
+      let id = tvId(), l = lastCheck2(), st = id ? l.t ? l.ok ? l.blocked ? "Turned off by your admin" : "Checked " + hhmm(new Date(l.t)) + " \xB7 " + l.n + " playlist" + (l.n === 1 ? "" : "s") + " from your admin" : "Could not reach the admin server at " + hhmm(new Date(l.t)) : "Not checked yet" : "Getting an ID\u2026";
+      return '<div class="card" style="padding:22px 26px;font-size:21px;line-height:1.6;margin-bottom:18px"><div class="row" style="justify-content:space-between"><div><b>This TV</b><div style="font:700 46px/1.2 Outfit,sans-serif;letter-spacing:.08em;color:var(--acc)">' + (id ? fmtId(id) : "\u2026") + '</div><div class="m" id="tv-st">' + esc(st) + '</div></div><button class="btn" data-f data-act="tv-check">' + ic("refresh", 22) + 'Check now</button></div><div class="m" style="font-size:18px;margin-top:8px">Whoever manages your Tivi uses this ID to send you playlists. Tivi checks every 10 minutes.</div></div>';
     }
     function memoryCard() {
       let MB = (b) => fmtNum(Math.round(b / 1048576)) + " MB", tv = "";
@@ -7312,6 +7620,21 @@
           if (m)
             return state.reminders.push({ ch: m.chans[0].id, start: m.start, title: m.title, chName: m.chans[0].name }), saveState(!0), toast("Reminder set for " + hhmm(m.start), "bell");
         }
+        let lg = el2.getAttribute("data-lg");
+        if (lg) {
+          let l = (settings.dashLeagues || DASH_LG).slice(), i2 = l.indexOf(lg);
+          return i2 >= 0 ? l.splice(i2, 1) : l.push(lg), settings.dashLeagues = l, saveSettings(), ls.del("dashFootC"), panel(), nav.focus(root.querySelector('[data-lg="' + lg + '"]'));
+        }
+        let rem = el2.getAttribute("data-rem");
+        if (rem) {
+          let [rc, rs] = rem.split("|"), r = state.reminders.find((x2) => x2.ch === rc && x2.start === +rs), all2 = !1;
+          if (r && r.rep) {
+            let v = await dialog({ title: r.title, options: [{ label: "Remove all reminders for it", value: 2 }, { label: "Only this one", value: 1 }] });
+            if (!v) return;
+            all2 = v === 2;
+          }
+          return removeReminder(rc, +rs, all2), toast("Reminder removed", "bell"), panel(), drawList(), nav.focus(root.querySelector("[data-rem]") || root.querySelector('[data-row="reminders"]'));
+        }
         let kid = el2.getAttribute("data-kids");
         if (kid) {
           let p = state.profiles.filter((x2) => x2.id === kid)[0];
@@ -7411,6 +7734,10 @@
           }
           return root ? (panel(), drawList(), nav.focus(root.querySelector('[data-act="up-restart"]') || root.querySelector('[data-act="up-check"]'))) : void 0;
         }
+        if (a === "tv-check") {
+          let st = root.querySelector("#tv-st");
+          return st && (st.textContent = "Checking\u2026"), await syncNow(), !root || !root.querySelector("#st-panel") ? void 0 : (panel(), nav.focus(root.querySelector('[data-act="tv-check"]')));
+        }
         if (a === "up-restart") return restartNow();
         if ((a === "auto-on" || a === "auto-off") && NATIVE())
           return NATIVE().setAutostart(a === "auto-on"), panel(), drawList(), nav.focus(root.querySelector('[data-act="' + a + '"]'));
@@ -7458,6 +7785,242 @@
       },
       onBack() {
         return nav.cur && root.querySelector("#st-panel").contains(nav.cur) ? (nav.focus(root.querySelector('[data-row="' + sel + '"]')), !0) : !1;
+      }
+    };
+  }
+
+  // src/js/media-src.js
+  var VIDEO = /\.(mp4|mkv|avi|mov|m4v|ts|m2ts|webm|wmv|flv|mpg|mpeg|3gp)$/i, AUDIO = /\.(mp3|m4a|aac|flac|wav|ogg|opus|wma)$/i, PHOTO = /\.(jpe?g|png|gif|webp|bmp|heic)$/i, kindOf = (n) => VIDEO.test(n) ? "video" : AUDIO.test(n) ? "audio" : PHOTO.test(n) ? "photo" : null;
+  function servers2() {
+    return ls.get("mediaServers", []);
+  }
+  function saveServers(l) {
+    ls.set("mediaServers", l);
+  }
+  function req2(method, url, body, headers) {
+    return new Promise((resolve, reject) => {
+      let x2 = new XMLHttpRequest();
+      x2.open(method, url, !0), x2.timeout = 2e4, Object.keys(headers || {}).forEach((k) => x2.setRequestHeader(k, headers[k])), x2.onload = () => x2.status >= 200 && x2.status < 300 ? resolve(x2.responseText) : reject(new Error(x2.status === 401 ? "The server said the name or password is wrong" : "The server answered " + x2.status)), x2.onerror = () => reject(new Error("Could not reach " + url.replace(/^(https?:\/\/[^/]+).*/, "$1") + ". Is it on the same Wi-Fi and switched on?")), x2.ontimeout = () => reject(new Error("The server took too long to answer")), x2.send(body || null);
+    });
+  }
+  function cleanAddr(a) {
+    return a = (a || "").trim().replace(/\/+$/, ""), a && !/^https?:\/\//i.test(a) && (a = "http://" + a), a;
+  }
+  function devId() {
+    let d = ls.get("mediaDev", "");
+    return d || (d = "tivi" + Math.random().toString(36).slice(2, 12), ls.set("mediaDev", d)), d;
+  }
+  var authHdr = (token) => 'MediaBrowser Client="Tivi", Device="TV", DeviceId="' + devId() + '", Version="1"' + (token ? ', Token="' + token + '"' : "");
+  async function jellyLogin(addr, user, pass) {
+    addr = cleanAddr(addr);
+    let base = addr, t, body = JSON.stringify({ Username: user, Pw: pass }), h = { "Content-Type": "application/json", "X-Emby-Authorization": authHdr() };
+    try {
+      t = await req2("POST", base + "/Users/AuthenticateByName", body, h);
+    } catch (e) {
+      if (/answered 404/.test(e.message))
+        base = addr + "/emby", t = await req2("POST", base + "/Users/AuthenticateByName", body, h);
+      else throw e;
+    }
+    let j = JSON.parse(t), name = "Media server";
+    try {
+      name = JSON.parse(await req2("GET", base + "/System/Info/Public")).ServerName || name;
+    } catch (e) {
+    }
+    return { id: "j" + Date.now(), type: "jelly", name, base, token: j.AccessToken, uid: j.User.Id };
+  }
+  function jItem(s, i2) {
+    let img2 = (id, tag) => s.base + "/Items/" + id + "/Images/Primary?maxHeight=360&quality=80" + (tag ? "&tag=" + tag : "") + "&api_key=" + s.token, kind = i2.IsFolder || /Folder|Series|Season|BoxSet|Playlist|CollectionFolder|UserView/.test(i2.Type) ? "dir" : i2.MediaType === "Video" ? "video" : i2.MediaType === "Audio" ? "audio" : i2.MediaType === "Photo" || i2.Type === "Photo" ? "photo" : null;
+    if (!kind) return null;
+    let o = { id: s.id + ":" + i2.Id, sid: i2.Id, name: i2.Name, kind, thumb: i2.ImageTags && i2.ImageTags.Primary ? img2(i2.Id, i2.ImageTags.Primary) : "" };
+    return i2.ProductionYear && (o.sub = String(i2.ProductionYear)), i2.Type === "Episode" && i2.IndexNumber != null && (o.sub = (i2.ParentIndexNumber != null ? "S" + i2.ParentIndexNumber + " " : "") + "E" + i2.IndexNumber), (kind === "video" || kind === "audio") && (o.url = s.base + "/" + (kind === "audio" ? "Audio" : "Videos") + "/" + i2.Id + "/stream?static=true&api_key=" + s.token), kind === "video" && (o.alt = s.base + "/Videos/" + i2.Id + "/master.m3u8?MediaSourceId=" + i2.Id + "&VideoCodec=h264&AudioCodec=aac&api_key=" + s.token), kind === "photo" && (o.url = s.base + "/Items/" + i2.Id + "/Images/Primary?api_key=" + s.token), i2.RunTimeTicks && (o.dur = i2.RunTimeTicks / 1e7), o;
+  }
+  async function jellyList(s, parent) {
+    let h = { "X-Emby-Authorization": authHdr(s.token) }, path = parent ? "/Users/" + s.uid + "/Items?ParentId=" + parent + "&SortBy=IsFolder,SortName&SortOrder=Descending,Ascending&Fields=ProductionYear&Limit=1000" : "/Users/" + s.uid + "/Views", out = (JSON.parse(await req2("GET", s.base + path, null, h)).Items || []).map((i2) => jItem(s, i2)).filter(Boolean);
+    return parent && out.sort((a, b) => a.kind === "dir" == (b.kind === "dir") ? 0 : a.kind === "dir" ? -1 : 1), out;
+  }
+  async function webList(s, path) {
+    let url = path || s.base + "/", t = await req2("GET", url), out = [], seen3 = {}, re = /<a\s[^>]*href\s*=\s*["']([^"'#?]+)["'][^>]*>/gi, m;
+    for (; m = re.exec(t); ) {
+      let href = m[1];
+      if (/^(\.\.?\/?|\/)$/.test(href) || /^(mailto|javascript):/i.test(href)) continue;
+      let abs;
+      try {
+        abs = new URL(href, url).href;
+      } catch (e) {
+        continue;
+      }
+      if (abs.indexOf(url) !== 0 || abs === url || seen3[abs]) continue;
+      seen3[abs] = 1;
+      let name = decodeURIComponent(abs.slice(url.length).replace(/\/$/, ""));
+      if (!name || name.indexOf("/") >= 0) continue;
+      let dir = /\/$/.test(abs), kind = dir ? "dir" : kindOf(name);
+      kind && out.push({ id: s.id + ":" + abs, name, kind, url: dir ? void 0 : abs, path: dir ? abs : void 0, thumb: kind === "photo" ? abs : "" });
+    }
+    return out.sort((a, b) => a.kind === "dir" != (b.kind === "dir") ? a.kind === "dir" ? -1 : 1 : a.name.localeCompare(b.name, void 0, { numeric: !0 })), out;
+  }
+  var fs2 = () => window.tizen && tizen.filesystem;
+  function usbSticks() {
+    return new Promise((resolve) => {
+      if (!fs2()) return resolve([]);
+      try {
+        tizen.filesystem.listStorages((l) => resolve(l.filter((s) => s.type === "EXTERNAL" && s.state === "MOUNTED").map((s) => ({ id: "usb:" + s.label, type: "usb", name: "USB \xB7 " + s.label, base: s.label }))), () => resolve([]));
+      } catch (e) {
+        resolve([]);
+      }
+    });
+  }
+  function usbList(s, path) {
+    return new Promise((resolve, reject) => {
+      let where = path || s.base;
+      try {
+        tizen.filesystem.resolve(where, (dir) => {
+          dir.listFiles((files) => {
+            let out = [];
+            files.forEach((f) => {
+              if (f.name.charAt(0) === ".") return;
+              let kind = f.isDirectory ? "dir" : kindOf(f.name);
+              if (!kind) return;
+              let uri = f.toURI();
+              out.push({ id: "usb:" + where + "/" + f.name, name: f.name, kind, path: f.isDirectory ? where + "/" + f.name : void 0, url: f.isDirectory ? void 0 : uri, thumb: kind === "photo" ? uri : "" });
+            }), out.sort((a, b) => a.kind === "dir" != (b.kind === "dir") ? a.kind === "dir" ? -1 : 1 : a.name.localeCompare(b.name, void 0, { numeric: !0 })), resolve(out);
+          }, (e) => reject(new Error(e.message || "The USB stick could not be read")));
+        }, (e) => reject(new Error(e.message || "The USB stick could not be opened")), "r");
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+  function listSource(s, where) {
+    return s.type === "jelly" ? jellyList(s, where) : s.type === "web" ? webList(s, where) : s.type === "usb" ? usbList(s, where) : Promise.resolve([]);
+  }
+
+  // src/js/screens/media.js
+  function mediaScreen(app2) {
+    let root, srcs = [], src = null, stack = [], items = [], view = -1, busy2 = !1, isWeb = () => !(window.webapis && window.webapis.avplay);
+    async function loadSources() {
+      srcs = (await usbSticks()).concat(servers2()), drawSources();
+    }
+    function drawSources(focusId) {
+      let el2 = root.querySelector("#md-src");
+      el2.innerHTML = srcs.map((s) => '<div class="lrow' + (src && src.id === s.id ? " on" : "") + '" data-f data-src="' + esc(s.id) + '"><span class="md-ic">' + ic(s.type === "usb" ? "folder" : s.type === "jelly" ? "movies" : "globe", 26) + '</span><div class="fill"><div class="t ell">' + esc(s.name) + '</div><div class="s ell">' + esc(s.type === "usb" ? "USB stick" : s.type === "jelly" ? "Media server \xB7 " + s.base.replace(/^https?:\/\//, "") : "Web folder \xB7 " + s.base.replace(/^https?:\/\//, "")) + "</div></div></div>").join("") + '<div class="lrow" data-f data-act="add"><span class="md-ic">' + ic("plus", 26) + '</span><div class="fill"><div class="t">Add a media server</div><div class="s">Jellyfin, Emby or a shared folder</div></div></div>' + (window.tizen ? "" : '<p class="m" style="font-size:18px;line-height:1.45;margin:14px 6px 0">USB sticks show up here on Samsung TVs. On Android and Fire TV, use a media server or shared folder.</p>'), focusId && nav.focus(el2.querySelector('[data-src="' + focusId + '"]'));
+    }
+    function drawItems(focusIdx) {
+      let el2 = root.querySelector("#md-items"), crumbs = src ? [src.name].concat(stack.map((s) => s.name)).join("  \u203A  ") : "";
+      if (root.querySelector("#md-path").textContent = crumbs, !src) {
+        el2.innerHTML = '<div class="card" style="padding:30px;font-size:23px;line-height:1.5">' + (srcs.length ? "Pick a source on the left." : "Plug a USB stick into the TV, or add a media server: <b>Jellyfin</b> or <b>Emby</b> on a computer or NAS, or any folder shared over the web on your home network.") + "</div>";
+        return;
+      }
+      if (busy2) {
+        el2.innerHTML = '<div class="m" style="font-size:24px;padding:20px">Loading\u2026</div>';
+        return;
+      }
+      if (!items.length) {
+        el2.innerHTML = '<div class="m" style="font-size:24px;padding:20px">Nothing to play in this folder.</div>';
+        return;
+      }
+      el2.innerHTML = '<div class="md-grid">' + items.map((it, i2) => '<div class="md-t" data-f data-i="' + i2 + '"><div class="md-th">' + (it.thumb ? '<img src="' + esc(it.thumb) + '" loading="lazy">' : "<span>" + ic(it.kind === "dir" ? "folder" : it.kind === "audio" ? "music" : it.kind === "photo" ? "eye" : "play", 54) + "</span>") + '</div><div class="md-n ell">' + esc(it.name) + "</div>" + (it.sub ? '<div class="md-s ell">' + esc(it.sub) + "</div>" : "") + "</div>").join("") + "</div>", focusIdx != null && nav.focus(el2.querySelector('[data-i="' + focusIdx + '"]') || el2.querySelector("[data-i]"));
+    }
+    async function openFolder(where, name, focus) {
+      busy2 = !0, items = [], drawItems();
+      try {
+        items = await listSource(src, where);
+      } catch (e) {
+        items = [], toast(e.message || "Could not open it", "info", 5e3);
+      }
+      busy2 = !1, root && drawItems(focus === !1 ? null : focus || 0);
+    }
+    function pickSource(id) {
+      src = srcs.find((s) => s.id === id), stack = [], drawSources(), openFolder(null, src.name, 0);
+    }
+    function play(it) {
+      if (it.kind === "photo") return showPhoto(items.indexOf(it));
+      let url = isWeb() && it.alt ? it.alt : it.url;
+      player.playVod({ kind: "media", item: { id: "media:" + it.id, name: it.name, url, sub: it.sub } }, () => app2.refresh && app2.refresh());
+    }
+    function showPhoto(i2) {
+      let ph = items.filter((x2) => x2.kind === "photo");
+      if (!ph.length) return;
+      let it = items[i2];
+      view = Math.max(0, ph.indexOf(it));
+      let v = root.querySelector("#ph-view");
+      v || (v = document.createElement("div"), v.id = "ph-view", root.appendChild(v));
+      let p = ph[view];
+      v.innerHTML = '<div class="blur" style="background-image:url(\'' + esc(p.url) + '\')"></div><img src="' + esc(p.url) + '"><div class="ph-v-bar">' + (view + 1) + " / " + ph.length + " \xB7 " + esc(p.name) + '</div><div style="position:absolute;left:0;right:0;bottom:40px">' + hints([["\u25C0 \u25B6", "Previous \xB7 next"], ["BACK", "Close"]]).replace("kbd-hints", 'kbd-hints" style="position:static;justify-content:center') + "</div>";
+    }
+    function closePhoto() {
+      let v = root.querySelector("#ph-view");
+      v && v.remove(), view = -1;
+    }
+    async function addServer() {
+      let t = await dialog({ title: "Add a media server", options: [
+        { label: "Jellyfin or Emby", sub: "Sign in once with your server name and password", value: "jelly", icon: "movies" },
+        { label: "Shared folder (web)", sub: "A folder shared over http, for example from a NAS", value: "web", icon: "globe" }
+      ] });
+      if (!t) return nav.focus(root.querySelector('[data-act="add"]'));
+      let addr = await promptText(t === "jelly" ? "Server address, for example 192.168.1.20:8096" : "Folder address, for example 192.168.1.20:8000/films", "http://", "Next");
+      if (!addr || addr === "http://") return nav.focus(root.querySelector('[data-act="add"]'));
+      let s;
+      try {
+        if (t === "jelly") {
+          let user = await promptText("User name on the server", "", "Next");
+          if (user == null) return nav.focus(root.querySelector('[data-act="add"]'));
+          let pass = await promptText("Password (leave empty if there is none)", "", "Sign in");
+          if (pass == null) return nav.focus(root.querySelector('[data-act="add"]'));
+          toast("Signing in\u2026", "refresh", 6e3), s = await jellyLogin(addr, user, pass);
+        } else {
+          let base = cleanAddr(addr);
+          s = { id: "w" + Date.now(), type: "web", name: base.replace(/^https?:\/\//, "").split("/").pop() || "Shared folder", base }, toast("Opening the folder\u2026", "refresh", 5e3), await listSource(s, null);
+        }
+      } catch (e) {
+        return await dialog({ title: "Could not add it", text: e.message || "Something went wrong", buttons: [{ label: "OK", value: !0, pri: !0 }] }), nav.focus(root.querySelector('[data-act="add"]'));
+      }
+      saveServers(servers2().concat([s])), toast("Added " + s.name, "check"), srcs = srcs.concat([s]), pickSource(s.id), drawSources(s.id);
+    }
+    return {
+      sidebarKey: "media",
+      mount(el2) {
+        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><h1 class="title" style="margin-bottom:10px">My media</h1><div id="md-path" class="m ell" style="font-size:22px;height:30px;margin-bottom:20px"></div><div id="md-src" data-zone data-scroll="y" data-pad="60" style="position:absolute;left:-12px;top:120px;width:560px;bottom:70px;overflow:hidden;padding:12px"></div><div id="md-items" data-zone data-scroll="y" data-pad="60" style="position:absolute;left:580px;right:-10px;top:120px;bottom:70px;overflow:hidden;padding:12px"></div>' + hints([["OK", "Open \xB7 play"], ["red", "Remove a server"], ["BACK", "Up a folder"]]) + "</div></div>", drawItems(), loadSources().then(() => {
+          root && (srcs.length === 1 && !src && pickSource(srcs[0].id), nav.focus(root.querySelector("[data-src]") || root.querySelector('[data-act="add"]')));
+        }), nav.focus(root.querySelector('[data-act="add"]'));
+      },
+      unmount() {
+        root = null;
+      },
+      async onSelect(el2) {
+        let id = el2.getAttribute("data-src");
+        if (id) return pickSource(id);
+        if (el2.getAttribute("data-act") === "add") return addServer();
+        let i2 = el2.getAttribute("data-i");
+        if (i2 != null) {
+          let it = items[+i2];
+          return it ? it.kind === "dir" ? (stack.push({ where: it.path || it.sid, name: it.name, back: +i2 }), openFolder(it.path || it.sid, it.name, 0)) : play(it) : void 0;
+        }
+      },
+      onKey(a) {
+        if (view >= 0 && (a === "left" || a === "right")) {
+          let ph = items.filter((x2) => x2.kind === "photo"), n = (view + (a === "right" ? 1 : -1) + ph.length) % ph.length;
+          return showPhoto(items.indexOf(ph[n])), !0;
+        }
+        if (view >= 0 && a !== "back") return !0;
+        if (a === "red" && nav.cur && nav.cur.getAttribute("data-src")) {
+          let sid = nav.cur.getAttribute("data-src"), s = srcs.find((x2) => x2.id === sid);
+          return !s || s.type === "usb" || confirm("Remove " + s.name + "?", "Only this link is removed. Nothing on the server changes.").then((ok) => {
+            ok && (saveServers(servers2().filter((x2) => x2.id !== sid)), srcs = srcs.filter((x2) => x2.id !== sid), src && src.id === sid && (src = null, stack = [], items = [], drawItems()), drawSources(), nav.focus(root.querySelector("[data-src]") || root.querySelector('[data-act="add"]')));
+          }), !0;
+        }
+        return !1;
+      },
+      onBack() {
+        if (view >= 0)
+          return closePhoto(), !0;
+        if (stack.length && nav.cur && root.querySelector("#md-items").contains(nav.cur)) {
+          let top = stack.pop(), up = stack.length ? stack[stack.length - 1].where : null;
+          return openFolder(up, "", top.back), !0;
+        }
+        return nav.cur && root.querySelector("#md-items").contains(nav.cur) ? (nav.focus(root.querySelector("[data-src].on") || root.querySelector("[data-src]")), !0) : !1;
+      },
+      onResume() {
+        src && drawItems(0);
       }
     };
   }
@@ -7645,7 +8208,7 @@
   // src/js/screens/phone.js
   var DEFAULT_SERVER2 = "", LIFE = 900 * 1e3;
   function phoneScreen(app2, params) {
-    let photos = !!(params && params.photos), root, s, timer2, dead = !1, started, busy = !1, seen3 = /* @__PURE__ */ new Set(), got = 0;
+    let photos = !!(params && params.photos), root, s, timer2, dead = !1, started, busy2 = !1, seen3 = /* @__PURE__ */ new Set(), got = 0;
     function qrSvg(text) {
       let q = window.qrcode(0, "M");
       q.addData(text), q.make();
@@ -7675,17 +8238,17 @@
       return list.push(pl), savePlaylists(list), setActivePlaylist(pl.id), pl;
     }
     async function tick() {
-      if (dead || busy) return;
-      if (!photos && Date.now() - started > LIFE && fresh2(), busy = !0, photos) {
+      if (dead || busy2) return;
+      if (!photos && Date.now() - started > LIFE && fresh2(), busy2 = !0, photos) {
         let list = await pollAll(s, seen3);
-        if (busy = !1, dead) return;
+        if (busy2 = !1, dead) return;
         for (let m of list)
           m.mode === "photo" && /^data:image\//.test(m.data || "") ? (await addPhoto(m.data), got++) : m.mode === "calendar" && /^(https?|webcal):\/\//i.test(m.url || "") && (settings.ssIcs = m.url, saveSettings(), ls.set("ssCal", null), toast("Calendar link saved", "check"));
         list.length && (ack(s, got + ""), started = Date.now()), got && setStatus(got === 1 ? "1 photo received. Send more, or press Done." : got + " photos received. Send more, or press Done.");
         return;
       }
       let d = await poll(s);
-      if (busy = !1, !dead && d)
+      if (busy2 = !1, !dead && d)
         try {
           let pl = build(d);
           ack(s, pl.name), setStatus("Received \u201C" + pl.name + "\u201D. Loading\u2026"), toast("Playlist received from your phone", "phone"), clearInterval(timer2), setTimeout(() => {
@@ -7788,6 +8351,68 @@
     };
   }
 
+  // src/js/touch.js
+  function isTouch() {
+    try {
+      return "ontouchstart" in window && window.matchMedia("(pointer: coarse)").matches;
+    } catch (e) {
+      return !1;
+    }
+  }
+  function initTouch() {
+    if (!isTouch()) return;
+    document.body.classList.add("touch");
+    let STEP = Math.max(40, Math.round(window.innerWidth / 20)), sx = 0, sy = 0, lx = 0, ly = 0, axis = "", moved = !1, holdT = 0, held = !1, kill = 0, key = (code) => {
+      window.tiviKey && window.tiviKey(code, !1);
+    }, playing2 = () => player.mode === "live" || player.mode === "vod";
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      let t = e.touches[0];
+      sx = lx = t.clientX, sy = ly = t.clientY, axis = "", moved = !1, held = !1, clearTimeout(holdT), holdT = setTimeout(() => {
+        if (!moved) {
+          if (held = !0, navigator.vibrate) try {
+            navigator.vibrate(15);
+          } catch (er) {
+          }
+          window.tiviMenu && window.tiviMenu();
+        }
+      }, 650);
+    }, { passive: !0 }), document.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 1) return;
+      let t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (!axis && Math.abs(dx) + Math.abs(dy) > 12 && (axis = Math.abs(dy) >= Math.abs(dx) ? "y" : "x", moved = !0, clearTimeout(holdT)), !!axis)
+        if (e.cancelable && e.preventDefault(), axis === "y") {
+          for (; t.clientY - ly <= -STEP; )
+            ly -= STEP, nav.handle("down");
+          for (; t.clientY - ly >= STEP; )
+            ly += STEP, nav.handle("up");
+        } else {
+          for (; t.clientX - lx <= -STEP; )
+            lx -= STEP, nav.handle("right");
+          for (; t.clientX - lx >= STEP; )
+            lx += STEP, nav.handle("left");
+        }
+    }, { passive: !1 }), document.addEventListener("touchend", (e) => {
+      if (clearTimeout(holdT), moved || held) {
+        kill = Date.now();
+        return;
+      }
+      let el2 = e.target;
+      playing2() && !(el2.closest && el2.closest("[data-f],.touch-btn,#modal")) && (kill = Date.now(), nav.handle("enter"));
+    }, { passive: !0 }), document.addEventListener("click", (e) => {
+      Date.now() - kill < 450 && (e.stopPropagation(), e.preventDefault());
+    }, !0);
+    let mk = (cls, label, svg, fn) => {
+      let b = document.createElement("button");
+      b.className = "touch-btn " + cls, b.setAttribute("aria-label", label), b.innerHTML = svg, b.addEventListener("click", (e) => {
+        e.stopPropagation(), e.preventDefault(), fn();
+      }), document.body.appendChild(b);
+    };
+    mk("tb-back", "Back", '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', () => key(10009)), mk("tb-col", "Colour buttons", '<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="7" cy="7" r="3.2" fill="#FF5A5A"/><circle cx="17" cy="7" r="3.2" fill="#4CD07D"/><circle cx="7" cy="17" r="3.2" fill="#FFD24A"/><circle cx="17" cy="17" r="3.2" fill="#4FA3FF"/></svg>', () => {
+      window.tiviMenu && window.tiviMenu();
+    });
+  }
+
   // src/js/app.js
   var FACTORY = {
     setup: setupScreen,
@@ -7805,8 +8430,9 @@
     show: showScreen,
     search: searchScreen,
     settings: settingsScreen,
+    media: mediaScreen,
     profiles: profilesScreen
-  }, MENU = [["home", "home", "Home"], ["live", "live", "Live TV"], ["guide", "guide", "TV Guide"], ["movies", "movies", "Movies"], ["series", "series", "Series"], ["search", "search", "Search"], ["settings", "settings", "Settings"]], app = {
+  }, MENU = [["home", "home", "Home"], ["live", "live", "Live TV"], ["guide", "guide", "TV Guide"], ["movies", "movies", "Movies"], ["series", "series", "Series"], ["media", "folder", "My media"], ["search", "search", "Search"], ["settings", "settings", "Settings"]], app = {
     stack: [],
     // [{name, screen}]
     get screen() {
@@ -7815,7 +8441,7 @@
     },
     menuItems() {
       let S = settings.sections, d = cat.data;
-      return MENU.filter((m) => m[0] === "home" ? S.home !== !1 : m[0] === "live" ? S.live && (!d || d.live.length) : m[0] === "guide" ? S.guide && S.live !== !1 && (!d || d.live.length) : m[0] === "movies" ? S.movies && (!d || d.movies.length) : m[0] === "series" ? S.series && (!d || d.series.length) : !0);
+      return MENU.filter((m) => m[0] === "home" ? S.home !== !1 : m[0] === "live" ? S.live && (!d || d.live.length) : m[0] === "guide" ? S.guide && S.live !== !1 && (!d || d.live.length) : m[0] === "movies" ? S.movies && (!d || d.movies.length) : m[0] === "series" ? S.series && (!d || d.series.length) : m[0] === "media" ? S.media !== !1 : !0);
     },
     drawSidebar() {
       let s = this.screen, sb = $("#sidebar");
@@ -7844,8 +8470,8 @@
       (player.mode === "live" || player.mode === "vod") && player.close(!0);
       let cur2 = this.stack[this.stack.length - 1];
       cur2 && cur2.screen.unmount && cur2.screen.unmount();
-      let screen = FACTORY[name](this, params || {});
-      o.push || (this.stack = []), this.stack.push({ name, screen, params }), this.mount();
+      let screen2 = FACTORY[name](this, params || {});
+      o.push || (this.stack = []), this.stack.push({ name, screen: screen2, params }), this.mount();
     },
     mount() {
       let s = this.screen, boot2 = document.getElementById("boot");
@@ -7957,7 +8583,7 @@
   function checkReminders() {
     let now = Date.now(), due = state.reminders.filter((r2) => r2.start - now < 6e4);
     if (!due.length) return;
-    state.reminders = state.reminders.filter((r2) => r2.start - now >= 6e4), saveState();
+    state.reminders = state.reminders.filter((r2) => r2.start - now >= 6e4), saveState(), due.forEach((r2) => rescheduled(r2));
     let r = due[due.length - 1];
     if (now - r.start > 30 * 6e4) return;
     let ch = cat.byId[r.ch];
@@ -8054,7 +8680,12 @@
     document.body.classList.remove("txt-l", "txt-xl"), (settings.textSize === "l" || settings.textSize === "xl") && document.body.classList.add("txt-" + settings.textSize), document.body.classList.toggle("vod-full", settings.vodFx === "full"), document.body.classList.toggle("vod-still", settings.vodFx === "off");
   }
   async function boot() {
-    if (initLang(settings.lang), applyTextSize(), registerTizenKeys(), nav.init(), fit(), window.addEventListener("resize", fit), !isTizen && location.protocol.indexOf("http") === 0)
+    initLang(settings.lang);
+    try {
+      isTouch() && Math.min(screen.width, screen.height) < 700 && !("textSize" in (ls.get("settings", {}) || {})) && (settings.textSize = "xl");
+    } catch (e) {
+    }
+    if (applyTextSize(), registerTizenKeys(), nav.init(), initTouch(), fit(), window.addEventListener("resize", fit), !isTizen && location.protocol.indexOf("http") === 0)
       try {
         await loadScript("dev-config.js");
       } catch (e) {
@@ -8088,7 +8719,19 @@
         let ch = { id: "phone-link", name: m.name || "From your phone", url: m.url, group: "From phone", logo: "" };
         /\.(mp4|mkv|avi|mov)(\?|$)/i.test(m.url) ? player.playVod({ kind: "movie", item: { id: "phone-link", name: ch.name, url: m.url } }, () => app.refresh()) : player.playLive(ch, [ch], () => app.refresh());
       }
-    });
+    }), startFleet((o) => {
+      let top = app.stack[app.stack.length - 1], here = top && top.name, playing2 = player.mode === "live" || player.mode === "vod";
+      if (o.hadNone && o.added.length)
+        return fast(!1), toast("Your playlist has arrived", "check", 4e3), app.go("importing", { pl: activePlaylist() }, { reset: !0 });
+      if (o.activeRemoved) {
+        playing2 && player.close();
+        let pl2 = activePlaylist();
+        return toast(pl2 ? "That playlist was removed. Switching to " + pl2.name + "." : "That playlist was removed.", "info", 5e3), pl2 ? app.go("importing", { pl: pl2 }, { reset: !0 }) : app.go("setup", {}, { reset: !0 });
+      }
+      if (o.activeChanged && ls.set("fleetPending", 1), ls.get("fleetPending", 0) && !playing2 && here !== "importing" && activePlaylist())
+        return ls.del("fleetPending"), toast("Your playlist was updated", "refresh", 4e3), app.go("importing", { pl: activePlaylist() }, { reset: !0 });
+      o.added.length && toast("New playlist: " + o.added[0].name + ". Find it in Settings \u2192 Playlists.", "plus", 6e3);
+    }), setInterval(checkReminders, 2e4);
     let pl = activePlaylist();
     if (!pl) return app.go("setup", {}, { reset: !0 });
     let snap = null;
@@ -8099,7 +8742,7 @@
     if (settings.startScreen === "lastChannel" && settings.sections.live && snap && snap.url && !lastWasVod() && setTimeout(() => {
       document.hidden || player.mode || (player.fastBoot = !0, player.playLive(snap, [snap], () => app.refresh()));
     }, 700), !await openPlaylist(pl)) return app.go("importing", { pl }, { reset: !0 });
-    state.profiles && state.profiles.length > 1 && settings.startScreen !== "lastChannel" && settings.startScreen !== "live" && settings.startScreen !== "guide" ? app.go("profiles", { next: "start" }, { reset: !0 }) : app.goStart(), setInterval(checkReminders, 2e4), setTimeout(maybeRefresh, 8e3);
+    state.profiles && state.profiles.length > 1 && settings.startScreen !== "lastChannel" && settings.startScreen !== "live" && settings.startScreen !== "guide" ? app.go("profiles", { next: "start" }, { reset: !0 }) : app.goStart(), setTimeout(maybeRefresh, 8e3);
   }
   boot();
 })();

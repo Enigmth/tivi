@@ -1,16 +1,16 @@
 {
- "version": "3.3.1",
- "notes": "Phones and tablets: swipe to move, tap to choose, hold or the corner button for the colour keys, a Back button, and bigger text.",
+ "version": "3.4.0",
+ "notes": "My media (USB, Jellyfin/Emby, shared folders), reminders every time a show is on, Dashboard screensaver with calendar, news and football, multi-view on Samsung (test), kids content only.",
  "minShell": 1,
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "js": {
   "file": "app.js",
-  "n": 541920,
-  "sum": "8728aa1f"
+  "n": 573802,
+  "sum": "e045c816"
  },
  "css": {
   "file": "app.css",
-  "n": 52815,
-  "sum": "d8b33bce"
+  "n": 55890,
+  "sum": "c3c5efa8"
  }
 }
