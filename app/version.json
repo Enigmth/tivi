@@ -1,12 +1,12 @@
 {
- "version": "3.5.0",
- "notes": "Movie player: sound modes (Clear voice, Night, Louder, Bass, Cinema, lip sync), scene previews while seeking, OK/BACK while jumping, playback speed, ends-at time, skip intro",
+ "version": "3.5.1",
+ "notes": "Fix: resuming a film no longer stalls on one-connection accounts (scene previews only with 2+ connections); films get longer to start",
  "minShell": 1,
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "js": {
   "file": "app.js",
-  "n": 601678,
-  "sum": "90f9c02e"
+  "n": 602062,
+  "sum": "62617dce"
  },
  "css": {
   "file": "app.css",

@@ -683,3 +683,14 @@ body.txt-l .md-n{font-size:24px}body.txt-xl .md-n{font-size:26px}
 .db-tm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.db-tm.r{text-align:right}
 .db-sc,.db-ko{width:110px;text-align:center;font:700 26px Outfit,sans-serif}.db-ko{color:#B9C0D2;font-size:22px}
 .db-sc.live{color:#FF6B6B}
+
+/* 3.5 player: scene preview, skip intro */
+.pl-prev{position:absolute;bottom:40px;left:0;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
+.pl-prev.on{display:flex}
+.pl-prev canvas{width:384px;height:216px;border-radius:14px;border:3px solid #fff;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.pl-prev span{margin-top:10px;font-size:28px;font-weight:700;padding:4px 16px;border-radius:10px;background:rgba(10,13,19,.85)}
+.pl-prev.nopic canvas{display:none}
+.pl-skip{position:absolute;right:90px;bottom:250px;display:none;align-items:center;gap:14px;padding:18px 28px;border-radius:16px;background:rgba(10,13,19,.9);border:2px solid rgba(255,255,255,.5);font-size:28px;font-weight:600;z-index:4}
+.pl-skip.on{display:flex}
+.pl-skip kbd{font:inherit;font-size:18px;padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.15)}
+#player-ui.idle .pl-skip.on{display:flex}

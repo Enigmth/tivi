@@ -454,9 +454,9 @@
       return nav.cur && this.el.contains(nav.cur);
     }
     // Re-render after the data changed.
-    refresh(count, index2) {
+    refresh(count2, index2) {
       let had = this.hasFocus();
-      if (count != null && (this.count = count), index2 != null && (this.index = index2), this.index = Math.max(0, Math.min(this.index, this.count - 1)), this._scrollTo(this.index, !0), this.render(!0), had) {
+      if (count2 != null && (this.count = count2), index2 != null && (this.index = index2), this.index = Math.max(0, Math.min(this.index, this.count - 1)), this._scrollTo(this.index, !0), this.render(!0), had) {
         let el2 = this.el_(this.index);
         el2 && nav.focus(el2, { silent: !0 });
       }
@@ -1291,6 +1291,55 @@
     Dashboard: "Paneli",
     "Calendar, news and football scores": "Kalendari, lajmet dhe rezultatet e futbollit",
     "Dashboard news": "Lajmet e panelit",
+    "Near you \xB7 in Albanian": "Af\xEBr teje \xB7 n\xEB shqip",
+    Kosovo: "Kosova",
+    Albania: "Shqip\xEBria",
+    "North Macedonia": "Maqedonia e Veriut",
+    "\u201CNear you\u201D uses the weather location below.": "\u201CAf\xEBr teje\u201D p\xEBrdor vendndodhjen e motit m\xEB posht\xEB.",
+    // 3.5: player sound modes, previews, skip intro
+    Sound: "Z\xEBri",
+    "Sound mode": "M\xEBnyra e z\xEBrit",
+    Original: "Origjinal",
+    "As the film was mixed": "Si\xE7 \xEBsht\xEB miksuar filmi",
+    "Clear voice": "Z\xEB i qart\xEB",
+    "Louder dialogue, softer music and effects": "Dialog m\xEB i fort\xEB, muzik\xEB dhe efekte m\xEB t\xEB buta",
+    Night: "Nat\xEB",
+    "Quiet explosions, clear whispers: for late evenings": "Shp\xEBrthime t\xEB qeta, p\xEBshp\xEBritje t\xEB qarta: p\xEBr mbr\xEBmjet von\xEB",
+    Louder: "M\xEB fort",
+    "Up to twice as loud, without distortion": "Deri dy her\xEB m\xEB fort, pa shtremb\xEBrim",
+    "Bass boost": "M\xEB shum\xEB bas",
+    "More low end for music and action": "M\xEB shum\xEB bas p\xEBr muzik\xEB dhe aksion",
+    "Wider stereo and a little more bass": "Stereo m\xEB i gjer\xEB dhe pak m\xEB shum\xEB bas",
+    "Voice boost strength": "Forca e z\xEBrit t\xEB qart\xEB",
+    "A little": "Pak",
+    Strong: "E fort\xEB",
+    "Sound ahead of the picture?": "Z\xEBri para figur\xEBs?",
+    "Delay the sound to match lips": "Vonoje z\xEBrin q\xEB t\xEB p\xEBrputhet me buz\xEBt",
+    "If voices come before the lips move, delay the sound.": "N\xEBse z\xEBrat d\xEBgjohen para se t\xEB l\xEBvizin buz\xEBt, vonoje z\xEBrin.",
+    "No delay": "Pa vones\xEB",
+    "No sound delay": "Z\xEBri pa vones\xEB",
+    "Not available for this film": "Nuk ofrohet p\xEBr k\xEBt\xEB film",
+    "Its server doesn\u2019t let apps change the sound. Other films may work.": "Serveri i tij nuk lejon ndryshimin e z\xEBrit. Filmat e tjer\xEB mund t\xEB funksionojn\xEB.",
+    "Use the web player for films": "P\xEBrdor luajt\xEBsin web p\xEBr filmat",
+    "Needed for Clear voice, Night and the other sound modes. The film restarts where it is. Live TV stays on the Samsung player.": "Duhet p\xEBr Z\xEB i qart\xEB, Nat\xEB dhe m\xEBnyrat e tjera. Filmi rinis aty ku \xEBsht\xEB. TV Live mbetet te luajt\xEBsi Samsung.",
+    "Tip: the TV\u2019s own Amplify mode": "K\xEBshill\xEB: m\xEBnyra Amplify e televizorit",
+    "Samsung Settings \u2192 Sound \u2192 Sound Mode \u2192 Amplify also makes voices clearer": "Cil\xEBsimet e Samsung \u2192 Sound \u2192 Sound Mode \u2192 Amplify gjithashtu i qart\xEBson z\xEBrat",
+    "Sound modes are for films": "M\xEBnyrat e z\xEBrit jan\xEB p\xEBr filmat",
+    "Open a film or episode and press YELLOW": "Hap nj\xEB film ose episod dhe shtyp t\xEB VERDH\xCBN",
+    "Sound modes don\u2019t work on this TV": "M\xEBnyrat e z\xEBrit nuk punojn\xEB n\xEB k\xEBt\xEB TV",
+    "The TV doesn\u2019t let apps change the sound": "Televizori nuk lejon ndryshimin e z\xEBrit",
+    "Back to the Samsung player for films": "Kthehu te luajt\xEBsi Samsung p\xEBr filmat",
+    "Turns sound modes off; the film restarts where it is": "Fik m\xEBnyrat e z\xEBrit; filmi rinis aty ku \xEBsht\xEB",
+    "Audio track": "Gjuha e z\xEBrit",
+    "Needs the web player for films": "Duhet luajt\xEBsi web p\xEBr filmat",
+    "Not on this TV": "Jo n\xEB k\xEBt\xEB TV",
+    "Films now play in the web player. Pick a sound mode with YELLOW.": "Filmat tani luhen te luajt\xEBsi web. Zgjidh m\xEBnyr\xEBn e z\xEBrit me t\xEB VERDH\xCBN.",
+    "Films play in the Samsung player again": "Filmat luhen s\xEBrish te luajt\xEBsi Samsung",
+    "This film\u2019s server doesn\u2019t allow sound modes. Playing with normal sound.": "Serveri i k\xEBtij filmi nuk i lejon m\xEBnyrat e z\xEBrit. Po luhet me z\xEB normal.",
+    "Sound modes don\u2019t work for this film here. Playing with normal sound.": "M\xEBnyrat e z\xEBrit nuk punojn\xEB p\xEBr k\xEBt\xEB film k\xEBtu. Po luhet me z\xEB normal.",
+    "Playback speed": "Shpejt\xEBsia",
+    "Normal speed": "Shpejt\xEBsi normale",
+    "Skip intro": "Kap\xEBrce hyrjen",
     "Kids content only": "Vet\xEBm p\xEBr f\xEBmij\xEB",
     "Only cartoon and kids folders, movies and series": "Vet\xEBm dosje, filma dhe seriale p\xEBr f\xEBmij\xEB",
     "No adult content": "Pa p\xEBrmbajtje p\xEBr t\xEB rritur",
@@ -1340,6 +1389,11 @@
     ["Resume S", "Vazhdo S"],
     ["All ", "T\xEB gjitha "]
   ], PAT = [
+    [/^Clear voice · (a little|medium|strong)$/, (m, a) => "Z\xEB i qart\xEB \xB7 " + { "a little": "pak", medium: "mesatare", strong: "e fort\xEB" }[a]],
+    [/^Sound delayed by (\d+) ms$/, "Z\xEBri vonohet $1 ms"],
+    [/^Speed ([\d.]+)×$/, "Shpejt\xEBsia $1\xD7"],
+    [/^(.+) · (\d+) tracks$/, "$1 \xB7 $2 z\xEBra"],
+    [/^(.+) · not for this film(: its server doesn’t allow it)?$/, "$1 \xB7 jo p\xEBr k\xEBt\xEB film"],
     [/^This TV’s ID:$/, "ID e k\xEBsaj TV:"],
     [/^Checked (\S+) · (\d+) playlists? from your admin$/, "Kontrolluar $1 \xB7 $2 lista nga administratori"],
     [/^Could not reach the admin server at (\S+)$/, "Serveri i administratorit nuk u arrit n\xEB $1"],
@@ -1447,14 +1501,14 @@
     [/^Playlist: (.+) · TV guide: (.+)$/, (m, a, b) => "Lista: " + (SQ[a] || a) + " \xB7 Guida TV: " + (SQ[b] || b)],
     [/ · buffer (.+)$/, (m, a) => " \xB7 bufer " + (SQ[a.charAt(0).toUpperCase() + a.slice(1)] || a).toLowerCase()]
   ];
-  function walk(node) {
-    if (node.nodeType === 3) {
-      let v = node.nodeValue, n = translate(v);
-      n !== v && (node.nodeValue = n);
+  function walk(node2) {
+    if (node2.nodeType === 3) {
+      let v = node2.nodeValue, n = translate(v);
+      n !== v && (node2.nodeValue = n);
       return;
     }
-    if (!(node.nodeType !== 1 || node.tagName === "SCRIPT" || node.tagName === "STYLE"))
-      for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+    if (!(node2.nodeType !== 1 || node2.tagName === "SCRIPT" || node2.tagName === "STYLE"))
+      for (let c = node2.firstChild; c; c = c.nextSibling) walk(c);
   }
   function initLang(lang) {
     if (on = lang === "sq", !on) return;
@@ -1721,8 +1775,18 @@
     subSize: "m",
     // s | m | l
     subBg: 0,
+    dashNews: "local",
+    // dashboard news: local (Albanian, about the weather town) | ks | al | mk | world | football | off
     kidsOnly: 1,
     // kids profiles see only kids folders and categories
+    soundMode: "off",
+    // off | voice | night | loud | bass | wide (web player, soundfx.js)
+    voiceLvl: 2,
+    // Clear voice strength 1..3
+    audioDelay: 0,
+    // ms the sound is held back (lip sync)
+    vodWeb: 0,
+    // Samsung: films in the web player (for sound modes)
     appUpdates: 1
     // look for new Tivi versions online (1) or only when asked (0)
   }, settings = Object.assign({}, DEFAULT_SETTINGS, ls.get("settings", {}));
@@ -1825,10 +1889,10 @@
   }
   function loadVisible(root, margin) {
     if (!root) return;
-    let m = margin == null ? 200 : margin, W3 = window.innerWidth || 1920, H2 = window.innerHeight || 1080, list = root.querySelectorAll("img[data-src]");
+    let m = margin == null ? 200 : margin, W4 = window.innerWidth || 1920, H3 = window.innerHeight || 1080, list = root.querySelectorAll("img[data-src]");
     for (let i2 = 0; i2 < list.length; i2++) {
       let im = list[i2], r = (im.parentNode || im).getBoundingClientRect();
-      r.right < -m || r.left > W3 + m || r.bottom < -m || r.top > H2 + m || !r.width && !r.height || (im.src = im.getAttribute("data-src"), im.removeAttribute("data-src"));
+      r.right < -m || r.left > W4 + m || r.bottom < -m || r.top > H3 + m || !r.width && !r.height || (im.src = im.getAttribute("data-src"), im.removeAttribute("data-src"));
     }
   }
   function poster(item, o) {
@@ -1961,23 +2025,23 @@
     m.set(bytes), m[l] = 128;
     let bits2 = l * 8;
     m[bl - 4] = bits2 >>> 24, m[bl - 3] = bits2 >>> 16 & 255, m[bl - 2] = bits2 >>> 8 & 255, m[bl - 1] = bits2 & 255;
-    let H2 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225], w = new Array(64);
+    let H3 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225], w = new Array(64);
     for (let o = 0; o < bl; o += 64) {
       for (let i2 = 0; i2 < 16; i2++) w[i2] = m[o + i2 * 4] << 24 | m[o + i2 * 4 + 1] << 16 | m[o + i2 * 4 + 2] << 8 | m[o + i2 * 4 + 3];
       for (let i2 = 16; i2 < 64; i2++) {
         let a2 = w[i2 - 15], b2 = w[i2 - 2], s0 = (a2 >>> 7 | a2 << 25) ^ (a2 >>> 18 | a2 << 14) ^ a2 >>> 3, s1 = (b2 >>> 17 | b2 << 15) ^ (b2 >>> 19 | b2 << 13) ^ b2 >>> 10;
         w[i2] = w[i2 - 16] + s0 + w[i2 - 7] + s1 | 0;
       }
-      let [a, b, c, d, e, f, g, h] = H2;
+      let [a, b, c, d, e, f, g, h] = H3;
       for (let i2 = 0; i2 < 64; i2++) {
         let S1 = (e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7), t1 = h + S1 + (e & f ^ ~e & g) + K[i2] + w[i2] | 0, t2 = ((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + (a & b ^ a & c ^ b & c) | 0;
         h = g, g = f, f = e, e = d + t1 | 0, d = c, c = b, b = a, a = t1 + t2 | 0;
       }
-      H2[0] = H2[0] + a | 0, H2[1] = H2[1] + b | 0, H2[2] = H2[2] + c | 0, H2[3] = H2[3] + d | 0, H2[4] = H2[4] + e | 0, H2[5] = H2[5] + f | 0, H2[6] = H2[6] + g | 0, H2[7] = H2[7] + h | 0;
+      H3[0] = H3[0] + a | 0, H3[1] = H3[1] + b | 0, H3[2] = H3[2] + c | 0, H3[3] = H3[3] + d | 0, H3[4] = H3[4] + e | 0, H3[5] = H3[5] + f | 0, H3[6] = H3[6] + g | 0, H3[7] = H3[7] + h | 0;
     }
     let out = new Uint8Array(32);
     for (let i2 = 0; i2 < 8; i2++)
-      out[i2 * 4] = H2[i2] >>> 24, out[i2 * 4 + 1] = H2[i2] >>> 16 & 255, out[i2 * 4 + 2] = H2[i2] >>> 8 & 255, out[i2 * 4 + 3] = H2[i2] & 255;
+      out[i2 * 4] = H3[i2] >>> 24, out[i2 * 4 + 1] = H3[i2] >>> 16 & 255, out[i2 * 4 + 2] = H3[i2] >>> 8 & 255, out[i2 * 4 + 3] = H3[i2] & 255;
     return out;
   }
   var cat2 = (...a) => {
@@ -2897,7 +2961,7 @@
       let n = norm(c.tvgName || c.name);
       n && (byName[n] = byName[n] || []).push(c.id);
     }
-    let target = {}, map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, rest = "", count = 0;
+    let target = {}, map = {}, now = Date.now(), from = now - KEEP_PAST, to = now + KEEP_FUTURE, rest = "", count2 = 0;
     function channel(head, body) {
       let xid = attr(head, "id");
       if (!xid) return;
@@ -2914,9 +2978,9 @@
         if (ids = byId[xid.toLowerCase()], !ids) return;
         target[xid] = ids;
       }
-      let start = xmltvTime(attr(a, "start")), stop2 = xmltvTime(attr(a, "stop")) || start + 18e5;
-      if (stop2 < from || start > to) return;
-      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(body), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(body), prog = [start, stop2, t ? own2(xmlDecode(t[1])) : "", d ? own2(xmlDecode(d[1]).slice(0, 400)) : ""];
+      let start = xmltvTime(attr(a, "start")), stop3 = xmltvTime(attr(a, "stop")) || start + 18e5;
+      if (stop3 < from || start > to) return;
+      let t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(body), d = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(body), prog = [start, stop3, t ? own2(xmlDecode(t[1])) : "", d ? own2(xmlDecode(d[1]).slice(0, 400)) : ""];
       for (let i2 = 0; i2 < ids.length; i2++) (map[ids[i2]] = map[ids[i2]] || []).push(prog);
     }
     return {
@@ -2924,7 +2988,7 @@
       async push(txt, onFrac) {
         let s = rest ? rest + txt : txt, re = /<(channel|programme)\b([^>]*)>([\s\S]*?)<\/\1>/g, m, end = 0;
         for (; m = re.exec(s); )
-          m[1] === "channel" ? channel(m[2], m[3]) : programme(m[2], m[3]), end = re.lastIndex, ++count % 2e4 === 0 && (onFrac && onFrac(m.index / s.length), await new Promise((r) => setTimeout(r, 0)));
+          m[1] === "channel" ? channel(m[2], m[3]) : programme(m[2], m[3]), end = re.lastIndex, ++count2 % 2e4 === 0 && (onFrac && onFrac(m.index / s.length), await new Promise((r) => setTimeout(r, 0)));
         let tail = s.slice(end), k = Math.max(tail.lastIndexOf("<channel"), tail.lastIndexOf("<programme"));
         rest = k >= 0 ? tail.slice(k) : tail.slice(-12);
       },
@@ -3091,8 +3155,8 @@
     return p && (p.epgUpdated = epg.updated, p.epgMatched = epg.matched, delete p.epgError, savePlaylists(list)), cat.pl && cat.pl.id === pl.id && (cat.epg = epg), epg;
   }
   function liveGroupsAll() {
-    let g = cat.data ? cat.data.groups.live.filter((x2) => !lockedGroup(x2)) : [], order = state.groupOrder || [], fm = state.folderMeta || {}, pin = (x2) => fm[x2] && fm[x2].pin ? fm[x2].pin : 0, pos = {};
-    order.forEach((n, i2) => pos[n] = i2);
+    let g = cat.data ? cat.data.groups.live.filter((x2) => !lockedGroup(x2)) : [], order2 = state.groupOrder || [], fm = state.folderMeta || {}, pin = (x2) => fm[x2] && fm[x2].pin ? fm[x2].pin : 0, pos = {};
+    order2.forEach((n, i2) => pos[n] = i2);
     let idx = {};
     return g.forEach((x2, i2) => idx[x2] = i2), g.slice().sort((a, b) => {
       let pa = pin(a), pb = pin(b);
@@ -3216,12 +3280,12 @@
   function collapse(list) {
     let want = QRANK[settings.preferQuality];
     if (!want || list.length < 2) return list;
-    let best = {}, order = [];
+    let best = {}, order2 = [];
     for (let i2 = 0; i2 < list.length; i2++) {
       let c = list[i2], b = baseOf(c), r = QRANK[qualityOf(c)] || 2, score = r === want ? 0 : r < want ? want - r : 10 + r - want, cur2 = best[b];
-      cur2 ? score < cur2.score && (best[b] = { c, score }) : (best[b] = { c, score }, order.push(b));
+      cur2 ? score < cur2.score && (best[b] = { c, score }) : (best[b] = { c, score }, order2.push(b));
     }
-    return order.length === list.length ? list : order.map((b) => best[b].c);
+    return order2.length === list.length ? list : order2.map((b) => best[b].c);
   }
   function variantsOf(c) {
     let b = baseOf(c);
@@ -3550,6 +3614,233 @@
     setTimeout(() => checkNewEpisodes(!1), 45e3), setInterval(() => checkNewEpisodes(!1), 36e5);
   }
 
+  // src/js/soundfx.js
+  var SOUND = [
+    ["off", "Original", "As the film was mixed"],
+    ["voice", "Clear voice", "Louder dialogue, softer music and effects"],
+    ["night", "Night", "Quiet explosions, clear whispers: for late evenings"],
+    ["loud", "Louder", "Up to twice as loud, without distortion"],
+    ["bass", "Bass boost", "More low end for music and action"],
+    ["wide", "Cinema", "Wider stereo and a little more bass"]
+  ], VOICE = [[1, "A little"], [2, "Medium"], [3, "Strong"]], SYNC = [-200, -100, 0, 100, 200, 300, 400], AC = typeof window < "u" && (window.AudioContext || window.webkitAudioContext), ctx = null;
+  function fxSupported() {
+    return !!AC;
+  }
+  function fxMode() {
+    return settings.soundMode || "off";
+  }
+  function fxWanted() {
+    return !!AC && (fxMode() !== "off" || !!settings.audioDelay) && !ls.get("fxBroken", 0);
+  }
+  function hostOf2(u) {
+    let m = /^(https?:\/\/[^\/?#]+)/i.exec(u || "");
+    return m ? m[1].toLowerCase() : "";
+  }
+  function noCors(u) {
+    return (ls.get("noCors", []) || []).indexOf(hostOf2(u)) >= 0;
+  }
+  function markNoCors(u) {
+    let h = hostOf2(u);
+    if (!h) return;
+    let l = (ls.get("noCors", []) || []).filter((x2) => x2 !== h);
+    l.unshift(h), ls.set("noCors", l.slice(0, 40));
+  }
+  function sameOrigin(u) {
+    return !/^https?:/i.test(u) || hostOf2(u) === hostOf2(location.href);
+  }
+  function node(kind, o) {
+    let n = kind === "eq" ? ctx.createBiquadFilter() : kind === "gain" ? ctx.createGain() : kind === "comp" ? ctx.createDynamicsCompressor() : kind === "delay" ? ctx.createDelay(1) : ctx.createAnalyser();
+    return Object.keys(o || {}).forEach((k) => {
+      n[k] instanceof AudioParam ? n[k].value = o[k] : n[k] = o[k];
+    }), n;
+  }
+  function attach(v) {
+    if (!AC) return null;
+    if (v._fx) return v._fx;
+    try {
+      ctx || (ctx = new AC());
+      let src = ctx.createMediaElementSource(v), down = node("gain", { channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers" }), split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2), ll = node("gain"), rl = node("gain"), lr = node("gain"), rr = node("gain"), low = node("eq", { type: "lowshelf", frequency: 150 }), mid = node("eq", { type: "peaking", frequency: 1e3, Q: 0.9 }), pres = node("eq", { type: "peaking", frequency: 2800, Q: 1 }), high = node("eq", { type: "highshelf", frequency: 8e3 }), comp = node("comp", { threshold: 0, ratio: 1, knee: 12, attack: 5e-3, release: 0.25 }), vol = node("gain"), lim = node("comp", { threshold: -1, knee: 0, ratio: 20, attack: 1e-3, release: 0.1 }), delay = node("delay"), an = node("an", { fftSize: 1024 });
+      return src.connect(down), down.connect(split), split.connect(ll, 0), split.connect(rl, 1), split.connect(lr, 0), split.connect(rr, 1), ll.connect(merge, 0, 0), rl.connect(merge, 0, 0), lr.connect(merge, 0, 1), rr.connect(merge, 0, 1), merge.connect(low), low.connect(mid), mid.connect(pres), pres.connect(high), high.connect(comp), comp.connect(vol), vol.connect(lim), lim.connect(delay), delay.connect(ctx.destination), delay.connect(an), v._fx = { src, ll, rl, lr, rr, low, mid, pres, high, comp, vol, lim, delay, an, buf: new Float32Array(1024) }, apply(v), v._fx;
+    } catch (e) {
+      return null;
+    }
+  }
+  function params(mode, k) {
+    let P2 = { m: 1, s: 1, low: 0, lowF: 150, mid: 0, pres: 0, high: 0, th: 0, ratio: 1, vol: 1 };
+    return mode === "voice" ? (k = k || 2, Object.assign(P2, { m: [1.25, 1.45, 1.7][k - 1], s: [0.75, 0.55, 0.38][k - 1], low: [-2, -4, -6][k - 1], mid: 1.5, pres: [3, 5, 7][k - 1], th: -26, ratio: 3, vol: [0.95, 0.95, 0.9][k - 1] })) : mode === "night" ? Object.assign(P2, { m: 1.15, s: 0.85, low: -3, pres: 3, th: -42, ratio: 8, vol: 2.4 }) : mode === "loud" ? Object.assign(P2, { th: -20, ratio: 4, vol: 2, pres: 1 }) : mode === "bass" ? Object.assign(P2, { low: 8, lowF: 120, vol: 0.8 }) : mode === "wide" ? Object.assign(P2, { m: 1, s: 1.5, low: 3, high: 2, vol: 0.85 }) : P2;
+  }
+  function apply(v) {
+    let f = v && v._fx;
+    if (!f) return;
+    let p = params(fxMode(), +settings.voiceLvl || 2), t = ctx.currentTime, set2 = (a2, x2) => {
+      try {
+        a2.setTargetAtTime(x2, t, 0.08);
+      } catch (e) {
+        a2.value = x2;
+      }
+    }, a = (p.m + p.s) / 2, b = (p.m - p.s) / 2;
+    set2(f.ll.gain, a), set2(f.rr.gain, a), set2(f.rl.gain, b), set2(f.lr.gain, b), set2(f.low.gain, p.low), f.low.frequency.value = p.lowF, set2(f.mid.gain, p.mid), set2(f.pres.gain, p.pres), set2(f.high.gain, p.high), f.comp.threshold.value = p.th, f.comp.ratio.value = p.ratio, set2(f.vol.gain, p.vol), set2(f.delay.delayTime, Math.max(0, +settings.audioDelay || 0) / 1e3), ctx.state === "suspended" && ctx.resume().catch(() => {
+    });
+  }
+  function resume() {
+    ctx && ctx.state === "suspended" && ctx.resume().catch(() => {
+    });
+  }
+  function silent(v) {
+    let f = v && v._fx;
+    if (!f) return !1;
+    try {
+      f.an.getFloatTimeDomainData(f.buf);
+      for (let i2 = 0; i2 < f.buf.length; i2++) if (f.buf[i2] !== 0) return !1;
+      return !0;
+    } catch (e) {
+      return !1;
+    }
+  }
+
+  // src/js/trick.js
+  var W = 240, H = 135, MAX = 120, KEEP = 6, job = null;
+  function direct(url) {
+    let low = String(url || "").toLowerCase().split("?")[0];
+    return /^https?:|^blob:|^file:|^\//.test(url || "") && !/\.(m3u8|ts)$/.test(low) && !/\/live\//.test(low);
+  }
+  function order(n) {
+    let out = [], seen3 = new Uint8Array(n);
+    for (let step = n; step >= 1; step = Math.floor(step / 2)) {
+      for (let i2 = 0; i2 < n; i2 += step) seen3[i2] || (seen3[i2] = 1, out.push(i2));
+      if (step === 1) break;
+    }
+    return out;
+  }
+  function prepare(id, url) {
+    if (!(!id || !direct(url) || ls.get("trickOff", 0))) {
+      if (job && job.id === id) {
+        job.paused && go(job);
+        return;
+      }
+      stop2(!0), job = { id, url, thumbs: [], dur: 0, done: !1, paused: !1, cors: !noCors(url), tries: 0 }, load(job);
+    }
+  }
+  async function load(j) {
+    try {
+      let saved = await idb.get("trick:" + j.id);
+      if (j !== job) return;
+      if (saved && saved.list && saved.list.length && (j.dur = saved.dur, j.thumbs = saved.list.map((x2) => {
+        let im = new Image();
+        return im.src = x2[1], { t: x2[0], c: im };
+      }), j.saved = !0, saved.done)) {
+        j.done = !0;
+        return;
+      }
+    } catch (e) {
+    }
+    go(j);
+  }
+  function open2(j) {
+    let v = document.createElement("video");
+    return v.muted = !0, v.preload = "auto", v.setAttribute("playsinline", ""), v.style.cssText = "position:absolute;left:-4000px;top:0;width:" + W + "px;height:" + H + "px;opacity:0;pointer-events:none", j.cors && (v.crossOrigin = "anonymous"), v.src = j.url, document.body.appendChild(v), j.v = v, v;
+  }
+  function once(v, ev, ms) {
+    return new Promise((res) => {
+      let t, done = (ok) => {
+        clearTimeout(t), v.removeEventListener(ev, a), v.removeEventListener("error", b), res(ok);
+      }, a = () => done(!0), b = () => done(!1);
+      v.addEventListener(ev, a), v.addEventListener("error", b), t = setTimeout(() => done(!1), ms);
+    });
+  }
+  function dark(c) {
+    try {
+      let d = c.getContext("2d").getImageData(0, 0, W, H).data, s = 0;
+      for (let i2 = 0; i2 < d.length; i2 += 64) s += d[i2] + d[i2 + 1] + d[i2 + 2];
+      return s / (d.length / 64) < 12;
+    } catch (e) {
+      return !1;
+    }
+  }
+  async function go(j) {
+    if (j.paused = !1, j.running || j.done) return;
+    j.running = !0;
+    let v = open2(j), ok = await once(v, "loadedmetadata", 15e3);
+    if (j !== job || j.paused) return release(j);
+    if (!ok && j.cors) {
+      release(j), markNoCors(j.url), j.cors = !1, j.running = !0;
+      let v2 = open2(j);
+      if (ok = await once(v2, "loadedmetadata", 15e3), j !== job || j.paused) return release(j);
+    }
+    let vv = j.v, dur = isFinite(vv.duration) ? vv.duration : 0;
+    if (!ok || !dur || isTizen && !j.cors)
+      return j.done = !0, release(j);
+    j.dur = dur;
+    let n = Math.min(MAX, Math.max(20, Math.floor(dur / 30))), have = new Set(j.thumbs.map((x2) => Math.round(x2.t))), blacks = 0, made = 0;
+    for (let i2 of order(n)) {
+      if (j !== job || j.paused) return release(j);
+      let t = Math.min(dur - 2, (i2 + 0.5) * (dur / n));
+      if (have.has(Math.round(t))) continue;
+      if (vv.currentTime = t, !await once(vv, "seeked", 12e3)) {
+        if (++j.tries > 6) break;
+        continue;
+      }
+      if (j !== job || j.paused) return release(j);
+      await new Promise((r) => setTimeout(r, 60));
+      let c = document.createElement("canvas");
+      c.width = W, c.height = H;
+      try {
+        c.getContext("2d").drawImage(vv, 0, 0, W, H);
+      } catch (e) {
+        break;
+      }
+      if (j.cors && made < 4 && dark(c)) {
+        if (++blacks >= 3 && made === 0) {
+          ls.set("trickOff", isTizen ? 1 : 0);
+          break;
+        }
+        continue;
+      }
+      made++, j.thumbs.push({ t, c }), j.thumbs.sort((a, b) => a.t - b.t), j.cors && made % 10 === 0 && save(j);
+    }
+    j.done = !0, j.cors && save(j), release(j);
+  }
+  function release(j) {
+    j.running = !1;
+    let v = j.v;
+    if (j.v = null, !!v) {
+      try {
+        v.pause(), v.removeAttribute("src"), v.load();
+      } catch (e) {
+      }
+      v.parentNode && v.parentNode.removeChild(v);
+    }
+  }
+  async function save(j) {
+    try {
+      let list = j.thumbs.map((x2) => [Math.round(x2.t * 10) / 10, x2.c.toDataURL ? x2.c.toDataURL("image/jpeg", 0.6) : x2.c.src]);
+      await idb.set("trick:" + j.id, { dur: j.dur, done: j.done, list });
+      let keep = (ls.get("trickIds", []) || []).filter((x2) => x2 !== j.id);
+      keep.unshift(j.id), keep.slice(KEEP).forEach((id) => idb.set("trick:" + id, null).catch(() => {
+      })), ls.set("trickIds", keep.slice(0, KEEP));
+    } catch (e) {
+    }
+  }
+  function pause() {
+    job && (job.paused = !0, release(job));
+  }
+  function stop2(forget) {
+    job && (job.paused = !0, release(job), forget && (job = null));
+  }
+  function at(id, t) {
+    if (!job || job.id !== id || !job.thumbs.length) return null;
+    let a = job.thumbs, lo = 0, hi = a.length - 1;
+    for (; lo < hi; ) {
+      let m = lo + hi >> 1;
+      a[m].t < t ? lo = m + 1 : hi = m;
+    }
+    let best = a[lo];
+    return lo > 0 && Math.abs(a[lo - 1].t - t) < Math.abs(best.t - t) && (best = a[lo - 1]), job.dur && Math.abs(best.t - t) > job.dur / 12 ? null : best.c;
+  }
+  function count(id) {
+    return job && job.id === id ? job.thumbs.length : 0;
+  }
+
   // src/js/favs.js
   async function favMenu(ch) {
     let lists = favLists();
@@ -3791,26 +4082,26 @@
   }
 
   // src/js/ss-fire.js
-  var W = 200, H = 110, PAL2 = [[7, 7, 7], [31, 7, 7], [47, 15, 7], [71, 15, 7], [87, 23, 7], [103, 31, 7], [119, 31, 7], [143, 39, 7], [159, 47, 7], [175, 63, 7], [191, 71, 7], [199, 71, 7], [223, 79, 7], [223, 87, 7], [223, 87, 7], [215, 95, 7], [215, 95, 7], [215, 103, 15], [207, 111, 15], [207, 119, 15], [207, 127, 15], [207, 135, 23], [199, 135, 23], [199, 143, 23], [199, 151, 31], [191, 159, 31], [191, 159, 31], [191, 167, 39], [191, 167, 39], [191, 175, 47], [183, 175, 47], [183, 183, 47], [183, 183, 55], [207, 207, 111], [223, 223, 159], [239, 239, 199], [255, 255, 255]], LOGS = '<svg class="ss-logs" viewBox="0 0 1920 260" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a17"/><stop offset="1" stop-color="#1c0f08"/></linearGradient><radialGradient id="em" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient></defs><ellipse cx="960" cy="150" rx="620" ry="70" fill="url(#em)"/><g transform="rotate(-7 760 170)"><rect x="380" y="130" width="760" height="78" rx="39" fill="url(#lg)"/><ellipse cx="1120" cy="169" rx="30" ry="39" fill="#7a4a2a"/><ellipse cx="1120" cy="169" rx="18" ry="24" fill="#a8693c"/></g><g transform="rotate(8 1160 180)"><rect x="800" y="140" width="760" height="82" rx="41" fill="url(#lg)"/><ellipse cx="820" cy="181" rx="32" ry="41" fill="#7a4a2a"/><ellipse cx="820" cy="181" rx="19" ry="25" fill="#a8693c"/></g><rect x="0" y="215" width="1920" height="45" fill="#0d0705"/></svg>';
+  var W2 = 200, H2 = 110, PAL2 = [[7, 7, 7], [31, 7, 7], [47, 15, 7], [71, 15, 7], [87, 23, 7], [103, 31, 7], [119, 31, 7], [143, 39, 7], [159, 47, 7], [175, 63, 7], [191, 71, 7], [199, 71, 7], [223, 79, 7], [223, 87, 7], [223, 87, 7], [215, 95, 7], [215, 95, 7], [215, 103, 15], [207, 111, 15], [207, 119, 15], [207, 127, 15], [207, 135, 23], [199, 135, 23], [199, 143, 23], [199, 151, 31], [191, 159, 31], [191, 159, 31], [191, 167, 39], [191, 167, 39], [191, 175, 47], [183, 175, 47], [183, 183, 47], [183, 183, 55], [207, 207, 111], [223, 223, 159], [239, 239, 199], [255, 255, 255]], LOGS = '<svg class="ss-logs" viewBox="0 0 1920 260" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a17"/><stop offset="1" stop-color="#1c0f08"/></linearGradient><radialGradient id="em" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient></defs><ellipse cx="960" cy="150" rx="620" ry="70" fill="url(#em)"/><g transform="rotate(-7 760 170)"><rect x="380" y="130" width="760" height="78" rx="39" fill="url(#lg)"/><ellipse cx="1120" cy="169" rx="30" ry="39" fill="#7a4a2a"/><ellipse cx="1120" cy="169" rx="18" ry="24" fill="#a8693c"/></g><g transform="rotate(8 1160 180)"><rect x="800" y="140" width="760" height="82" rx="41" fill="url(#lg)"/><ellipse cx="820" cy="181" rx="32" ry="41" fill="#7a4a2a"/><ellipse cx="820" cy="181" rx="19" ry="25" fill="#a8693c"/></g><rect x="0" y="215" width="1920" height="45" fill="#0d0705"/></svg>';
   function fireplace(box, opts) {
-    box.innerHTML = '<div class="ss-fire"><div class="ss-fire-glow"></div><canvas width="' + W + '" height="' + H + '"></canvas>' + LOGS + "</div>";
-    let cv = box.querySelector("canvas"), cx = cv.getContext("2d"), img2 = cx.createImageData(W, H), px = new Uint8Array(W * H);
-    for (let x2 = 0; x2 < W; x2++) px[(H - 1) * W + x2] = 36;
+    box.innerHTML = '<div class="ss-fire"><div class="ss-fire-glow"></div><canvas width="' + W2 + '" height="' + H2 + '"></canvas>' + LOGS + "</div>";
+    let cv = box.querySelector("canvas"), cx = cv.getContext("2d"), img2 = cx.createImageData(W2, H2), px = new Uint8Array(W2 * H2);
+    for (let x2 = 0; x2 < W2; x2++) px[(H2 - 1) * W2 + x2] = 36;
     let raf = 0, last2 = 0, dead = !1, t = 0;
     function step() {
       t++;
-      for (let x2 = 0; x2 < W; x2++) {
-        let edge = Math.min(x2, W - 1 - x2) / (W * 0.18);
-        px[(H - 1) * W + x2] = edge < 1 ? Math.floor(36 * Math.max(0, edge) * (0.7 + Math.random() * 0.3)) : Math.random() < 0.03 ? 30 : 36;
+      for (let x2 = 0; x2 < W2; x2++) {
+        let edge = Math.min(x2, W2 - 1 - x2) / (W2 * 0.18);
+        px[(H2 - 1) * W2 + x2] = edge < 1 ? Math.floor(36 * Math.max(0, edge) * (0.7 + Math.random() * 0.3)) : Math.random() < 0.03 ? 30 : 36;
       }
-      for (let x2 = 0; x2 < W; x2++)
-        for (let y = 1; y < H; y++) {
-          let src = y * W + x2, p = px[src];
+      for (let x2 = 0; x2 < W2; x2++)
+        for (let y = 1; y < H2; y++) {
+          let src = y * W2 + x2, p = px[src];
           if (p === 0) {
-            px[src - W] = 0;
+            px[src - W2] = 0;
             continue;
           }
-          let r = Math.random() * 3.2 | 0, dst = src - W - r + 1, v = p - (r & 1) - (Math.random() < 0.3 ? 1 : 0);
+          let r = Math.random() * 3.2 | 0, dst = src - W2 - r + 1, v = p - (r & 1) - (Math.random() < 0.3 ? 1 : 0);
           px[dst < 0 ? 0 : dst] = v < 0 ? 0 : v;
         }
       let d = img2.data;
@@ -3976,12 +4267,12 @@
     let d = /* @__PURE__ */ new Date(), t = (await getJSON("https://api.aladhan.com/v1/timings/" + d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear() + "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=" + settings.ssPrayer)).data.timings, names = settings.lang === "sq" ? P_SQ : P_EN, list = P_EN.map((k, i2) => ({ name: names[i2], time: String(t[k]).slice(0, 5) }));
     return ls.set("ssPrayerT", { key, list }), list;
   }
-  function icsDate(v, params) {
+  function icsDate(v, params2) {
     let m = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/.exec(v);
     if (!m) return null;
     if (!m[4]) return { t: new Date(+m[1], +m[2] - 1, +m[3]).getTime(), allDay: !0 };
     let a = [+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)];
-    return { t: m[7] ? Date.UTC.apply(null, a) : new Date(a[0], a[1], a[2], a[3], a[4], a[5]).getTime(), allDay: /VALUE=DATE(?!-)/.test(params || "") };
+    return { t: m[7] ? Date.UTC.apply(null, a) : new Date(a[0], a[1], a[2], a[3], a[4], a[5]).getTime(), allDay: /VALUE=DATE(?!-)/.test(params2 || "") };
   }
   function parseIcs(text, from, to) {
     let lines = text.replace(/\r?\n[ \t]/g, "").split(/\r?\n/), out = [], ev = null;
@@ -4013,6 +4304,8 @@
     return ls.set("ssCal", { url: settings.ssIcs, t: now, list }), list;
   }
   var NEWS = [
+    ["local", "Near you \xB7 in Albanian", ""],
+    ["ks", "Kosovo", "https://news.google.com/rss/search?q=Kosov%C3%AB&hl=sq&gl=AL&ceid=AL:sq"],
     ["al", "Albania", "https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq"],
     ["mk", "North Macedonia", "https://news.google.com/rss?hl=mk&gl=MK&ceid=MK:mk"],
     ["world", "World (BBC)", "https://feeds.bbci.co.uk/news/world/rss.xml"],
@@ -4042,12 +4335,17 @@
     return out;
   }
   async function newsHeadlines() {
-    let key = settings.dashNews || (settings.lang === "sq" ? "al" : "world"), n = NEWS.filter((x2) => x2[0] === key)[0];
-    if (!n || !n[2]) return null;
+    let key = settings.dashNews || "local", n = NEWS.filter((x2) => x2[0] === key)[0];
+    if (!n || key === "off") return null;
+    let url = n[2];
+    if (key === "local") {
+      let wx2 = ls.get("ssWx", null), city = (settings.ssCity || wx2 && wx2.place || "").split(",")[0].trim();
+      url = city ? "https://news.google.com/rss/search?q=" + encodeURIComponent('"' + city + '"') + "&hl=sq&gl=AL&ceid=AL:sq" : "https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq", key += ":" + city;
+    }
     let c = ls.get("dashNewsC", null);
     if (c && c.k === key && Date.now() - c.t < 20 * 6e4) return c.list;
-    let list = parseRss(await getText(n[2]));
-    return ls.set("dashNewsC", { k: key, t: Date.now(), list }), list;
+    let list = parseRss(await getText(url));
+    return key.indexOf("local:") === 0 && key !== "local:" && list.length < 6 && (list = list.concat(parseRss(await getText("https://news.google.com/rss?hl=sq&gl=AL&ceid=AL:sq")).slice(0, 8 - list.length))), ls.set("dashNewsC", { k: key, t: Date.now(), list }), list;
   }
   function espn(lg) {
     return getText("https://site.api.espn.com/apis/site/v2/sports/soccer/" + lg + "/scoreboard").then((t) => {
@@ -4055,13 +4353,13 @@
       return (j.events || []).map((e) => {
         let c = e.competitions && e.competitions[0];
         if (!c) return null;
-        let side = (h) => c.competitors.filter((x2) => x2.homeAway === h)[0] || {}, H2 = side("home"), A = side("away"), st = e.status && e.status.type || {};
+        let side = (h) => c.competitors.filter((x2) => x2.homeAway === h)[0] || {}, H3 = side("home"), A = side("away"), st = e.status && e.status.type || {};
         return {
           lg: name,
           t: Date.parse(e.date) || 0,
-          home: H2.team && (H2.team.shortDisplayName || H2.team.displayName) || "",
+          home: H3.team && (H3.team.shortDisplayName || H3.team.displayName) || "",
           away: A.team && (A.team.shortDisplayName || A.team.displayName) || "",
-          hs: H2.score,
+          hs: H3.score,
           as: A.score,
           state: st.state || "pre",
           detail: st.shortDetail || ""
@@ -4081,7 +4379,7 @@
   }
 
   // src/js/photos.js
-  var MAX = 200, index = null;
+  var MAX2 = 200, index = null;
   async function loadIndex() {
     if (index) return index;
     if (index = await idb.get("photoIdx") || null, !index) {
@@ -4116,7 +4414,7 @@
     await loadIndex();
     let sig = data.length + ":" + data.slice(-40);
     if (index.some((p) => p.sig === sig) || !await store(data)) return index.length;
-    for (; index.length > MAX; ) {
+    for (; index.length > MAX2; ) {
       let o = index.shift();
       await idb.set("photo:" + o.id, null);
     }
@@ -4541,11 +4839,11 @@
   async function searchSubs(o) {
     let q = queryFor(o), p = { languages: langs().join(","), order_by: "download_count", type: q.type };
     q.tmdb_id ? p.tmdb_id = q.tmdb_id : q.parent_tmdb_id && (p.parent_tmdb_id = q.parent_tmdb_id), !q.tmdb_id && !q.parent_tmdb_id && (p.query = q.query.toLowerCase()), q.year && !q.tmdb_id && (p.year = q.year), q.type === "episode" && (p.season_number = q.season_number, p.episode_number = q.episode_number), settings.osAi !== 0 && (p.ai_translated = "include", p.machine_translated = "include");
-    let qs = Object.keys(p).sort().filter((k) => p[k] != null && p[k] !== "").map((k) => k + "=" + encodeURIComponent(p[k])).join("&"), r = await req("GET", "/subtitles?" + qs), order = langs(), out = (r.data || []).map((d) => {
+    let qs = Object.keys(p).sort().filter((k) => p[k] != null && p[k] !== "").map((k) => k + "=" + encodeURIComponent(p[k])).join("&"), r = await req("GET", "/subtitles?" + qs), order2 = langs(), out = (r.data || []).map((d) => {
       let a = d.attributes || {}, f = (a.files || [])[0] || {};
       return { file: f.file_id, lang: a.language, name: a.release || f.file_name || "", dl: a.download_count || 0, ai: !!(a.ai_translated || a.machine_translated), hi: !!a.hearing_impaired, fps: a.fps };
     }).filter((x2) => x2.file);
-    return out.sort((a, b) => (order.indexOf(a.lang) < 0 ? 9 : order.indexOf(a.lang)) - (order.indexOf(b.lang) < 0 ? 9 : order.indexOf(b.lang)) || a.ai - b.ai || b.dl - a.dl), out;
+    return out.sort((a, b) => (order2.indexOf(a.lang) < 0 ? 9 : order2.indexOf(a.lang)) - (order2.indexOf(b.lang) < 0 ? 9 : order2.indexOf(b.lang)) || a.ai - b.ai || b.dl - a.dl), out;
   }
   function getText2(url) {
     return new Promise((resolve, reject) => {
@@ -4662,10 +4960,10 @@
             } catch (e) {
             }
             this.applyPicture();
-            let go = () => {
+            let go2 = () => {
               av.play(), this.state = "playing", ev("buffering", !1), ev("playing");
             };
-            start > 5 ? av.seekTo(Math.floor(start * 1e3), go, go) : go();
+            start > 5 ? av.seekTo(Math.floor(start * 1e3), go2, go2) : go2();
           },
           (e) => {
             gen === this.gen && ev("error", String(e));
@@ -4788,21 +5086,29 @@
     }
   }, HtmlBackend = class {
     constructor() {
-      $("#av-player").style.display = "none";
-      let v = this.v = document.createElement("video");
-      v.setAttribute("playsinline", ""), v.autoplay = !0, $("#video-layer").appendChild(v);
+      $("#av-player").style.display = "none", this.fresh();
+    }
+    // A new <video>. Needed when the old one is wired to the sound chain and the next film can't use it.
+    fresh() {
+      let old = this.v, v = this.v = document.createElement("video");
+      v.setAttribute("playsinline", ""), v.autoplay = !0, old && old.parentNode ? (old.parentNode.replaceChild(v, old), v.muted = old.muted) : $("#video-layer").appendChild(v), this.rect !== void 0 && this.setRect(this.rect);
     }
     async open(url, start, ev) {
-      this.close(), this.ev = ev;
+      this.close(), this.ev = ev, this.url = url, this.played = !1;
+      let low = url.toLowerCase().split("?")[0], isHls = /\.m3u8$/.test(low) || /\/hls\//.test(low), isTs = /\.ts$/.test(low) || /\/live\//.test(low) && !/\.\w{2,4}$/.test(low), proxy = window.LUMINA_PROXY, mse = isHls && !this.v.canPlayType("application/vnd.apple.mpegurl") && !!window.MediaSource || isTs && !!window.MediaSource, want = this.main && fxWanted(), cors = want && !mse && !sameOrigin(url) && !noCors(url), safe = mse || sameOrigin(url) || cors;
+      this.v._fx && !(want && safe) && this.fresh();
       let v = this.v;
-      v.style.display = "";
+      cors ? v.crossOrigin = "anonymous" : v.removeAttribute("crossorigin"), want && safe && (attach(v), resume()), this.fxOn = !!v._fx, v.style.display = "", v.playbackRate = 1;
       let on2 = (n, f) => {
         v["on" + n] = f;
       };
       on2("waiting", () => ev("buffering", !0)), on2("playing", () => {
-        ev("buffering", !1), ev("playing");
-      }), on2("timeupdate", () => ev("time", v.currentTime)), on2("ended", () => ev("ended")), on2("error", () => ev("error", "This stream format is not supported in this browser")), ev("buffering", !0);
-      let low = url.toLowerCase().split("?")[0], isHls = /\.m3u8$/.test(low) || /\/hls\//.test(low), isTs = /\.ts$/.test(low) || /\/live\//.test(low) && !/\.\w{2,4}$/.test(low), proxy = window.LUMINA_PROXY;
+        this.played = !0, ev("buffering", !1), ev("playing"), this.watchFx();
+      }), on2("timeupdate", () => ev("time", v.currentTime)), on2("ended", () => ev("ended")), on2("error", () => {
+        if (cors && !this.played)
+          return markNoCors(url), toast("This film\u2019s server doesn\u2019t allow sound modes. Playing with normal sound.", "audio", 5e3), this.open(url, start, ev);
+        ev("error", "This stream format is not supported in this browser");
+      }), ev("buffering", !0);
       try {
         if (isHls && !v.canPlayType("application/vnd.apple.mpegurl") && (window.Hls || await loadScript("js/vendor/hls.min.js"), window.Hls.isSupported())) {
           let hls = this.hls = new window.Hls({ startPosition: start > 5 ? start : -1, maxBufferLength: settings.bufferSec || 30, startFragPrefetch: !0, initialLiveManifestSize: 1, xhrSetup: proxy ? (x2, u) => {
@@ -4825,6 +5131,26 @@
       } catch (e) {
         ev("error", e.message || "Playback failed");
       }
+    }
+    // A film whose sound the TV won't hand over plays as pure silence through the chain.
+    // After 12 silent seconds of playing, Tivi plays it again without the chain and remembers.
+    watchFx() {
+      if (clearInterval(this.fxT), !this.v._fx) return;
+      let quiet = 0, last2 = -1;
+      this.fxT = setInterval(() => {
+        let v = this.v;
+        if (!v._fx || v.paused || v.muted || !v.volume || v.currentTime === last2) {
+          last2 = v.currentTime;
+          return;
+        }
+        last2 = v.currentTime, quiet = silent(v) ? quiet + 1 : 0, !(quiet < 12) && (clearInterval(this.fxT), isTizen || !/^https?:/i.test(v.currentSrc || "") || /^blob:/i.test(v.currentSrc || "") ? ls.set("fxBroken", 1) : markNoCors(this.url), toast("Sound modes don\u2019t work for this film here. Playing with normal sound.", "audio", 6e3), this.open(this.url, v.currentTime, this.ev));
+      }, 1e3);
+    }
+    setSpeed(r) {
+      this.v.playbackRate = r;
+    }
+    get speed() {
+      return this.v.playbackRate || 1;
     }
     setRect(r) {
       this.rect = r;
@@ -4874,7 +5200,7 @@
       Array.prototype.forEach.call(this.v.textTracks || [], (t, i2) => t.mode = i2 === id ? "showing" : "disabled");
     }
     close() {
-      if (this.hls && (this.hls.destroy(), this.hls = null), this.ts) {
+      if (clearInterval(this.fxT), this.hls && (this.hls.destroy(), this.hls = null), this.ts) {
         try {
           this.ts.destroy();
         } catch (e) {
@@ -4888,10 +5214,15 @@
       } catch (e) {
       }
     }
-  }, PIC = [["fit", "Fit", "Whole picture, black bars if needed"], ["fill", "Stretch", "Fill the screen, may look wider"], ["zoom", "Zoom", "Fill the screen, edges cut off"]], SLEEP = [0, 15, 30, 45, 60, 90, 120], be = null;
-  function backend() {
-    return be || (be = window.webapis && window.webapis.avplay && settings.engine !== "web" ? new AVBackend() : new HtmlBackend()), be;
+  }, PIC = [["fit", "Fit", "Whole picture, black bars if needed"], ["fill", "Stretch", "Fill the screen, may look wider"], ["zoom", "Zoom", "Fill the screen, edges cut off"]], SLEEP = [0, 15, 30, 45, 60, 90, 120], be = null, hasAV = () => !!(window.webapis && window.webapis.avplay);
+  function backend(web) {
+    if (web == null) {
+      if (be) return be;
+      web = !hasAV() || settings.engine === "web";
+    }
+    return be && be instanceof HtmlBackend != !!web && resetBackend(), be || (be = web ? new HtmlBackend() : new AVBackend(), be.main = !0), be;
   }
+  var liveWeb = () => !hasAV() || settings.engine === "web", vodWeb = () => liveWeb() || !!settings.vodWeb;
   function resetBackend() {
     if (!be) return;
     try {
@@ -4911,8 +5242,9 @@
     url: null,
     // ---- live preview inside the Live TV screen ----
     preview(ch, rect) {
-      let b = backend();
-      this.stopTimers(), !(this.mode === "live" || this.mode === "vod") && (b.setRect(rect), this.mode = "preview", !(this.url === urlFor(ch) && this.cur === ch) && (this.cur = ch, this.url = urlFor(ch), this.err = null, this.newWatch(), b.open(this.url, 0, (t, v) => this._ev(t, v))));
+      if (this.mode === "live" || this.mode === "vod") return;
+      let b = backend(liveWeb());
+      this.stopTimers(), pause(), b.setRect(rect), this.mode = "preview", !(this.url === urlFor(ch) && this.cur === ch) && (this.cur = ch, this.url = urlFor(ch), this.err = null, this.newWatch(), b.open(this.url, 0, (t, v) => this._ev(t, v)));
     },
     _be() {
       return backend();
@@ -4933,8 +5265,8 @@
     },
     // ---- full-screen live TV ----
     playLive(ch, list, onClose2, listName) {
-      let b = backend();
-      listName ? this.listName = listName : (!list || list !== this.list) && (this.listName = list && list.length && list[0] && list.every((c) => c.group === list[0].group) ? list[0].group : "Channels"), this.list = list && list.length ? list : [ch], this.zapList = null, this.ctl = !1, this.scrubCancel(), this.zapOpen = !1, this.zapFolders = !1, ui().classList.remove("zapping"), this.onClose = onClose2 || null;
+      let b = backend(liveWeb());
+      pause(), listName ? this.listName = listName : (!list || list !== this.list) && (this.listName = list && list.length && list[0] && list.every((c) => c.group === list[0].group) ? list[0].group : "Channels"), this.list = list && list.length ? list : [ch], this.zapList = null, this.ctl = !1, this.scrubCancel(), this.zapOpen = !1, this.zapFolders = !1, ui().classList.remove("zapping"), this.onClose = onClose2 || null;
       let same = this.mode === "preview" && this.url === urlFor(ch), cont = same || this.mode === "live" && this.fastBoot && this.url === urlFor(ch);
       this.cands = null, this.mode = "live", markWatching("live"), this.cur = ch, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), cont || (this.url = urlFor(ch), this.newWatch(), b.open(this.url, 0, (t, v) => this._ev(t, v))), this.fastBoot = !1, this.lastOpen = Date.now(), noteChannelWatched(ch.id), this.retries = 0, this.playingSince = cont ? this.playingSince || (same ? Date.now() : 0) : 0, this.startWatch(), this.renderLive(), this.showBanner();
     },
@@ -4968,10 +5300,23 @@
     // ---- movies / episodes ----
     // o: {kind:'movie'|'ep', item (movie or show), ep, start}
     playVod(o, onClose2) {
-      let b = backend();
-      this.mode === "preview" && this.close(!0), this.mode = "vod", this.cur = o, (o.kind === "movie" || o.kind === "ep") && markWatching("vod"), this.onClose = onClose2 || null;
+      this.mode === "preview" && this.close(!0);
+      let b = backend(vodWeb());
+      this.mode = "vod", this.cur = o, (o.kind === "movie" || o.kind === "ep") && markWatching("vod"), this.onClose = onClose2 || null;
       let id = o.kind === "ep" ? o.ep.id : o.item.id, p = getProgress(id), start = o.start != null ? o.start : p && !p.done ? p.pos : 0;
-      this.url = o.kind === "ep" ? o.ep.url : o.item.url, this.dur = p && p.dur ? p.dur : 0, this.t = start, this.seekTarget = null, this.err = null, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), this.renderVod(), this.newWatch(), this.playingSince = 0, b.open(this.url, start, (t, v) => this._ev(t, v)), this.showControls(), this.saveT = setInterval(() => this.saveProgress(), 1e4), this.startWatch(), this.extOff(), (o.kind === "movie" || o.kind === "ep") && this.extAuto(o);
+      this.url = o.kind === "ep" ? o.ep.url : o.item.url, this.dur = p && p.dur ? p.dur : 0, this.t = start, this.seekTarget = null, this.err = null, b.pic = this.picMode(), b.setRect(null), document.getElementById("app").classList.add("hidden"), this._openUI(), this.renderVod(), this.newWatch(), this.playingSince = 0, b.open(this.url, start, (t, v) => this._ev(t, v)), this.showControls(), this.saveT = setInterval(() => this.saveProgress(), 1e4), this.startWatch(), this.extOff(), (o.kind === "movie" || o.kind === "ep") && this.extAuto(o), this.introDone = !1, direct(this.url) ? this.trickNow(o) ? (clearTimeout(this.trickT), this.trickT = setTimeout(() => {
+        this.cur === o && this.mode === "vod" && prepare(id, this.url);
+      }, 2e4)) : pause() : pause();
+    },
+    trickNow(o) {
+      return o.kind === "media" ? !0 : !(backend() instanceof HtmlBackend) || isTizen ? !1 : this.spareConn();
+    },
+    // Scene previews open the film a second time. With a one-connection account that second
+    // connection makes the provider cut off (or refuse) the film you start right after, and
+    // providers keep counting a closed connection for a while. So previews need 2+ connections.
+    spareConn() {
+      let pl = cat.pl || {}, a = pl.account || (getPlaylists().filter((x2) => x2.id === pl.id)[0] || {}).account;
+      return !!(a && a.maxCons >= 2);
     },
     // ---- Online subtitles (OpenSubtitles), drawn by Tivi over the picture ----
     extOn(sub) {
@@ -5045,13 +5390,13 @@
       let o = this.cur, b = backend(), t = b.time || this.t, d = b.duration || this.dur;
       !d || t < 5 || (o.kind === "movie" || o.kind === "media" ? setProgress(o.item.id, t, d, { kind: o.kind }) : setProgress(o.ep.id, t, d, { kind: "ep", sid: o.item.id }));
     },
-    close(silent) {
-      this.stopTimers(), this.extOff(), (this.mode === "live" || this.mode === "vod") && this.setSleepSilent(), this.mode === "vod" && this.saveProgress(), backend().close();
+    close(silent2) {
+      this.stopTimers(), clearTimeout(this.trickT), this.mode === "vod" && pause(), this.extOff(), (this.mode === "live" || this.mode === "vod") && this.setSleepSilent(), this.mode === "vod" && this.saveProgress(), backend().close();
       let wasFull = this.mode === "live" || this.mode === "vod";
       if (this.mode = null, this.url = null, spin(!1), wasFull) {
         ui().classList.remove("on", "zapping"), ui().innerHTML = "", document.getElementById("app").classList.remove("hidden"), nav.popLayer();
         let cb = this.onClose;
-        this.onClose = null, cb && !silent && cb();
+        this.onClose = null, cb && !silent2 && cb();
       }
     },
     stopTimers() {
@@ -5063,7 +5408,7 @@
       clearInterval(this.wdT), this.lastTick = Date.now(), this.bufSince = 0, this.wdT = setInterval(() => {
         if (this.mode !== "live" && this.mode !== "vod" || this.suspended || this.reconT || this.livePaused || this.gaveUp && !this.slowOpen) return;
         if (this.mode === "vod" && backend().paused) return this.lastTick = Date.now();
-        let now = Date.now(), frozen = this.playingSince && now - this.lastTick > 15e3, stuck = this.bufSince && now - this.bufSince > 2e4;
+        let now = Date.now(), frozen = this.playingSince && now - this.lastTick > 15e3, stuck = this.bufSince && now - this.bufSince > (this.mode === "vod" && !this.playingSince ? 45e3 : 2e4);
         (frozen || stuck) && this.reconnect(frozen ? "frozen" : "buffering");
       }, 4e3);
     },
@@ -5076,19 +5421,19 @@
     reconnect(why) {
       if (!this.url || this.mode !== "live" && this.mode !== "vod") return;
       this.playingSince && Date.now() - this.playingSince > 6e4 && (this.retries = 0, this.slow = 0), this.retries = (this.retries || 0) + 1;
-      let at = this.resumeAt(), max2 = this.okRun ? RETRY_WAIT.length : 4;
-      if (this.playingSince = 0, this.bufSince = 0, this.slowOpen = !1, this.retries > max2) return this.giveUp(at);
+      let at2 = this.resumeAt(), max2 = this.okRun ? RETRY_WAIT.length : 4;
+      if (this.playingSince = 0, this.bufSince = 0, this.slowOpen = !1, this.retries > max2) return this.giveUp(at2);
       let wait = RETRY_WAIT[this.retries - 1], m = $(".pl-msg", ui());
       m && !m.classList.contains("recon") && (m.remove(), m = null), m || (m = document.createElement("div"), m.className = "pl-msg recon", ui().appendChild(m)), m.innerHTML = '<div class="h">Reconnecting\u2026</div><div class="m">The stream ' + (why === "frozen" ? "froze" : why === "buffering" ? "stopped loading" : "dropped") + ". Attempt " + this.retries + " of " + max2 + ".</div>", spin(!0), clearTimeout(this.reconT);
       let mode = this.mode, cur2 = this.cur;
       mode === "live" && cur2 && (this.cands || (this.cands = backupUrls(cur2, this.url)), this.retries >= 2 && this.cands.length > 1 && (this.url = this.cands[(this.retries - 1) % this.cands.length]));
       let url = this.url;
       wait && backend().close(), this.reconT = setTimeout(() => {
-        this.reconT = null, !(this.url !== url || this.mode !== mode || this.suspended) && (this.lastTick = Date.now(), backend().open(url, at, (t, v) => this._ev(t, v)));
+        this.reconT = null, !(this.url !== url || this.mode !== mode || this.suspended) && (this.lastTick = Date.now(), backend().open(url, at2, (t, v) => this._ev(t, v)));
       }, wait);
     },
     // Quick tries are used up. A stream that was playing keeps being tried every 30 s for 10 minutes.
-    giveUp(at) {
+    giveUp(at2) {
       clearTimeout(this.slowT), spin(!1), backend().close();
       let tries = this.retries - 1;
       if (this.retries = RETRY_WAIT.length, !this.okRun) {
@@ -5102,7 +5447,7 @@
           if (!this.gaveUp || this.url !== url0 || this.mode !== mode || this.suspended) return;
           this.slow = (this.slow || 0) + 1, mode === "live" && this.cands && this.cands.length > 1 && (this.url = this.cands[this.slow % this.cands.length]);
           let url = this.url;
-          this.slowOpen = !0, this.lastTick = Date.now(), spin(!0), backend().open(url, at, (t, v) => this._ev(t, v));
+          this.slowOpen = !0, this.lastTick = Date.now(), spin(!0), backend().open(url, at2, (t, v) => this._ev(t, v));
         }, 3e4);
         return;
       }
@@ -5193,10 +5538,10 @@
       h && (h.textContent = (this.zapName ? folderName(this.zapName) : "Channels") + " \xB7 " + this.zapList.length);
     },
     // Second press of LEFT: show the folder list next to the channels.
-    openFolders(open2) {
-      this.zapFolders = open2;
+    openFolders(open3) {
+      this.zapFolders = open3;
       let f = $(".zapf", ui()), z = $(".zap", ui());
-      !f || !z || (f.classList[open2 ? "remove" : "add"]("off"), z.classList[open2 ? "add" : "remove"]("shift"), open2 ? (this.zapFolderList = liveGroupsVisible(), this.zapFvl.refresh(this.zapFolderList.length, Math.max(0, this.zapFolderList.indexOf(this.zapName))), this.zapFvl.focusIndex(this.zapFvl.index)) : this.zapVl.focusIndex(this.zapVl.index));
+      !f || !z || (f.classList[open3 ? "remove" : "add"]("off"), z.classList[open3 ? "add" : "remove"]("shift"), open3 ? (this.zapFolderList = liveGroupsVisible(), this.zapFvl.refresh(this.zapFolderList.length, Math.max(0, this.zapFolderList.indexOf(this.zapName))), this.zapFvl.focusIndex(this.zapFvl.index)) : this.zapVl.focusIndex(this.zapVl.index));
     },
     pickFolder(g) {
       this.zapName = g, this.zapList = channelsIn(g), this.zapFvl.refresh(), this.zapVl.refresh(this.zapList.length, Math.max(0, this.zapList.indexOf(this.cur))), this.zapHead(), this.zapList.length ? this.openFolders(!1) : toast("This folder is empty");
@@ -5205,13 +5550,13 @@
       let u = ui();
       u.classList.remove("idle"), clearTimeout(this.hideT), !this.zapOpen && !this.ctl && (this.hideT = setTimeout(() => u.classList.add("idle"), 5e3));
     },
-    openZap(open2, recent) {
-      this.zapOpen = open2;
+    openZap(open3, recent) {
+      this.zapOpen = open3;
       let z = $(".zap", ui());
       if (z) {
-        if (open2 && (this.zapRecent = !!recent, z.classList[recent ? "add" : "remove"]("right"), recent))
+        if (open3 && (this.zapRecent = !!recent, z.classList[recent ? "add" : "remove"]("right"), recent))
           return this.zapList = channelsIn(RECENT).filter((c) => c !== this.cur), this.zapList.length ? (this.zapName = "Recently watched", this.zapVl.refresh(this.zapList.length, 0), this.zapHead(), z.classList.remove("off"), ui().classList.add("zapping"), ui().classList.remove("idle"), clearTimeout(this.hideT), this.zapVl.focusIndex(0)) : (this.zapOpen = !1, this.zapRecent = !1, z.classList.remove("right"), toast("No other channels watched yet", "clock"));
-        z.classList[open2 ? "remove" : "add"]("off"), open2 || this.openFolders(!1), ui().classList[open2 ? "add" : "remove"]("zapping"), open2 ? (ui().classList.remove("idle"), clearTimeout(this.hideT), (this.zapList !== this.list || this.zapStale) && (this.zapStale = !1, this.zapList = this.list, this.zapName = this.listName, this.zapVl.refresh(this.zapList.length, 0), this.zapHead()), this.zapVl.focusIndex(Math.max(0, this.list.indexOf(this.cur)))) : (nav.cur && nav.cur.classList.remove("focused"), nav.cur = null, this.zapRecent && (this.zapRecent = !1, setTimeout(() => {
+        z.classList[open3 ? "remove" : "add"]("off"), open3 || this.openFolders(!1), ui().classList[open3 ? "add" : "remove"]("zapping"), open3 ? (ui().classList.remove("idle"), clearTimeout(this.hideT), (this.zapList !== this.list || this.zapStale) && (this.zapStale = !1, this.zapList = this.list, this.zapName = this.listName, this.zapVl.refresh(this.zapList.length, 0), this.zapHead()), this.zapVl.focusIndex(Math.max(0, this.list.indexOf(this.cur)))) : (nav.cur && nav.cur.classList.remove("focused"), nav.cur = null, this.zapRecent && (this.zapRecent = !1, setTimeout(() => {
           let zz = $(".zap", ui());
           zz && !this.zapOpen && zz.classList.remove("right");
         }, 320), this.zapList = this.list, this.zapName = this.listName, this.zapStale = !0), this.showBanner());
@@ -5230,7 +5575,7 @@
     // ------------------------------------------------------------ VOD UI
     renderVod() {
       let o = this.cur, title = (o.kind === "ep", o.item.name), eyebrow = o.kind === "catchup" ? "Catch-up \xB7 " + o.ch.name + " \xB7 " + dayLabel(o.prog[0]) + " " + hhmm(o.prog[0]) : o.kind === "ep" ? "S" + o.ep.s + " \xB7 E" + o.ep.e + (o.ep.t && o.ep.t !== o.item.name ? " \xB7 " + o.ep.t : "") : o.kind === "media" ? "My media" + (o.item.sub ? " \xB7 " + o.item.sub : "") : "Movie" + (o.item.year ? " \xB7 " + o.item.year : ""), hasNext = o.kind === "ep" && nextEpisode(o.item, o.ep);
-      ui().innerHTML = '<div class="pl-sub" style="position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:42px;text-shadow:0 2px 8px #000;z-index:1"></div><div class="pl-top"><div><div class="eyebrow ell" style="max-width:1300px">' + esc(eyebrow) + '</div><div class="h ell" style="font-size:48px;font-weight:700;margin-top:6px;max-width:1400px">' + esc(title) + '</div></div><div class="h pl-clock" style="font-size:40px;font-weight:600">' + hhmm(Date.now()) + '</div></div><div class="pl-bot"><div class="ptimes"><span id="pt-cur">0:00</span><span class="m" id="pt-left"></span></div><div class="seek" data-f id="pl-seek" data-act="seek"><i id="pl-fill"></i><b id="pl-knob"></b></div><div class="row" style="justify-content:space-between"><div class="row"><button class="btn icon" data-f data-act="rw" aria-label="Back 10 seconds">' + ic("back10", 34) + '</button><button class="btn pri icon" data-f data-act="pp" id="pl-pp" style="border-radius:50%;padding:24px" aria-label="Play or pause">' + ic("pause", 40) + '</button><button class="btn icon" data-f data-act="ff" aria-label="Forward 10 seconds">' + ic("fwd10", 34) + '</button></div><div class="row"><button class="btn" data-f data-act="subs">' + ic("sub", 26) + 'Subtitles</button><button class="btn" data-f data-act="audio">' + ic("audio", 26) + "Audio</button>" + (o.kind === "movie" ? '<button class="btn" data-f data-act="restart">' + ic("restart", 26) + "Start over</button>" : "") + '<button class="btn" data-f data-act="opts">' + ic("list", 24) + "Options</button>" + (hasNext ? '<button class="btn" data-f data-act="next" style="margin-right:0">' + ic("next", 24) + "Next episode</button>" : "") + "</div></div></div>", nav.focus($("#pl-pp", ui()));
+      ui().innerHTML = '<div class="pl-sub" style="position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:42px;text-shadow:0 2px 8px #000;z-index:1"></div><div class="pl-skip" id="pl-skip">' + ic("next", 26) + '<span>Skip intro</span><kbd>OK</kbd></div><div class="pl-top"><div><div class="eyebrow ell" style="max-width:1300px">' + esc(eyebrow) + '</div><div class="h ell" style="font-size:48px;font-weight:700;margin-top:6px;max-width:1400px">' + esc(title) + '</div></div><div class="h pl-clock" style="font-size:40px;font-weight:600">' + hhmm(Date.now()) + '</div></div><div class="pl-bot"><div class="ptimes"><span id="pt-cur">0:00</span><span class="m" id="pt-left"></span></div><div class="seek" data-f id="pl-seek" data-act="seek"><i id="pl-fill"></i><b id="pl-knob"></b><div class="pl-prev" id="pl-prev"><canvas width="240" height="135"></canvas><span></span></div></div><div class="row" style="justify-content:space-between"><div class="row"><button class="btn icon" data-f data-act="rw" aria-label="Back 10 seconds">' + ic("back10", 34) + '</button><button class="btn pri icon" data-f data-act="pp" id="pl-pp" style="border-radius:50%;padding:24px" aria-label="Play or pause">' + ic("pause", 40) + '</button><button class="btn icon" data-f data-act="ff" aria-label="Forward 10 seconds">' + ic("fwd10", 34) + '</button></div><div class="row"><button class="btn" data-f data-act="subs">' + ic("sub", 26) + 'Subtitles</button><button class="btn" data-f data-act="sound">' + ic("audio", 26) + "Sound</button>" + (o.kind === "movie" ? '<button class="btn" data-f data-act="restart">' + ic("restart", 26) + "Start over</button>" : "") + '<button class="btn" data-f data-act="opts">' + ic("list", 24) + "Options</button>" + (hasNext ? '<button class="btn" data-f data-act="next" style="margin-right:0">' + ic("next", 24) + "Next episode</button>" : "") + "</div></div></div>", nav.focus($("#pl-pp", ui()));
     },
     updateVod() {
       let b = backend(), d = b.duration || this.dur;
@@ -5238,9 +5583,34 @@
       let t = this.seekTarget != null ? this.seekTarget : this.t, pc = d ? clamp(t / d * 100, 0, 100) : 0, f = $("#pl-fill"), k = $("#pl-knob");
       f && (f.style.width = pc + "%"), k && (k.style.left = pc + "%");
       let c = $("#pt-cur"), l = $("#pt-left");
-      c && (c.textContent = fmtTime(t)), l && (l.textContent = d ? "\u2212" + fmtTime(d - t) : "");
+      c && (c.textContent = fmtTime(t));
+      let sp = b.speed || 1;
+      l && (l.textContent = d ? "\u2212" + fmtTime(d - t) + " \xB7 ends " + hhmm(Date.now() + (d - t) / sp * 1e3) + (sp !== 1 ? " \xB7 " + sp + "\xD7" : "") : "");
       let pp = $("#pl-pp");
-      pp && (pp.innerHTML = ic(b.paused ? "play" : "pause", 40));
+      pp && (pp.innerHTML = ic(b.paused ? "play" : "pause", 40)), this.drawPreview(pc), this.introCheck();
+    },
+    // Scene preview above the seek bar while jumping (pictures from trick.js).
+    drawPreview(pc) {
+      let box = $("#pl-prev");
+      if (!box) return;
+      if (this.seekTarget == null) {
+        box.classList.remove("on");
+        return;
+      }
+      let pic = at(this.vodId(), this.seekTarget), cv = box.firstChild, w = $("#pl-seek").offsetWidth || 1740;
+      if (box.classList.toggle("on", !0), box.classList.toggle("nopic", !pic), pic)
+        try {
+          cv.getContext("2d").drawImage(pic, 0, 0, 240, 135);
+        } catch (e) {
+          box.classList.add("nopic");
+        }
+      box.lastChild.textContent = fmtTime(this.seekTarget);
+      let half = pic ? 196 : 70;
+      box.style.left = clamp(pc / 100 * w, half - 90, w - half + 90) + "px";
+    },
+    vodId() {
+      let o = this.cur;
+      return o ? o.kind === "ep" ? o.ep.id : o.item && o.item.id : null;
     },
     showControls() {
       let u = ui();
@@ -5252,9 +5622,35 @@
       let now = Date.now();
       this.seekStreak = now - (this.seekLast || 0) < 700 ? (this.seekStreak || 0) + 1 : 0, this.seekLast = now;
       let step = this.seekStreak > 12 ? 120 : this.seekStreak > 6 ? 60 : this.seekStreak > 2 ? 30 : 10, base = this.seekTarget != null ? this.seekTarget : this.t;
-      this.seekTarget = clamp(base + (sec > 0 ? step : -step), 0, Math.max(0, (this.dur || 1e9) - 3)), this.updateVod(), this.showControls(), clearTimeout(this.seekT), this.seekT = setTimeout(() => {
-        backend().seek(this.seekTarget), this.t = this.seekTarget, this.seekTarget = null;
-      }, 650);
+      this.seekTarget = clamp(base + (sec > 0 ? step : -step), 0, Math.max(0, (this.dur || 1e9) - 3)), this.updateVod(), this.showControls(), clearTimeout(this.seekT), this.seekT = setTimeout(() => this.seekCommit(), count(this.vodId()) ? 1500 : 650);
+    },
+    seekCommit() {
+      if (clearTimeout(this.seekT), this.seekTarget == null) return;
+      let from = this.t, to = this.seekTarget;
+      backend().seek(to), this.t = to, this.seekTarget = null, this.introLearn(from, to), this.updateVod();
+    },
+    seekCancel() {
+      clearTimeout(this.seekT), this.seekTarget = null, this.updateVod();
+    },
+    // ---- Skip intro: Tivi learns it from you. Jump over the intro once in an episode, and the next
+    // episodes of that series offer "Skip intro" at the same spot (OK skips it).
+    introLearn(from, to) {
+      let o = this.cur;
+      !o || o.kind !== "ep" || from > 420 || to - from < 20 || to - from > 240 || (state.intro = state.intro || {}, state.intro[o.item.id] = [Math.max(0, Math.round(from) - 5), Math.round(to)], saveState());
+    },
+    introSpan() {
+      let o = this.cur;
+      return o && o.kind === "ep" && state.intro && state.intro[o.item.id];
+    },
+    introCheck() {
+      let el2 = $("#pl-skip");
+      if (!el2) return;
+      let sp = this.introSpan(), t = this.t || 0, on2 = !!(sp && this.seekTarget == null && t >= sp[0] && t < sp[1] - 4 && !this.introDone);
+      el2.classList.toggle("on", on2);
+    },
+    skipIntro() {
+      let sp = this.introSpan();
+      return sp ? (this.introDone = !0, backend().seek(sp[1]), this.t = sp[1], this.updateVod(), !0) : !1;
     },
     togglePause() {
       let b = backend();
@@ -5335,13 +5731,57 @@
       let left = this.sleepLeft(), v = await dialog({ title: "Sleep timer", text: left ? "Stops in " + left + " min." : "Stop playing after:", options: SLEEP.map((m) => ({ label: m ? m + " minutes" : "Off", value: m, on: m === 0 && !left })) });
       v != null && this.setSleep(v);
     },
+    soundLabel() {
+      let m = SOUND.filter((x2) => x2[0] === (settings.soundMode || "off"))[0] || SOUND[0], b = backend();
+      return b instanceof HtmlBackend ? m[1] + (m[0] === "voice" ? " \xB7 " + VOICE[(+settings.voiceLvl || 2) - 1][1].toLowerCase() : "") + (b.fxOn || m[0] === "off" ? "" : " \xB7 not for this film") : hasAV() && fxSupported() ? "Needs the web player for films" : "Not on this TV";
+    },
+    // Sound: modes (clear voice, night, louder, bass, cinema), voice strength, lip sync, audio track.
+    async soundMenu() {
+      let b = backend(), tracks = b.tracks("AUDIO"), web = b instanceof HtmlBackend, cur2 = settings.soundMode || "off", opts = [];
+      web && fxSupported() && !ls.get("fxBroken", 0) ? (SOUND.forEach((m2) => opts.push({ label: m2[1], sub: m2[2], value: "m:" + m2[0], on: m2[0] === cur2 })), cur2 === "voice" && opts.push({ label: "Voice boost strength", sub: VOICE[(+settings.voiceLvl || 2) - 1][1], value: "lvl" }), opts.push({ label: "Sound ahead of the picture?", sub: settings.audioDelay ? "Sound delayed by " + settings.audioDelay + " ms" : "Delay the sound to match lips", value: "sync" }), !b.fxOn && (cur2 !== "off" || settings.audioDelay) && opts.unshift({ label: "Not available for this film", sub: "Its server doesn\u2019t let apps change the sound. Other films may work.", value: "x" })) : hasAV() && this.mode === "vod" && !web ? (opts.push({ label: "Use the web player for films", sub: "Needed for Clear voice, Night and the other sound modes. The film restarts where it is. Live TV stays on the Samsung player.", value: "web" }), opts.push({ label: "Tip: the TV\u2019s own Amplify mode", sub: "Samsung Settings \u2192 Sound \u2192 Sound Mode \u2192 Amplify also makes voices clearer", value: "x" })) : hasAV() && !web ? opts.push({ label: "Sound modes are for films", sub: "Open a film or episode and press YELLOW", value: "x" }) : opts.push({ label: "Sound modes don\u2019t work on this TV", sub: "The TV doesn\u2019t let apps change the sound", value: "x" }), hasAV() && this.mode === "vod" && web && settings.vodWeb && opts.push({ label: "Back to the Samsung player for films", sub: "Turns sound modes off; the film restarts where it is", value: "av" }), tracks.length > 1 && opts.push({ label: "Audio track", sub: (tracks.filter((t) => t.id === b.currentTrack("AUDIO"))[0] || tracks[0]).label + " \xB7 " + tracks.length + " tracks", value: "track" });
+      let v = await dialog({ title: "Sound", options: opts });
+      if (v == null || v === "x") return;
+      if (v === "track") return this.pickTrack("AUDIO");
+      if (v === "web" || v === "av") return this.switchVodEngine(v === "web");
+      if (v === "lvl") {
+        let l = await dialog({ title: "Voice boost strength", options: VOICE.map((x2) => ({ label: x2[1], value: x2[0], on: x2[0] === (+settings.voiceLvl || 2) })) });
+        return l == null ? void 0 : (settings.voiceLvl = l, saveSettings(), apply(b.v), toast("Clear voice \xB7 " + VOICE[l - 1][1].toLowerCase(), "audio"));
+      }
+      if (v === "sync") {
+        let d = await dialog({ title: "Sound ahead of the picture?", text: "If voices come before the lips move, delay the sound.", options: SYNC.map((ms) => ({ label: ms ? ms + " ms" : "No delay", value: ms, on: ms === (+settings.audioDelay || 0) })) });
+        return d == null ? void 0 : (settings.audioDelay = d, saveSettings(), this.fxChanged(b, d ? "Sound delayed by " + d + " ms" : "No sound delay"));
+      }
+      let m = v.slice(2);
+      settings.soundMode = m, saveSettings(), this.fxChanged(b, (SOUND.filter((x2) => x2[0] === m)[0] || SOUND[0])[1]);
+    },
+    // A film that isn't wired to the sound chain yet: open it again at the same spot so it is.
+    fxChanged(b, msg) {
+      if (b.v && b.v._fx)
+        return apply(b.v), toast(msg, "audio");
+      if (!fxWanted() || !b.url) return toast(msg, "audio");
+      if (noCors(b.url) && !/\.m3u8|\/hls\/|\.ts(\?|$)/i.test(b.url)) return toast(msg + " \xB7 not for this film: its server doesn\u2019t allow it", "audio", 5e3);
+      toast(msg, "audio");
+      let t = this.mode === "vod" ? b.time || this.t : 0;
+      b.open(b.url, t, (x2, y) => this._ev(x2, y));
+    },
+    switchVodEngine(web) {
+      let t = backend().time || this.t;
+      this.saveProgress(), settings.vodWeb = web ? 1 : 0, saveSettings();
+      let o = Object.assign({}, this.cur, { start: t }), cb = this.onClose;
+      this.stopTimers(), this.playVod(o, cb), toast(web ? "Films now play in the web player. Pick a sound mode with YELLOW." : "Films play in the Samsung player again", "audio", 5e3);
+    },
+    async pickSpeed() {
+      let b = backend(), v = await dialog({ title: "Playback speed", options: [0.75, 1, 1.25, 1.5, 2].map((r) => ({ label: r === 1 ? "Normal" : r + "\xD7", value: r, on: r === (b.speed || 1) })) });
+      v != null && (b.setSpeed(v), this.updateVod(), toast(v === 1 ? "Normal speed" : "Speed " + v + "\xD7", "clock"));
+    },
     async options() {
       let left = this.sleepLeft(), opts = [
         { label: "Picture size", sub: PIC.filter((p) => p[0] === this.picMode())[0][1], value: "pic" },
         { label: "Sleep timer", sub: left ? left + " min left" : "Off", value: "sleep" },
         { label: "Audio", sub: "Language or sound track", value: "audio" },
+        { label: "Sound mode", sub: this.soundLabel(), value: "sound" },
         { label: "Subtitles", value: "subs" },
-        { label: "Sound only", sub: "Screen shows the clock, sound keeps playing", value: "sound" },
+        { label: "Sound only", sub: "Screen shows the clock, sound keeps playing", value: "soundonly" },
         { label: "Screensaver", sub: "Stops the channel and shows the screensaver. Any button brings it back", value: "saver" }
       ];
       if (this.mode === "live" && this.cur && canCatchup(this.cur)) {
@@ -5349,12 +5789,12 @@
         let nn = epgNow(this.cur);
         nn && nn.now && Date.now() - nn.now[0] > 6e4 && opts.unshift({ label: "Watch from the start", sub: nn.now[2] + " \xB7 started " + hhmm(nn.now[0]), value: "start" });
       }
-      this.mode === "live" && opts.push({ label: "Multi-view", sub: "Up to 4 channels on screen at once", value: "multi" });
+      this.mode === "live" && opts.push({ label: "Multi-view", sub: "Up to 4 channels on screen at once", value: "multi" }), this.mode === "vod" && backend().setSpeed && opts.splice(2, 0, { label: "Playback speed", sub: (backend().speed || 1) === 1 ? "Normal" : backend().speed + "\xD7", value: "speed" });
       let fid = this.mode === "vod" && this.cur && (this.cur.kind === "movie" || this.cur.kind === "ep") && this.cur.item ? this.cur.item.id : null;
       fid && opts.unshift(isVodFav(fid) ? { label: "Remove from favourites", sub: this.cur.item.name, value: "fav" } : { label: "Add to favourites", sub: this.cur.item.name, value: "fav" });
       let v = await dialog({ title: "Options", options: opts });
       if (v === "fav") return toggleVodFav(fid);
-      v === "pic" ? this.pickPicture() : v === "sleep" ? this.pickSleep() : v === "audio" ? this.pickTrack("AUDIO") : v === "subs" ? this.pickTrack("TEXT") : v === "sound" ? this.soundOnly() : v === "saver" ? this.toSaver() : v === "multi" ? this.multiView() : v === "rew" ? this.liveRewind() : v === "start" && this.fromStart();
+      v === "pic" ? this.pickPicture() : v === "sleep" ? this.pickSleep() : v === "audio" ? this.pickTrack("AUDIO") : v === "speed" ? this.pickSpeed() : v === "subs" ? this.pickTrack("TEXT") : v === "sound" ? this.soundMenu() : v === "soundonly" ? this.soundOnly() : v === "saver" ? this.toSaver() : v === "multi" ? this.multiView() : v === "rew" ? this.liveRewind() : v === "start" && this.fromStart();
     },
     // ---- Multi-view: 2 to 4 live channels at once (web player: Android TV, Fire TV, desktop) ----
     // Sound comes from the tile with the focus. OK makes a tile full screen, BACK keeps the focused one.
@@ -5463,7 +5903,7 @@
             return;
           }
           let act = el2.getAttribute("data-act");
-          self.showControls(), act === "pp" ? self.togglePause() : act === "rw" ? self.seekBy(-1) : act === "ff" ? self.seekBy(1) : act === "subs" ? self.pickTrack("TEXT") : act === "audio" ? self.pickTrack("AUDIO") : act === "next" ? self.playNext() : act === "opts" ? self.options() : act === "restart" ? (backend().seek(0), self.t = 0, self.updateVod()) : act === "seek" && self.togglePause();
+          self.showControls(), act === "pp" ? self.togglePause() : act === "rw" ? self.seekBy(-1) : act === "ff" ? self.seekBy(1) : act === "subs" ? self.pickTrack("TEXT") : act === "audio" ? self.pickTrack("AUDIO") : act === "sound" ? self.soundMenu() : act === "next" ? self.playNext() : act === "opts" ? self.options() : act === "restart" ? (backend().seek(0), self.t = 0, self.updateVod()) : act === "seek" && (self.seekTarget != null ? self.seekCommit() : self.togglePause());
         },
         onBack() {
           if (self.mode === "live" && self.ctl) return self.ctlOpen(!1);
@@ -5475,6 +5915,7 @@
           }
           if (self.upnext)
             return self.upnext = null, clearInterval(self.upT), self.close();
+          if (self.mode === "vod" && self.seekTarget != null) return self.seekCancel();
           self.close();
         }
       };
@@ -5590,14 +6031,14 @@
       }
       let n = this.scrubN || 0;
       n = d > 0 ? n + (n < 5 ? 1 : 5) : Math.max(0, n - (n <= 5 ? 1 : 5)), n = Math.min(n, 240), this.scrubN = n;
-      let at = (this.livePaused ? this.livePaused.at : Date.now()) - n * 6e4;
-      this.scrubAt = at;
+      let at2 = (this.livePaused ? this.livePaused.at : Date.now()) - n * 6e4;
+      this.scrubAt = at2;
       let mark = $("#pl-tl-mark", ui()), lab2 = $("#pl-tl-lab", ui()), nn = epgNow(ch), now = nn && nn.now;
       if (mark) {
-        let pct2 = now ? clamp((at - now[0]) / (now[1] - now[0]) * 100, 0, 100) : 100 - Math.min(100, n / 2.4);
+        let pct2 = now ? clamp((at2 - now[0]) / (now[1] - now[0]) * 100, 0, 100) : 100 - Math.min(100, n / 2.4);
         mark.style.left = pct2 + "%", mark.style.display = n ? "" : "none";
       }
-      if (lab2 && (lab2.textContent = n ? "\u2212" + n + " min \xB7 " + hhmm(at) : "Live", lab2.style.display = ""), clearTimeout(this.scrubT), !n) {
+      if (lab2 && (lab2.textContent = n ? "\u2212" + n + " min \xB7 " + hhmm(at2) : "Live", lab2.style.display = ""), clearTimeout(this.scrubT), !n) {
         this.scrubT = setTimeout(() => {
           lab2 && (lab2.style.display = "none");
         }, 1200);
@@ -5607,8 +6048,8 @@
     },
     scrubGo() {
       clearTimeout(this.scrubT);
-      let at = this.scrubAt, ch = this.cur;
-      this.scrubN = 0, !(!at || this.mode !== "live") && (this.ctl = !1, this.livePaused = null, this.pauseBadge(!1), this.timeshift(ch, at));
+      let at2 = this.scrubAt, ch = this.cur;
+      this.scrubN = 0, !(!at2 || this.mode !== "live") && (this.ctl = !1, this.livePaused = null, this.pauseBadge(!1), this.timeshift(ch, at2));
     },
     scrubCancel() {
       clearTimeout(this.scrubT), this.scrubN = 0, this.scrubAt = 0;
@@ -5620,8 +6061,8 @@
       let ch = this.cur;
       if (ch) {
         if (this.livePaused) {
-          let at = this.livePaused.at;
-          if (this.livePaused = null, this.pauseBadge(!1), canCatchup(ch) && Date.now() - at > 2e4) return this.timeshift(ch, at);
+          let at2 = this.livePaused.at;
+          if (this.livePaused = null, this.pauseBadge(!1), canCatchup(ch) && Date.now() - at2 > 2e4) return this.timeshift(ch, at2);
           backend().play(), this.lastTick = Date.now();
           return;
         }
@@ -5663,7 +6104,7 @@
     },
     vodKey(a) {
       let hidden = ui().classList.contains("idle");
-      return this.upnext && a === "ok" ? (this.playNext(), !0) : a === "ok" && this.gaveUp ? (this.retryNow(), !0) : a === "playpause" || a === "play" || a === "pause" ? (a === "play" && !backend().paused || a === "pause" && backend().paused || this.togglePause(), !0) : a === "ff" ? (this.seekBy(1), !0) : a === "rw" ? (this.seekBy(-1), !0) : a === "stop" ? (this.close(), !0) : a === "green" || a === "tools" ? (this.options(), !0) : a === "yellow" ? (this.pickTrack("AUDIO"), !0) : a === "blue" ? (this.pickTrack("TEXT"), !0) : hidden ? a === "left" || a === "right" ? (nav.focus($("#pl-seek")), this.seekBy(a === "right" ? 1 : -1), !0) : a === "ok" ? (this.togglePause(), !0) : (this.showControls(), a === "up" || a === "down") : (this.showControls(), nav.cur && nav.cur.id === "pl-seek" && (a === "left" || a === "right") ? (this.seekBy(a === "right" ? 1 : -1), !0) : !1);
+      return this.upnext && a === "ok" ? (this.playNext(), !0) : a === "ok" && this.gaveUp ? (this.retryNow(), !0) : a === "ok" && this.seekTarget != null ? (this.seekCommit(), !0) : a === "ok" && hidden && $("#pl-skip.on") ? (this.skipIntro(), !0) : a === "playpause" || a === "play" || a === "pause" ? (a === "play" && !backend().paused || a === "pause" && backend().paused || this.togglePause(), !0) : a === "ff" ? (this.seekBy(1), !0) : a === "rw" ? (this.seekBy(-1), !0) : a === "stop" ? (this.close(), !0) : a === "green" || a === "tools" ? (this.options(), !0) : a === "yellow" ? (this.soundMenu(), !0) : a === "blue" ? (this.pickTrack("TEXT"), !0) : hidden ? a === "left" || a === "right" ? (nav.focus($("#pl-seek")), this.seekBy(a === "right" ? 1 : -1), !0) : a === "ok" ? (this.togglePause(), !0) : (this.showControls(), a === "up" || a === "down") : (this.showControls(), nav.cur && nav.cur.id === "pl-seek" && (a === "left" || a === "right") ? (this.seekBy(a === "right" ? 1 : -1), !0) : !1);
     }
   };
 
@@ -5751,7 +6192,7 @@
     }
     return JSON.stringify({ app: "tivi", v: 1, saved: Date.now(), data });
   }
-  function apply(text) {
+  function apply2(text) {
     let o;
     try {
       o = JSON.parse(text);
@@ -5892,7 +6333,7 @@
       m.attachment && m.attachment.url && (body = await xhr("GET", m.attachment.url, null, 6e4));
       let txt = body && open(s.key, body.trim());
       if (!txt) continue;
-      let o = apply(txt);
+      let o = apply2(txt);
       return xhr("POST", RELAY + s.topic + "-ok", seal(s.key, JSON.stringify({ ok: !0 }))), o;
     }
     throw new Error("Nothing found for this code. Check the number, and that the other TV is still showing it (codes work for an hour).");
@@ -6012,7 +6453,7 @@
   }
 
   // src/js/updates.js
-  var BUNDLE = "3.4.0", shell = () => window.tiviShell || null;
+  var BUNDLE = "3.5.1", shell = () => window.tiviShell || null;
   function appVersion() {
     return shell() && shell().version || BUNDLE;
   }
@@ -6112,7 +6553,7 @@
     let r = await post("/api/tv/register", device());
     return r.status === 200 && r.j && r.j.id && r.j.key ? (ls.set("tvReg", { id: r.j.id, key: r.j.key }), !0) : !1;
   }
-  function apply2(res) {
+  function apply3(res) {
     let before = getPlaylists(), act = activePlaylist(), want = res.blocked ? [] : res.playlists || [], list = [], out = { added: [], removed: [], changed: [], activeChanged: !1, activeRemoved: !1, hadNone: !before.length };
     return before.forEach((p) => {
       if (!p.managed) return list.push(p);
@@ -6144,7 +6585,7 @@
       }
       if (r.status !== 200 || !r.j)
         return last = { t: Date.now(), ok: !1, n: last.n }, null;
-      let out = apply2(r.j);
+      let out = apply3(r.j);
       return out.label = r.j.label || "", out.blocked = !!r.j.blocked, last = { t: Date.now(), ok: !0, n: (r.j.playlists || []).length, label: out.label, blocked: out.blocked }, hooks && hooks(out), subs.forEach((f) => {
         try {
           f(out);
@@ -6166,8 +6607,8 @@
 
   // src/js/screens/setup.js
   var DEFAULT_SERVER = "";
-  function setupScreen(app2, params) {
-    let edit = params && params.edit, lg = edit ? parseLogin(edit.url) : null, f = {
+  function setupScreen(app2, params2) {
+    let edit = params2 && params2.edit, lg = edit ? parseLogin(edit.url) : null, f = {
       mode: edit && !lg ? "url" : "login",
       name: edit ? edit.name : getPlaylists().length ? "Playlist " + (getPlaylists().length + 1) : "Home",
       url: edit ? edit.url : "",
@@ -6269,10 +6710,10 @@
       }
     };
   }
-  function importingScreen(app2, params) {
-    let pl = params.pl, root, dead = !1;
+  function importingScreen(app2, params2) {
+    let pl = params2.pl, root, dead = !1;
     async function run2() {
-      if (parseLogin(pl.url) && !pl.cats && !params.picked) return app2.go("pick", { pl }, { reset: !0 });
+      if (parseLogin(pl.url) && !pl.cats && !params2.picked) return app2.go("pick", { pl }, { reset: !0 });
       let bar = root.querySelector("#imp-bar"), lab2 = root.querySelector("#imp-lab"), pc = root.querySelector("#imp-pc");
       try {
         await openPlaylist(pl);
@@ -6507,8 +6948,8 @@
 
   // src/js/screens/live.js
   var PREV = [1162, 148, 698, 393];
-  function liveScreen(app2, params) {
-    let root, groups = [], gi = 0, chans = [], ci = 0, gvl, cvl, reorder = null, numBuf = "", numT, restore = { gi: null, ci: null, group: params && params.group };
+  function liveScreen(app2, params2) {
+    let root, groups = [], gi = 0, chans = [], ci = 0, gvl, cvl, reorder = null, numBuf = "", numT, restore = { gi: null, ci: null, group: params2 && params2.group };
     function chRow(i2, st) {
       let c = chans[i2], nn = epgNow(c), now = nn && nn.now, p = now ? clamp((Date.now() - now[0]) / (now[1] - now[0]) * 100, 0, 100) : 0, lift = reorder && reorder.lift === i2, playing2 = player.mode === "preview" && player.cur === c;
       return '<div class="chr' + (lift ? " lift" : "") + (playing2 ? " playing" : "") + '" data-f data-vi="' + i2 + '" style="' + st + 'height:82px"><span class="num">' + (reorder ? i2 + 1 : c.num) + "</span>" + (health(c.id) === 0 ? '<span class="dead-dot" title="Not working"></span>' : "") + logoTile(c, 56) + '<div class="fill"><div class="nm ell row"><span class="ell">' + esc(c.name) + "</span>" + (playing2 ? '<span class="badge" style="margin-left:10px;font-size:13px">LIVE</span>' : "") + (isFav(c.id) ? '<span class="fav">' + ic("heartf", 20) + "</span>" : "") + '</div><div class="pg ell">' + esc(now ? now[2] : nn && nn.next ? "Next: " + nn.next[2] : c.group) + "</div>" + (now ? '<div class="bar"><i style="width:' + p + '%"></i></div>' : "") + "</div>" + (lift ? '<span style="color:var(--acc);display:flex;flex-direction:column">' + ic("up", 24) + ic("down", 24) + "</span>" : reorder ? '<span class="grip">' + ic("grip", 26) + "</span>" : "") + "</div>";
@@ -6569,8 +7010,8 @@
       let c = chans.splice(from, 1)[0];
       chans.splice(to, 0, c), reorder.lift = ci = to, cvl.index = to, cvl.render(!0), cvl.focusIndex(to);
     }
-    function endReorder(save) {
-      save ? (setChannelOrder(groups[gi], chans.map((c) => c.id)), toast("Channel order saved", "check")) : chans = reorder.orig, reorder = null, root.querySelector("#live-title").textContent = "Live TV", cvl.refresh(chans.length, save ? ci : Math.min(ci, chans.length - 1)), info();
+    function endReorder(save2) {
+      save2 ? (setChannelOrder(groups[gi], chans.map((c) => c.id)), toast("Channel order saved", "check")) : chans = reorder.orig, reorder = null, root.querySelector("#live-title").textContent = "Live TV", cvl.refresh(chans.length, save2 ? ci : Math.min(ci, chans.length - 1)), info();
     }
     return {
       sidebarKey: "live",
@@ -6640,27 +7081,27 @@
   }
 
   // src/js/screens/folders.js
-  function foldersScreen(app2, params) {
-    let first = params && params.first, root, vl, order, hidden, filter = "all", view = [], lift = -1, counts = {};
+  function foldersScreen(app2, params2) {
+    let first = params2 && params2.first, root, vl, order2, hidden, filter = "all", view = [], lift = -1, counts = {};
     function rebuildView() {
-      view = order.filter((g) => filter === "all" ? !0 : filter === "shown" ? !hidden[g] : hidden[g]);
+      view = order2.filter((g) => filter === "all" ? !0 : filter === "shown" ? !hidden[g] : hidden[g]);
     }
     function item(i2, st) {
       let g = view[i2], off = hidden[g], fp = folderParts(g), fic = folderIcon(g), fc = folderColor(g);
       return '<div class="fold' + (off ? " off" : "") + (lift === i2 ? " lift" : "") + '" data-f data-vi="' + i2 + '" style="' + st + "width:530px;height:84px" + (fc ? ";box-shadow:inset 5px 0 0 " + fc : "") + '"><span class="grip">' + ic(lift === i2 ? "up" : "grip", 24) + "</span>" + (fic ? '<span class="ffi" style="color:' + (fc || "#C9CFDA") + '">' + ic(fic, 26) + "</span>" : "") + '<div class="fill"><div class="t ell">' + (fp.code ? '<b class="fcode">' + esc(fp.code) + "</b>" : "") + esc(fp.name) + '</div><div class="s">' + (isPinned(g) ? "Pinned \xB7 " : "") + fmtNum(counts[g] || 0) + " channels" + (off ? " \xB7 hidden" : "") + '</div></div><span class="tog' + (off ? "" : " on") + '"></span></div>';
     }
     function summary() {
-      let n = order.filter((g) => !hidden[g]).length;
-      root.querySelector("#fold-save").innerHTML = ic("check", 24) + "Save \xB7 " + n + " shown", root.querySelector("#fold-chips").innerHTML = [["all", "All " + order.length], ["shown", "Shown " + n], ["hidden", "Hidden " + (order.length - n)]].map((c) => '<span class="chip' + (filter === c[0] ? " on" : "") + '" data-f data-filter="' + c[0] + '">' + c[1] + "</span>").join("");
+      let n = order2.filter((g) => !hidden[g]).length;
+      root.querySelector("#fold-save").innerHTML = ic("check", 24) + "Save \xB7 " + n + " shown", root.querySelector("#fold-chips").innerHTML = [["all", "All " + order2.length], ["shown", "Shown " + n], ["hidden", "Hidden " + (order2.length - n)]].map((c) => '<span class="chip' + (filter === c[0] ? " on" : "") + '" data-f data-filter="' + c[0] + '">' + c[1] + "</span>").join("");
     }
-    function save() {
-      state.hiddenGroups = order.filter((g) => hidden[g]), state.groupOrder = order.slice(), saveState(!0), toast("Folders saved", "check"), first ? app2.goStart() : app2.back();
+    function save2() {
+      state.hiddenGroups = order2.filter((g) => hidden[g]), state.groupOrder = order2.slice(), saveState(!0), toast("Folders saved", "check"), first ? app2.goStart() : app2.back();
     }
     return {
       sidebarKey: "live",
       noSidebar: first,
       mount(el2) {
-        root = el2, order = liveGroupsAll(), hidden = {}, (state.hiddenGroups || []).forEach((g) => hidden[g] = 1), counts = {}, cat.data.live.forEach((c) => counts[c.group] = (counts[c.group] || 0) + 1), rebuildView();
+        root = el2, order2 = liveGroupsAll(), hidden = {}, (state.hiddenGroups || []).forEach((g) => hidden[g] = 1), counts = {}, cat.data.live.forEach((c) => counts[c.group] = (counts[c.group] || 0) + 1), rebuildView();
         let left = first ? 130 : 190;
         el2.innerHTML = '<div class="scr"><div class="main" style="left:' + left + 'px"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 class="title">' + (first ? "Choose your folders" : "Live TV folders") + '</h1><p class="m" style="margin:10px 0 0;font-size:24px">Pick the live TV folders you want to see. Hidden ones stay out of the guide.</p></div><div class="row"><button class="btn" data-f data-act="all">Show all</button><button class="btn" data-f data-act="none">Hide all</button><button class="btn pri" data-f data-act="save" id="fold-save" style="margin-right:0"></button></div></div><div class="chips" id="fold-chips" style="margin:24px 0 10px"></div><div id="fold-grid" style="position:absolute;left:-30px;top:196px;width:' + (1920 - left) + 'px;height:770px"></div></div>' + hints([["OK", "Show / hide"], ["red", "Rename, colour, icon, pin"], ["yellow", "Move folder"], ["green", "Save"]]).replace('kbd-hints"', 'kbd-hints" style="left:' + left + 'px"') + "</div>", vl = new VList(el2.querySelector("#fold-grid"), { count: view.length, cols: 3, colW: 566, rowH: 104, height: 770, padTop: 14, padLeft: 30, render: item }), summary(), view.length ? vl.focusIndex(0) : nav.focus(el2.querySelector('[data-act="save"]'));
       },
@@ -6672,19 +7113,19 @@
           else if (a === "up") to = lift - 3;
           else if (a === "down") to = lift + 3;
           else return (a === "ok" || a === "yellow" || a === "back") && (lift = -1, vl.render(!0), nav.focus(vl.el_(vl.index), { silent: !0 })), !0;
-          to = clamp(to, 0, order.length - 1);
-          let g = order.splice(lift, 1)[0];
-          return order.splice(to, 0, g), lift = to, rebuildView(), vl.index = to, vl.render(!0), vl.focusIndex(to), !0;
+          to = clamp(to, 0, order2.length - 1);
+          let g = order2.splice(lift, 1)[0];
+          return order2.splice(to, 0, g), lift = to, rebuildView(), vl.index = to, vl.render(!0), vl.focusIndex(to), !0;
         }
         if (a === "yellow" && vl.hasFocus())
           return filter !== "all" ? (toast("Switch to All to move folders"), !0) : (lift = vl.index, vl.render(!0), nav.focus(vl.el_(lift), { silent: !0 }), !0);
         if (a === "red" && vl.hasFocus()) {
           let g = view[vl.index];
           return folderMenu(g).then((ch) => {
-            root && (ch && ((state.hiddenGroups || []).forEach((x2) => hidden[x2] = 1), order = order.filter(isPinned).sort((a2, b) => state.folderMeta[a2].pin - state.folderMeta[b].pin).concat(order.filter((x2) => !isPinned(x2))), rebuildView(), summary()), vl.refresh(view.length, Math.max(0, view.indexOf(g))), vl.focusIndex(Math.max(0, view.indexOf(g))));
+            root && (ch && ((state.hiddenGroups || []).forEach((x2) => hidden[x2] = 1), order2 = order2.filter(isPinned).sort((a2, b) => state.folderMeta[a2].pin - state.folderMeta[b].pin).concat(order2.filter((x2) => !isPinned(x2))), rebuildView(), summary()), vl.refresh(view.length, Math.max(0, view.indexOf(g))), vl.focusIndex(Math.max(0, view.indexOf(g))));
           }), !0;
         }
-        return a === "green" ? (save(), !0) : !1;
+        return a === "green" ? (save2(), !0) : !1;
       },
       onSelect(el2) {
         let act = el2.getAttribute("data-act"), f = el2.getAttribute("data-filter");
@@ -6693,17 +7134,17 @@
           return;
         }
         if (act === "all" || act === "none") {
-          order.forEach((g) => hidden[g] = act === "none" ? 1 : 0), rebuildView(), vl.refresh(view.length), summary();
+          order2.forEach((g) => hidden[g] = act === "none" ? 1 : 0), rebuildView(), vl.refresh(view.length), summary();
           return;
         }
-        if (act === "save") return save();
+        if (act === "save") return save2();
         if (vl.el.contains(el2)) {
           let g = view[+el2.getAttribute("data-vi")];
           hidden[g] = hidden[g] ? 0 : 1, vl.render(!0), nav.focus(vl.el_(vl.index), { silent: !0 }), summary();
         }
       },
       onBack() {
-        return first ? (save(), !0) : !1;
+        return first ? (save2(), !0) : !1;
       }
     };
   }
@@ -6731,9 +7172,9 @@
   }
 
   // src/js/screens/guide.js
-  var HALF = 18e5, SPAN = 3 * 36e5, W2 = 1390, ROWS = 6, ROWH = 90, PX = W2 / SPAN;
-  function guideScreen(app2, params) {
-    let root, group = params && params.group || ALL, list = [], ci = 0, rtop = 0, ft = Date.now(), win = 0, floorHalf = (t) => Math.floor(t / HALF) * HALF;
+  var HALF = 18e5, SPAN = 3 * 36e5, W3 = 1390, ROWS = 6, ROWH = 90, PX = W3 / SPAN;
+  function guideScreen(app2, params2) {
+    let root, group = params2 && params2.group || ALL, list = [], ci = 0, rtop = 0, ft = Date.now(), win = 0, floorHalf = (t) => Math.floor(t / HALF) * HALF;
     function blocks(ch, a, b) {
       let ps = progsBetween(cat.epg, ch.id, a, b), out = [], t = a;
       if (ps.forEach((p) => {
@@ -6764,7 +7205,7 @@
       let fp = progAt(ci, ft);
       for (let r = rtop; r < Math.min(list.length, rtop + ROWS); r++) {
         let ch = list[r];
-        h += '<div class="gd-row" style="top:' + (r - rtop) * ROWH + 'px"><div class="gd-ch"><span class="num">' + ch.num + "</span>" + logoTile(ch, 52) + '<span class="n ell" style="max-width:150px">' + esc(ch.name) + '</span></div><div style="position:absolute;left:280px;top:0;width:' + W2 + 'px;height:90px;overflow:hidden">', blocks(ch, a, b).forEach((p) => {
+        h += '<div class="gd-row" style="top:' + (r - rtop) * ROWH + 'px"><div class="gd-ch"><span class="num">' + ch.num + "</span>" + logoTile(ch, 52) + '<span class="n ell" style="max-width:150px">' + esc(ch.name) + '</span></div><div style="position:absolute;left:280px;top:0;width:' + W3 + 'px;height:90px;overflow:hidden">', blocks(ch, a, b).forEach((p) => {
           let s = Math.max(p[0], a), e = Math.min(p[1], b), x2 = Math.round((s - a) * PX), w = Math.round((e - s) * PX) - 6;
           if (w < 4) return;
           let isF = r === ci && fp && p[0] === fp[0], cls = p[4] ? "empty" : p[1] <= now ? "past" + (canCatchup(ch) && p[0] > now - ch.catchup * 864e5 ? " cu" : "") : p[0] <= now ? "now" : "";
@@ -6797,7 +7238,7 @@
     function jump(t) {
       ft = t, win = floorHalf(t) - (t - floorHalf(t) < HALF / 2 ? HALF : 0), win > t && (win = floorHalf(t)), draw();
     }
-    function load(g) {
+    function load2(g) {
       group = g, list = channelsIn(g), ci = 0, rtop = 0, root.querySelector("#gd-folder").innerHTML = ic("folder", 20) + " " + esc(g) + " \u25BE";
     }
     function select() {
@@ -6827,7 +7268,7 @@
         });
         let now = Date.now(), days = (settings.epgPastDays >= 1 ? [["y1", "Yesterday"]] : []).concat([["now", "Now"], ["tonight", "Tonight"]]);
         for (let d = 1; d <= 3; d++) days.push(["d" + d, d === 1 ? "Tomorrow" : dayShort(now + d * 864e5)]);
-        el2.innerHTML = '<div class="scr"><div class="main" style="bottom:30px"><div class="row" style="justify-content:space-between;height:62px;margin-bottom:22px"><h1 class="title">TV Guide</h1><div class="row" id="gd-chips">' + days.map((d) => '<span class="chip" data-f data-day="' + d[0] + '">' + d[1] + "</span>").join("") + '<span class="chip" data-f data-act="folder" id="gd-folder" style="margin:0 0 0 14px"></span></div></div><div class="row" id="gd-info" style="padding:24px 30px;border-radius:22px;background:linear-gradient(110deg,#13243C 0%,#121722 55%);height:150px;margin-bottom:22px"></div><div id="gd-grid" data-zone style="position:relative"></div>' + (cat.epg ? "" : '<div class="m" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:24px">No TV guide loaded yet. Add a guide (EPG) link to your playlist in Settings.</div>') + "</div>" + hints([["\u25B2\u25BC", "Channels"], ["\u25C0 \u25B6", "Time"], ["CH \u25B2\u25BC", "Page"], ["OK", "Watch, catch up or remind"], ["green", "Jump to now"]]) + "</div>", liveGroupsVisible().indexOf(group) < 0 && (group = ALL), load(group), player.cur && list.indexOf(player.cur) >= 0 && (ci = list.indexOf(player.cur)), ensureRow(), jump(Date.now());
+        el2.innerHTML = '<div class="scr"><div class="main" style="bottom:30px"><div class="row" style="justify-content:space-between;height:62px;margin-bottom:22px"><h1 class="title">TV Guide</h1><div class="row" id="gd-chips">' + days.map((d) => '<span class="chip" data-f data-day="' + d[0] + '">' + d[1] + "</span>").join("") + '<span class="chip" data-f data-act="folder" id="gd-folder" style="margin:0 0 0 14px"></span></div></div><div class="row" id="gd-info" style="padding:24px 30px;border-radius:22px;background:linear-gradient(110deg,#13243C 0%,#121722 55%);height:150px;margin-bottom:22px"></div><div id="gd-grid" data-zone style="position:relative"></div>' + (cat.epg ? "" : '<div class="m" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:24px">No TV guide loaded yet. Add a guide (EPG) link to your playlist in Settings.</div>') + "</div>" + hints([["\u25B2\u25BC", "Channels"], ["\u25C0 \u25B6", "Time"], ["CH \u25B2\u25BC", "Page"], ["OK", "Watch, catch up or remind"], ["green", "Jump to now"]]) + "</div>", liveGroupsVisible().indexOf(group) < 0 && (group = ALL), load2(group), player.cur && list.indexOf(player.cur) >= 0 && (ci = list.indexOf(player.cur)), ensureRow(), jump(Date.now());
         let f = root.querySelector(".gd-p.focused");
         nav.focus(f || nav.first(el2));
       },
@@ -6873,7 +7314,7 @@
         }
         if (el2.getAttribute("data-act") === "folder") {
           let v = await dialog({ title: "Show folder", options: liveGroupsVisible().map((g) => ({ label: g, value: g, on: g === group })) });
-          v && (load(v), jump(ft), nav.focus(root.querySelector(".gd-p.focused")));
+          v && (load2(v), jump(ft), nav.focus(root.querySelector(".gd-p.focused")));
           return;
         }
         el2.classList.contains("gd-p") && select();
@@ -6956,8 +7397,8 @@
 
   // src/js/screens/vod.js
   var SORTS = [["list", "Playlist order"], ["az", "A\u2013Z"], ["new", "Newest first"], ["year", "Year"], ["rating", "Top rated"]];
-  function vodScreen(app2, params) {
-    let kind = params.kind, cinema = settings.vodLayout !== "grid", motion = settings.vodFx || "light", full = motion === "full", PW = cinema ? 184 : 212, PH = cinema ? 276 : 318, COLS2 = cinema ? 8 : 7, COLW = cinema ? 207 : 238, GRID_TOP = cinema ? 530 : 150, root, vl, chips = [], cur2 = 0, items = [], sort = 0, idx = 0, enterUntil = 0, enterDir = 0, heroId = null, layer = 0, infoT = 0, kbN = 0;
+  function vodScreen(app2, params2) {
+    let kind = params2.kind, cinema = settings.vodLayout !== "grid", motion = settings.vodFx || "light", full = motion === "full", PW = cinema ? 184 : 212, PH = cinema ? 276 : 318, COLS2 = cinema ? 8 : 7, COLW = cinema ? 207 : 238, GRID_TOP = cinema ? 530 : 150, root, vl, chips = [], cur2 = 0, items = [], sort = 0, idx = 0, enterUntil = 0, enterDir = 0, heroId = null, layer = 0, infoT = 0, kbN = 0;
     function source() {
       let l = kind === "series" ? cat.data.series : cat.data.movies, hid = {}, any = !1;
       cat.data.groups[kind].forEach((g) => {
@@ -7092,11 +7533,11 @@
     return {
       sidebarKey: kind,
       mount(el2) {
-        if (root = el2, chips = buildChips(), cur2 >= chips.length && (cur2 = 0), params.focusId) {
+        if (root = el2, chips = buildChips(), cur2 >= chips.length && (cur2 = 0), params2.focusId) {
           let cw = chips.findIndex((c) => c.id === "_cw");
           cw >= 0 && (cur2 = cw), compute();
-          let i2 = items.findIndex((x2) => x2.id === params.focusId);
-          i2 < 0 && (cur2 = 0, compute(), i2 = items.findIndex((x2) => x2.id === params.focusId)), idx = i2 >= 0 ? i2 : 0, params.focusId = null;
+          let i2 = items.findIndex((x2) => x2.id === params2.focusId);
+          i2 < 0 && (cur2 = 0, compute(), i2 = items.findIndex((x2) => x2.id === params2.focusId)), idx = i2 >= 0 ? i2 : 0, params2.focusId = null;
         }
         compute(), enter(0), heroId = null, document.body.classList.toggle("vod-full", full), document.body.classList.toggle("vod-still", motion === "off");
         let top = '<div class="row" style="justify-content:space-between;height:62px;position:relative;z-index:4"><div class="row"><h1 class="title">' + (kind === "series" ? "Series" : "Movies") + '</h1><span class="sub" id="vod-count">' + fmtNum(items.length) + ' titles</span></div><div class="row"><span class="chip" data-f data-act="sort">Sort: ' + SORTS[sort][1] + '</span><span class="chip" data-f data-act="layout">' + ic(cinema ? "list" : "movies", 20) + (cinema ? " Grid" : " Cinema") + '</span><span class="chip" data-f data-act="search" style="margin-right:0">' + ic("search", 20) + " Search</span></div></div>";
@@ -7184,6 +7625,12 @@
   }
 
   // src/js/screens/detail.js
+  var trickT = 0;
+  function trickSoon(id, url) {
+    clearTimeout(trickT), trickT = setTimeout(() => {
+      player.mode !== "vod" && player.mode !== "live" && player.spareConn() && prepare(id, url);
+    }, 1500);
+  }
   function infoHtml(inf, w, lines) {
     if (!inf || inf.none) return "";
     let h = "";
@@ -7201,8 +7648,8 @@
   function backdrop(it, w) {
     return '<div class="hero-bg" style="width:' + (w || 1300) + 'px;height:1080px">' + art(it.name, 1300) + (it.logo ? img(thumb(it.logo, "w154"), "blur") + img(thumb(it.logo, "w500"), "post") : "") + '</div><div class="hero-fade"></div>';
   }
-  function movieScreen(app2, params) {
-    let m = params.item, root, more = [], lastKey = null;
+  function movieScreen(app2, params2) {
+    let m = params2.item, root, more = [], lastKey = null;
     function metaHtml() {
       let p = getProgress(m.id);
       return infoMeta(m.info, p && p.dur, m.year, m.group) + (p && p.done ? '<span style="color:#30A46C;display:inline-flex;align-items:center">' + ic("check", 22) + "&nbsp;Watched</span>" : "");
@@ -7222,13 +7669,13 @@
         let p = getProgress(m.id), resumable = p && !p.done && p.pos > 30;
         more = similar(m, "movies", 14), el2.innerHTML = '<div class="scr det">' + backdrop(m) + '<div class="main hero" style="top:80px"><div class="eyebrow" style="color:var(--mut)">Movies \xB7 ' + esc(m.group) + '</div><h1 style="font-size:' + (m.name.length > 22 ? 64 : 80) + 'px;max-width:1050px">' + esc(m.name) + '</h1><div class="meta" id="mv-meta">' + metaHtml() + '</div><div id="mv-info">' + infoHtml(m.info, 1e3) + "</div>" + (resumable ? '<div style="max-width:520px;margin:18px 0 28px"><div class="row" style="justify-content:space-between;font-size:20px;margin-bottom:10px"><span>Resume from ' + fmtTime(p.pos) + '</span><span class="m">' + fmtLeft(p.dur - p.pos) + '</span></div><div class="bar"><i style="width:' + pct(p) + '%"></i></div></div>' : '<div style="height:20px"></div>') + '<div class="row"><button class="btn pri" data-f data-act="play" data-key="play">' + ic("play", 22) + (resumable ? "Resume" : "Play") + "</button>" + (resumable || p && p.done ? '<button class="btn" data-f data-act="restart" data-key="restart">' + ic("restart", 24) + "Start over</button>" : "") + '<button class="btn" data-f data-act="list" data-key="list">' + ic(inMyList(m.id) ? "heartf" : "heart", 24) + "Favourite</button>" + (p ? '<button class="btn" data-f data-act="unwatch" data-key="unwatch">' + (p.done ? "Mark unwatched" : "Mark watched") + "</button>" : "") + "</div>" + (more.length ? '<section data-zone style="position:absolute;left:0;right:-60px;top:600px"><h2 class="sect" style="font-size:30px">More like this</h2><div class="prow" data-scroll="x" data-pad="80">' + more.map((x2, i2) => poster(x2, { w: 180, h: 270, attrs: 'data-act="more" data-i="' + i2 + '" data-key="m' + i2 + '"', prog: pct(getProgress(x2.id)) })).join("") + "</div></section>" : "") + "</div></div>";
         let back = lastKey && el2.querySelector('[data-key="' + lastKey + '"]');
-        nav.focus(back || el2.querySelector('[data-act="play"]')), !m.info && canGetInfo(cat.pl, m) ? movieInfo(cat.pl, m).then(() => {
+        nav.focus(back || el2.querySelector('[data-act="play"]')), trickSoon(m.id, m.url), !m.info && canGetInfo(cat.pl, m) ? movieInfo(cat.pl, m).then(() => {
           !root || !root.querySelector("#mv-info") || (root.querySelector("#mv-info").innerHTML = infoHtml(m.info, 1e3), root.querySelector("#mv-meta").innerHTML = metaHtml(), addTrailer(), m.info && m.info.backdrop ? setBackdrop(m.info.backdrop) : m.info && m.info.poster && !m.logo && root.querySelector(".hero-bg").insertAdjacentHTML("beforeend", img(thumb(m.info.poster, "w154"), "blur") + img(thumb(m.info.poster, "w500"), "post")));
         }).catch(() => {
         }) : (addTrailer(), m.info && m.info.backdrop && setBackdrop(m.info.backdrop));
       },
       unmount() {
-        lastKey = nav.cur && nav.cur.getAttribute("data-key"), root = null;
+        lastKey = nav.cur && nav.cur.getAttribute("data-key"), root = null, clearTimeout(trickT);
       },
       // RED anywhere on the page (except on another poster): this film is a favourite on/off.
       favItem() {
@@ -7253,8 +7700,8 @@
       }
     };
   }
-  function showScreen(app2, params) {
-    let sh = params.item, root, seasons = [], si = 0, eps = [], vl, more = [], epIdx = null, seenBefore = state.epSeen && state.epSeen[sh.id] != null ? state.epSeen[sh.id] : null, isNew = (e) => seenBefore != null && sh.eps.indexOf(e) >= seenBefore;
+  function showScreen(app2, params2) {
+    let sh = params2.item, root, seasons = [], si = 0, eps = [], vl, more = [], epIdx = null, seenBefore = state.epSeen && state.epSeen[sh.id] != null ? state.epSeen[sh.id] : null, isNew = (e) => seenBefore != null && sh.eps.indexOf(e) >= seenBefore;
     function epRow(i2, st) {
       let e = eps[i2], p = getProgress(e.id), done = p && p.done, state_ = done ? "Watched" : p && p.pos > 30 ? fmtLeft(p.dur - p.pos) : p && p.dur ? Math.round(p.dur / 60) + " min" : "";
       return '<div class="ep" data-f data-vi="' + i2 + '" style="' + st + 'height:152px"><div class="th">' + art(sh.name + e.e, 220) + img(thumb(e.logo || sh.logo, "w300")) + '<div class="bar"><i style="width:' + (done ? 100 : pct(p)) + '%"></i></div></div><div class="fill"><div class="en">EPISODE ' + e.e + (isNew(e) ? ' <span class="new-b">NEW</span>' : "") + '</div><div class="et ell">' + esc(e.t && e.t !== sh.name ? e.t : "Episode " + e.e) + '</div><div class="es">' + esc(state_) + "</div></div>" + (done ? '<span class="ok">' + ic("check", 26) + "</span>" : "") + "</div>";
@@ -7289,7 +7736,9 @@
         let s = {};
         sh.eps.forEach((e) => s[e.s] = 1), seasons = Object.keys(s).map(Number).sort((a, b) => a - b);
         let r = resumeEpisode(sh);
-        if (epIdx == null && (si = Math.max(0, seasons.indexOf(r.ep.s))), more = similar(sh, "series", 8), markSeen(sh), el2.innerHTML = '<div class="scr det"><div class="hero-bg" style="width:1920px;height:600px">' + art(sh.name, 1920) + (sh.logo ? img(thumb(sh.logo, "w154"), "blur") : "") + '</div><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#07090E 22%,rgba(7,9,14,.35) 70%),linear-gradient(0deg,#07090E 48%,rgba(7,9,14,0) 85%)"></div><div class="main"><section style="position:absolute;left:0;top:14px;width:620px"><div class="eyebrow" style="color:var(--mut)">Series \xB7 ' + esc(sh.group) + '</div><h1 class="h" style="margin:14px 0 14px;font-size:' + (sh.name.length > 16 ? 58 : 72) + 'px;font-weight:800;line-height:.98">' + esc(sh.name) + '</h1><div class="meta">' + (sh.info && sh.info.rating ? '<span class="rate">\u2605 ' + sh.info.rating.toFixed(1) + "</span>" : "") + (sh.info && sh.info.year ? "<span>" + sh.info.year + "</span>" : "") + "<span>" + seasons.length + (seasons.length === 1 ? " season" : " seasons") + "</span><span>" + sh.eps.length + " episodes</span></div>" + infoHtml(sh.info || (sh.plot ? { plot: sh.plot } : null), 600, 3) + upNextHtml() + '<div class="row"><button class="btn pri" data-f data-act="resume">' + ic("play", 22) + (r.p && !r.again ? "Resume" : "Play") + " S" + r.ep.s + " E" + r.ep.e + '</button><button class="btn icon" data-f data-act="list" aria-label="Favourite">' + ic(inMyList(sh.id) ? "heartf" : "heart", 26) + "</button></div>" + (more.length ? '<h2 class="h" style="margin:34px 0 14px;font-size:26px;font-weight:600">You might also like</h2><div class="prow" data-scroll="x" data-zone data-pad="40" style="margin:0 -20px;padding:12px 20px 30px">' + more.map((x2, i2) => poster(x2, { w: 130, h: 195, attrs: 'data-act="more" data-i="' + i2 + '"' })).join("") + "</div>" : "") + '</section><section style="position:absolute;left:680px;right:0;top:40px;bottom:0"><div class="chips" data-scroll="x" data-zone style="margin:0 -6px 6px">' + seasons.map((n, i2) => '<span class="chip' + (i2 === si ? " on" : "") + '" data-f data-season="' + i2 + '">Season ' + n + "</span>").join("") + '</div><div class="m" id="sh-sum" style="font-size:20px;margin:8px 0 14px"></div><div id="sh-eps" style="position:absolute;left:-10px;right:0;top:120px;bottom:0;padding:0 10px"></div></section></div></div>', vl = new VList(el2.querySelector("#sh-eps"), { count: 0, rowH: 166, height: 860, padTop: 8, padBottom: 40, margin: 20, render: epRow, onFocus: (i2) => epIdx = i2 }), loadSeason(si), epIdx != null) vl.focusIndex(epIdx);
+        if (epIdx == null && (si = Math.max(0, seasons.indexOf(r.ep.s))), more = similar(sh, "series", 8), markSeen(sh), el2.innerHTML = '<div class="scr det"><div class="hero-bg" style="width:1920px;height:600px">' + art(sh.name, 1920) + (sh.logo ? img(thumb(sh.logo, "w154"), "blur") : "") + '</div><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#07090E 22%,rgba(7,9,14,.35) 70%),linear-gradient(0deg,#07090E 48%,rgba(7,9,14,0) 85%)"></div><div class="main"><section style="position:absolute;left:0;top:14px;width:620px"><div class="eyebrow" style="color:var(--mut)">Series \xB7 ' + esc(sh.group) + '</div><h1 class="h" style="margin:14px 0 14px;font-size:' + (sh.name.length > 16 ? 58 : 72) + 'px;font-weight:800;line-height:.98">' + esc(sh.name) + '</h1><div class="meta">' + (sh.info && sh.info.rating ? '<span class="rate">\u2605 ' + sh.info.rating.toFixed(1) + "</span>" : "") + (sh.info && sh.info.year ? "<span>" + sh.info.year + "</span>" : "") + "<span>" + seasons.length + (seasons.length === 1 ? " season" : " seasons") + "</span><span>" + sh.eps.length + " episodes</span></div>" + infoHtml(sh.info || (sh.plot ? { plot: sh.plot } : null), 600, 3) + upNextHtml() + '<div class="row"><button class="btn pri" data-f data-act="resume">' + ic("play", 22) + (r.p && !r.again ? "Resume" : "Play") + " S" + r.ep.s + " E" + r.ep.e + '</button><button class="btn icon" data-f data-act="list" aria-label="Favourite">' + ic(inMyList(sh.id) ? "heartf" : "heart", 26) + "</button></div>" + (more.length ? '<h2 class="h" style="margin:34px 0 14px;font-size:26px;font-weight:600">You might also like</h2><div class="prow" data-scroll="x" data-zone data-pad="40" style="margin:0 -20px;padding:12px 20px 30px">' + more.map((x2, i2) => poster(x2, { w: 130, h: 195, attrs: 'data-act="more" data-i="' + i2 + '"' })).join("") + "</div>" : "") + '</section><section style="position:absolute;left:680px;right:0;top:40px;bottom:0"><div class="chips" data-scroll="x" data-zone style="margin:0 -6px 6px">' + seasons.map((n, i2) => '<span class="chip' + (i2 === si ? " on" : "") + '" data-f data-season="' + i2 + '">Season ' + n + "</span>").join("") + '</div><div class="m" id="sh-sum" style="font-size:20px;margin:8px 0 14px"></div><div id="sh-eps" style="position:absolute;left:-10px;right:0;top:120px;bottom:0;padding:0 10px"></div></section></div></div>', vl = new VList(el2.querySelector("#sh-eps"), { count: 0, rowH: 166, height: 860, padTop: 8, padBottom: 40, margin: 20, render: epRow, onFocus: (i2) => {
+          epIdx = i2, eps[i2] && trickSoon(eps[i2].id, eps[i2].url);
+        } }), trickSoon(r.ep.id, r.ep.url), loadSeason(si), epIdx != null) vl.focusIndex(epIdx);
         else {
           let k = eps.indexOf(r.ep);
           k >= 0 ? vl.focusIndex(k) : nav.focus(el2.querySelector('[data-act="resume"]'));
@@ -7460,7 +7909,7 @@
         h = head("Language \xB7 Gjuha", "Menus and buttons in English or Albanian. Channel, film and programme names stay as your provider sends them.") + optRow(LANGS, "lang", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Text size</div>' + optRow(TXT, "textSize", "31%") + '<p class="m" style="margin:14px 0 0;font-size:19px">Makes channel names, lists, details and messages easier to read from the sofa.</p>';
       else if (sel === "saver") {
         let loc = ls.get("ssLoc", null), eb = (t) => '<div class="eyebrow" style="margin:22px 0 12px">' + t + "</div>";
-        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + (settings.ssStyle === "dash" ? eb("Dashboard news") + optRow(NEWS.map((n) => [n[0], n[1]]), "dashNews", "18.5%") + eb("Dashboard football \xB7 OK to turn a league on or off") + LEAGUES.map((l) => '<div class="lrow" data-f data-lg="' + l[0] + '"><div class="fill t">' + l[1] + '</div><span class="tog' + ((settings.dashLeagues || DASH_LG).indexOf(l[0]) >= 0 ? " on" : "") + '"></span></div>').join("") + '<p class="m" style="font-size:18px;margin:8px 0 0">Your teams from Sports alerts are highlighted. Scores come from ESPN.</p>' : "") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Brightness") + optRow(SS_BRIGHT, "ssBright", "23%") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + '<p class="m" style="font-size:19px;margin:10px 0 0">' + (settings.ssNight !== "off" ? "Between these hours it gets darker still, on top of the brightness above." : "Turn it on to make the screen darker at night by itself.") + "</p>" + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
+        h = head("Screensaver", "When the TV stays on the menus with no button pressed, Tivi shows a nightstand clock with the live weather. Any button closes it. It never starts while you watch. For music or radio with the screen dark, choose Sound only in the GREEN Options while watching.") + '<div class="row" style="margin:0 0 6px"><button class="btn pri" data-f data-act="ss-show">' + ic("play", 22) + "Show it now</button></div>" + eb("Start after") + optRow(SS_DELAY, "ssDelay", "14.2%") + eb("Style") + optRow(SS_STYLE, "ssStyle", "23%") + (settings.ssStyle === "dash" ? eb("Dashboard news") + optRow(NEWS.map((n) => [n[0], n[1]]), "dashNews", "23%") + '<p class="m" style="font-size:18px;margin:8px 0 0">\u201CNear you\u201D uses the weather location below.</p>' + eb("Dashboard football \xB7 OK to turn a league on or off") + LEAGUES.map((l) => '<div class="lrow" data-f data-lg="' + l[0] + '"><div class="fill t">' + l[1] + '</div><span class="tog' + ((settings.dashLeagues || DASH_LG).indexOf(l[0]) >= 0 ? " on" : "") + '"></span></div>').join("") + '<p class="m" style="font-size:18px;margin:8px 0 0">Your teams from Sports alerts are highlighted. Scores come from ESPN.</p>' : "") + eb("Temperature") + optRow(SS_UNIT, "ssUnit", "23%") + eb("Weather location") + '<div class="lrow" data-f data-act="ss-city"><div class="fill"><div class="t">' + (settings.ssCity ? esc(settings.ssCity) : "Automatic") + '</div><div class="s">' + (settings.ssCity ? "Press OK to change the city" : "Found from your internet connection" + (loc && loc.key === "auto" && loc.name ? " \xB7 " + esc(loc.name) : "") + ". Press OK to type a city") + "</div></div></div>" + (settings.ssCity ? '<div class="lrow" data-f data-act="ss-auto"><div class="fill t">Use automatic location</div></div>' : "") + eb("Brightness") + optRow(SS_BRIGHT, "ssBright", "23%") + eb("Night dimming") + optRow(SS_NIGHT, "ssNight", "31%") + '<p class="m" style="font-size:19px;margin:10px 0 0">' + (settings.ssNight !== "off" ? "Between these hours it gets darker still, on top of the brightness above." : "Turn it on to make the screen darker at night by itself.") + "</p>" + (settings.ssNight !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">From</div>' + optRow(SS_FROM, "ssNightFrom", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Until</div>' + optRow(SS_TO, "ssNightTo", "23%") : "") + eb("Photo frame") + '<div class="lrow" data-f data-act="ss-photos-see"><div class="fill"><div class="t">Your photos</div><div class="s">' + (photoCount() ? photoCount() + " photos on this TV \xB7 look through, delete, add more" : "No photos yet \xB7 add them from your phone") + '</div></div><span class="m">\u203A</span></div><div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">Add photos from your phone</div><div class="s">Scan a QR code, pick as many photos as you like, send</div></div></div><div class="m" style="font-size:19px;margin:12px 0 8px">Next photo every</div>' + optRow([[10, "10 s"], [20, "20 s"], [60, "1 min"], [300, "5 min"]], "ssPhotoEvery", "23%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Order</div>' + optRow([["shuffle", "Shuffle"], ["newest", "Newest first"]], "ssPhotoOrder", "47%") + eb("World clocks") + cities().map((c, i2) => '<div class="lrow" data-f data-city="' + i2 + '"><div class="fill"><div class="t">' + esc(c) + '</div><div class="s">Press OK to remove</div></div></div>').join("") + (cities().length < 3 ? '<div class="lrow" data-f data-act="ss-city-add"><div class="fill t">+ Add a city</div></div>' : "") + eb("Background sound") + optRow(SOUNDS, "ssSound", "23%") + '<p class="m" style="margin:12px 0 0;font-size:19px">Plays softly while the screensaver is on. Pick one to hear a short sample.</p>' + (settings.ssSound !== "off" ? '<div class="m" style="font-size:19px;margin:12px 0 8px">Volume</div>' + optRow(SOUND_VOL, "ssSoundVol", "31%") + '<div class="m" style="font-size:19px;margin:12px 0 8px">Turn the sound off after</div>' + optRow(SOUND_OFF, "ssSoundOff", "23%") : "") + eb("Fire and rain sound") + optRow(ONOFF, "ssFireSound", "23%") + eb("Prayer times on the Nightstand") + optRow(PRAYER_METHODS, "ssPrayer", "23%") + eb("Calendar on the Nightstand") + '<div class="lrow" data-f data-act="ss-photos"><div class="fill"><div class="t">' + (settings.ssIcs ? "Calendar link added" : "Add a calendar link from your phone") + '</div><div class="s">Google or Apple calendar \u201CiCal\u201D link \xB7 shows your next events under the clock</div></div></div>' + (settings.ssIcs ? '<div class="lrow" data-f data-act="ss-ics-clear"><div class="fill t">Remove calendar link</div></div>' : "");
       } else if (sel === "clock")
         h = head("Clock on screen", "Shows the time in a corner of the screen, over menus and while you watch.") + '<div class="eyebrow" style="margin:6px 0 14px">Show</div>' + optRow(CLK_SHOW, "clockShow", "31%") + '<div class="eyebrow" style="margin:26px 0 14px">Position</div>' + optRow(CLK_POS, "clockPos", "47%") + '<div class="eyebrow" style="margin:26px 0 14px">Style</div>' + optRow(CLK_STYLE, "clockStyle", "23%");
       else if (sel === "preview")
@@ -7496,24 +7945,24 @@
       let d = await usbDrives();
       return d.length ? d.length === 1 ? d[0].label : dialog({ title: "Which USB stick?", options: d.map((x2) => ({ label: x2.label, value: x2.label })) }) : (toast("No USB stick found. Plug one into the TV and try again."), null);
     }
-    async function backupAction(save) {
+    async function backupAction(save2) {
       if (!window.tizen) {
-        save ? (download(collect()), toast("Backup downloaded (preview)", "check")) : toast("Restore works on the TV with a USB stick");
+        save2 ? (download(collect()), toast("Backup downloaded (preview)", "check")) : toast("Restore works on the TV with a USB stick");
         return;
       }
       let drive = await pickDrive();
       if (drive)
         try {
-          if (save)
+          if (save2)
             await writeUsb(drive, collect()), ls.set("lastBackup", Date.now()), toast("Backup saved to the USB stick", "check"), root && (panel(), drawList(), nav.focus(root.querySelector('[data-act="bk-save"]')));
           else {
             let t = await readUsb(drive);
             if (!t) return toast("No " + BACKUP_FILE + " on this USB stick");
             if (!await confirm("Restore this backup?", "Your current playlists, profiles, favourites and settings on this TV will be replaced.", "Restore")) return;
-            apply(t), toast("Restored. Restarting\u2026", "check"), setTimeout(() => location.reload(), 900);
+            apply2(t), toast("Restored. Restarting\u2026", "check"), setTimeout(() => location.reload(), 900);
           }
         } catch (e) {
-          toast((save ? "Backup" : "Restore") + " failed: " + (e.message || e));
+          toast((save2 ? "Backup" : "Restore") + " failed: " + (e.message || e));
         }
     }
     async function plAction(act, id) {
@@ -8026,7 +8475,7 @@
   }
 
   // src/js/screens/profiles.js
-  function profilesScreen(app2, params) {
+  function profilesScreen(app2, params2) {
     let root, osk = null, editing = null, name = "", avatar = (p, size) => '<div class="pf-av" style="width:' + size + "px;height:" + size + "px;background:" + p.color + ";font-size:" + Math.round(size * 0.42) + 'px">' + esc((p.name || "?").charAt(0).toUpperCase()) + "</div>";
     function draw(focusKey) {
       let cards = state.profiles.map((p) => '<div class="pf-card' + (p.id === state.activeProfile ? " cur" : "") + '" data-f data-pf="' + p.id + '">' + avatar(p, 190) + '<div class="pf-n ell">' + esc(p.name) + "</div></div>").join("") + (state.profiles.length < 6 ? '<div class="pf-card" data-f data-pf="new"><div class="pf-av add" style="width:190px;height:190px">' + ic("plus", 70) + '</div><div class="pf-n">Add profile</div></div>' : "");
@@ -8053,11 +8502,11 @@
     async function pick2(id) {
       let cur2 = state.profiles.filter((p) => p.id === state.activeProfile)[0];
       if (cur2 && cur2.kids && id !== cur2.id && settings.pin && await askPin("Enter the PIN", "Leaving a kids profile needs the parental PIN.") !== settings.pin) return toast("Wrong PIN");
-      if (switchProfile(id), toast("Watching as " + state.profiles.filter((p) => p.id === id)[0].name, "check"), params.next === "start") return app2.goStart();
+      if (switchProfile(id), toast("Watching as " + state.profiles.filter((p) => p.id === id)[0].name, "check"), params2.next === "start") return app2.goStart();
       app2.back() || app2.go(app2.homeName(), {}, { reset: !0 }), app2.drawSidebar();
     }
     return {
-      noSidebar: !!params.next,
+      noSidebar: !!params2.next,
       sidebarKey: "profiles",
       mount(el2) {
         root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1200px;height:1200px;left:360px;top:-760px"></div><div class="pf-head" style="position:absolute;left:0;right:0;top:120px;text-align:center"><div class="row" style="justify-content:center">' + LOGO + '</div><h1 class="big" style="font-size:64px;margin:30px 0 8px">Who\u2019s watching?</h1><p class="m" style="font-size:23px;margin:0">Each profile has its own Continue watching and My list.</p></div><div id="pf-row" data-zone class="row" style="position:absolute;left:0;right:0;top:400px;justify-content:center"></div><div id="pf-edit" style="display:none;position:absolute;left:550px;top:440px;width:820px"><div class="row"><div id="pf-edit-t" class="eyebrow" style="margin-right:20px">New profile</div><div class="field editing fill" id="pf-field"></div></div><div id="pf-osk" style="margin-top:16px"></div></div>' + hints([["OK", "Choose"], ["yellow", "Rename"], ["red", "Remove"]]).replace('kbd-hints"', 'kbd-hints" style="left:0;right:0;justify-content:center"') + "</div>", osk = new OSK(el2.querySelector("#pf-osk"), {
@@ -8101,24 +8550,24 @@
           let k = editing === "new" ? "new" : editing;
           return editing = null, draw(k), !0;
         }
-        return params.next === "start" ? (app2.goStart(), !0) : !1;
+        return params2.next === "start" ? (app2.goStart(), !0) : !1;
       }
     };
   }
 
   // src/js/screens/pick.js
   var KINDS = [["live", "Live TV"], ["movies", "Movies"], ["series", "Series"]], HOME = ["AL", "ALB", "KS", "KOS", "MK", "MKD"];
-  function pickScreen(app2, params) {
-    let pl = params.pl, root, kind = "live", cats = null, groups = {}, sel = {}, err2 = null, open2 = null;
+  function pickScreen(app2, params2) {
+    let pl = params2.pl, root, kind = "live", cats = null, groups = {}, sel = {}, err2 = null, open3 = null;
     function build() {
       KINDS.forEach((k) => {
-        let map = {}, order = [];
+        let map = {}, order2 = [];
         (cats[k[0]] || []).forEach((c) => {
           let g = groupOf(c.name);
-          map[g.key] || (map[g.key] = { key: g.key, label: g.label, ids: [], names: [], cats: [] }, order.push(map[g.key])), map[g.key].ids.push(c.id), map[g.key].cats.push(c), map[g.key].names.length < 4 && map[g.key].names.push(c.name);
-        }), order.sort((a, b) => (a.key === "~") - (b.key === "~")), groups[k[0]] = order;
+          map[g.key] || (map[g.key] = { key: g.key, label: g.label, ids: [], names: [], cats: [] }, order2.push(map[g.key])), map[g.key].ids.push(c.id), map[g.key].cats.push(c), map[g.key].names.length < 4 && map[g.key].names.push(c.name);
+        }), order2.sort((a, b) => (a.key === "~") - (b.key === "~")), groups[k[0]] = order2;
         let prev = pl.cats && pl.cats[k[0]], all2 = (cats[k[0]] || []).map((c) => c.id);
-        pl.cats ? sel[k[0]] = prev ? prev.filter((id) => all2.indexOf(id) >= 0) : all2.slice() : (sel[k[0]] = [], order.forEach((g) => {
+        pl.cats ? sel[k[0]] = prev ? prev.filter((id) => all2.indexOf(id) >= 0) : all2.slice() : (sel[k[0]] = [], order2.forEach((g) => {
           HOME.indexOf(g.key) >= 0 && (sel[k[0]] = sel[k[0]].concat(g.ids));
         }));
       });
@@ -8131,12 +8580,12 @@
         root.querySelector("#pk-body").innerHTML = '<div class="m" style="font-size:26px;padding-top:120px">Getting the list of countries from your provider\u2026</div>';
         return;
       }
-      let tabs = KINDS.map((k) => '<span class="chip' + (k[0] === kind ? " on" : "") + '" data-f data-tab="' + k[0] + '">' + k[1] + " \xB7 " + sel[k[0]].length + " of " + (cats[k[0]] || []).length + "</span>").join(""), tog = (on2, part) => '<span class="tog' + (on2 ? " on" : part ? " on part" : "") + '"></span>', og = open2 != null && groups[kind][open2], rows = og ? '<div class="lrow" data-f data-gall="1" style="padding:16px 24px;margin-bottom:14px;border:1px solid rgba(255,181,71,.35)"><div class="fill"><div class="t ell">' + ic("folder", 22) + " " + esc(og.label) + " \xB7 all " + og.ids.length + ' categories</div><div class="s ell">' + og.ids.filter((id) => sel[kind].indexOf(id) >= 0).length + " turned on \xB7 BACK returns to the countries</div></div>" + tog(isOn(kind, og), isSome(kind, og)) + "</div>" + og.cats.map((c) => '<div class="lrow" data-f data-c="' + esc(c.id) + '" style="padding:12px 24px;margin-bottom:8px"><div class="fill"><div class="t ell" style="font-size:24px">' + esc(c.name) + "</div></div>" + tog(sel[kind].indexOf(c.id) >= 0) + "</div>").join("") : groups[kind].map((g, i2) => '<div class="lrow" data-f data-g="' + i2 + '" style="padding:16px 24px;margin-bottom:10px"><div class="fill"><div class="t ell">' + esc(g.label) + '</div><div class="s ell">' + (isSome(kind, g) && !isOn(kind, g) ? g.ids.filter((id) => sel[kind].indexOf(id) >= 0).length + " of " : "") + g.ids.length + (g.ids.length === 1 ? " category" : " categories") + " \xB7 " + esc(g.names.join(", ")) + "</div></div>" + (g.ids.length > 1 ? '<span class="m" style="font-size:20px;margin-right:16px">OK: choose \u203A</span>' : "") + tog(isOn(kind, g), isSome(kind, g)) + "</div>").join("") || '<div class="m" style="font-size:22px">Your provider has nothing here.</div>', total = KINDS.reduce((n, k) => n + sel[k[0]].length, 0);
+      let tabs = KINDS.map((k) => '<span class="chip' + (k[0] === kind ? " on" : "") + '" data-f data-tab="' + k[0] + '">' + k[1] + " \xB7 " + sel[k[0]].length + " of " + (cats[k[0]] || []).length + "</span>").join(""), tog = (on2, part) => '<span class="tog' + (on2 ? " on" : part ? " on part" : "") + '"></span>', og = open3 != null && groups[kind][open3], rows = og ? '<div class="lrow" data-f data-gall="1" style="padding:16px 24px;margin-bottom:14px;border:1px solid rgba(255,181,71,.35)"><div class="fill"><div class="t ell">' + ic("folder", 22) + " " + esc(og.label) + " \xB7 all " + og.ids.length + ' categories</div><div class="s ell">' + og.ids.filter((id) => sel[kind].indexOf(id) >= 0).length + " turned on \xB7 BACK returns to the countries</div></div>" + tog(isOn(kind, og), isSome(kind, og)) + "</div>" + og.cats.map((c) => '<div class="lrow" data-f data-c="' + esc(c.id) + '" style="padding:12px 24px;margin-bottom:8px"><div class="fill"><div class="t ell" style="font-size:24px">' + esc(c.name) + "</div></div>" + tog(sel[kind].indexOf(c.id) >= 0) + "</div>").join("") : groups[kind].map((g, i2) => '<div class="lrow" data-f data-g="' + i2 + '" style="padding:16px 24px;margin-bottom:10px"><div class="fill"><div class="t ell">' + esc(g.label) + '</div><div class="s ell">' + (isSome(kind, g) && !isOn(kind, g) ? g.ids.filter((id) => sel[kind].indexOf(id) >= 0).length + " of " : "") + g.ids.length + (g.ids.length === 1 ? " category" : " categories") + " \xB7 " + esc(g.names.join(", ")) + "</div></div>" + (g.ids.length > 1 ? '<span class="m" style="font-size:20px;margin-right:16px">OK: choose \u203A</span>' : "") + tog(isOn(kind, g), isSome(kind, g)) + "</div>").join("") || '<div class="m" style="font-size:22px">Your provider has nothing here.</div>', total = KINDS.reduce((n, k) => n + sel[k[0]].length, 0);
       root.querySelector("#pk-body").innerHTML = '<div class="chips" data-zone style="margin-bottom:18px">' + tabs + '</div><div id="pk-list" data-zone data-scroll="y" data-pad="60" style="position:absolute;left:0;top:90px;width:1060px;bottom:0;overflow:hidden;padding:8px"><div>' + rows + '</div></div><div data-zone style="position:absolute;left:1110px;right:0;top:96px"><div class="card" style="padding:26px 28px;margin-bottom:22px;font-size:22px;line-height:1.6">' + KINDS.map((k) => '<div class="row" style="justify-content:space-between"><span class="m">' + k[1] + "</span><span>" + fmtNum(sel[k[0]].length) + " categories</span></div>").join("") + '</div><button class="btn pri" data-f data-act="load" style="width:100%;justify-content:center;margin:0 0 14px">' + ic("play", 22) + (total ? "Load " + total + " categories" : "Pick at least one") + '</button><div class="row"><button class="btn" data-f data-act="selall" style="flex:1;justify-content:center">All ' + KINDS.filter((k) => k[0] === kind)[0][1] + '</button><button class="btn" data-f data-act="none" style="flex:1;justify-content:center;margin-right:0">None</button></div><p class="m" style="font-size:19px;line-height:1.5;margin-top:20px">Fewer countries load faster and use less of the TV\u2019s memory. You can change this later in Settings \u2192 Playlists.</p></div>';
       let f = focusKey && root.querySelector(focusKey);
       nav.focus(f || root.querySelector("[data-g]") || root.querySelector('[data-act="load"]'), { silent: !!f });
     }
-    async function load() {
+    async function load2() {
       err2 = null, cats = null, draw();
       try {
         if (cats = await fetchCategories(pl), !root) return;
@@ -8145,7 +8594,7 @@
         err2 = e.message || String(e), root && draw();
       }
     }
-    function save(all2) {
+    function save2(all2) {
       let out = {};
       KINDS.forEach((k) => {
         let n = cats && cats[k[0]] || [];
@@ -8157,31 +8606,31 @@
     return {
       noSidebar: !0,
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:300px;top:-1000px"></div><div style="position:absolute;left:120px;right:120px;top:70px"><div class="row">' + LOGO + '<div style="margin-left:24px"><h1 class="h" style="margin:0;font-size:52px;font-weight:700">Choose what to load</h1><p class="m" style="margin:6px 0 0;font-size:24px">Pick the countries you watch from \u201C' + esc(pl.name) + '\u201D.</p></div></div></div><div id="pk-body" style="position:absolute;left:120px;right:120px;top:230px;bottom:90px"></div>' + hints([["OK", "Open a country or turn on/off"], ["\u25B2", "Live TV, Movies, Series tabs"], ["BACK", "Go back"]]) + "</div>", cats ? draw() : load();
+        root = el2, el2.innerHTML = '<div class="scr"><div class="glow" style="width:1400px;height:1400px;left:300px;top:-1000px"></div><div style="position:absolute;left:120px;right:120px;top:70px"><div class="row">' + LOGO + '<div style="margin-left:24px"><h1 class="h" style="margin:0;font-size:52px;font-weight:700">Choose what to load</h1><p class="m" style="margin:6px 0 0;font-size:24px">Pick the countries you watch from \u201C' + esc(pl.name) + '\u201D.</p></div></div></div><div id="pk-body" style="position:absolute;left:120px;right:120px;top:230px;bottom:90px"></div>' + hints([["OK", "Open a country or turn on/off"], ["\u25B2", "Live TV, Movies, Series tabs"], ["BACK", "Go back"]]) + "</div>", cats ? draw() : load2();
       },
       unmount() {
         root = null;
       },
       onFocus(el2) {
         let t = el2.getAttribute("data-tab");
-        t && t !== kind && (kind = t, open2 = null, draw('[data-tab="' + t + '"]'));
+        t && t !== kind && (kind = t, open3 = null, draw('[data-tab="' + t + '"]'));
       },
       onSelect(el2) {
         let a = el2.getAttribute("data-act");
-        if (a === "retry") return load();
+        if (a === "retry") return load2();
         if (a === "phone") return app2.go("phone", { replace: pl.id }, { reset: !0 });
         if (a === "edit") return app2.go("setup", { edit: pl }, { reset: !0 });
-        if (a === "all") return save(!0);
+        if (a === "all") return save2(!0);
         if (a === "open") return openAnyway(app2, pl);
         let g = el2.getAttribute("data-g");
         if (g != null && groups[kind][+g].ids.length > 1)
-          return open2 = +g, draw("[data-gall]");
+          return open3 = +g, draw("[data-gall]");
         if (el2.hasAttribute("data-c")) {
           let id = el2.getAttribute("data-c"), i2 = sel[kind].indexOf(id);
           return i2 >= 0 ? sel[kind].splice(i2, 1) : sel[kind].push(id), draw('[data-c="' + id.replace(/"/g, "") + '"]');
         }
         if (el2.hasAttribute("data-gall")) {
-          let grp = groups[kind][open2], on2 = isOn(kind, grp);
+          let grp = groups[kind][open3], on2 = isOn(kind, grp);
           return sel[kind] = sel[kind].filter((id) => grp.ids.indexOf(id) < 0), on2 || (sel[kind] = sel[kind].concat(grp.ids)), draw("[data-gall]");
         }
         if (g != null) {
@@ -8193,22 +8642,22 @@
         if (a === "none")
           return sel[kind] = [], draw('[data-act="none"]');
         if (a === "load")
-          return KINDS.some((k) => sel[k[0]].length) ? save(!1) : toast("Pick at least one country or category");
+          return KINDS.some((k) => sel[k[0]].length) ? save2(!1) : toast("Pick at least one country or category");
       },
       onBack() {
-        if (open2 != null) {
-          let g = open2;
-          return open2 = null, draw('[data-g="' + g + '"]'), !0;
+        if (open3 != null) {
+          let g = open3;
+          return open3 = null, draw('[data-g="' + g + '"]'), !0;
         }
-        return params.back ? (app2.go(params.back.name, params.back.params || {}, { reset: !0 }), !0) : !1;
+        return params2.back ? (app2.go(params2.back.name, params2.back.params || {}, { reset: !0 }), !0) : !1;
       }
     };
   }
 
   // src/js/screens/phone.js
   var DEFAULT_SERVER2 = "", LIFE = 900 * 1e3;
-  function phoneScreen(app2, params) {
-    let photos = !!(params && params.photos), root, s, timer2, dead = !1, started, busy2 = !1, seen3 = /* @__PURE__ */ new Set(), got = 0;
+  function phoneScreen(app2, params2) {
+    let photos = !!(params2 && params2.photos), root, s, timer2, dead = !1, started, busy2 = !1, seen3 = /* @__PURE__ */ new Set(), got = 0;
     function qrSvg(text) {
       let q = window.qrcode(0, "M");
       q.addData(text), q.make();
@@ -8234,7 +8683,7 @@
         if (!user || !pass) throw new Error("Username and password are needed");
         url = loginUrl(server, user, pass), epgUrl = String(d.epg || "").trim() || loginEpg(server, user, pass), SV.indexOf(server) >= 0 && (alt = SV.filter((x2) => x2 !== server));
       } else if (url = String(d.url || "").trim(), epgUrl = String(d.epg || "").trim(), !/^https?:\/\/\S+/i.test(url)) throw new Error("The link must start with http:// or https://");
-      let list = getPlaylists().filter((x2) => !(params && params.replace && x2.id === params.replace)), name = String(d.name || "").trim() || (list.length ? "Playlist " + (list.length + 1) : "Home"), pl = { id: hash(url + Date.now()), name, url, epgUrl, altServers: alt, added: Date.now(), from: "phone" };
+      let list = getPlaylists().filter((x2) => !(params2 && params2.replace && x2.id === params2.replace)), name = String(d.name || "").trim() || (list.length ? "Playlist " + (list.length + 1) : "Home"), pl = { id: hash(url + Date.now()), name, url, epgUrl, altServers: alt, added: Date.now(), from: "phone" };
       return list.push(pl), savePlaylists(list), setActivePlaylist(pl.id), pl;
     }
     async function tick() {
@@ -8271,14 +8720,14 @@
       onSelect(el2) {
         let a = el2.getAttribute("data-act");
         if (a === "new" && window.qrcode && fresh2(!0), a === "type") {
-          let prev = app2.stack[app2.stack.length - 2], old = params && params.replace ? getPlaylists().filter((x2) => x2.id === params.replace)[0] : null;
+          let prev = app2.stack[app2.stack.length - 2], old = params2 && params2.replace ? getPlaylists().filter((x2) => x2.id === params2.replace)[0] : null;
           prev && prev.name === "setup" ? app2.back() : app2.go("setup", old ? { edit: old } : {}, old ? { reset: !0 } : { push: app2.stack.length > 0 });
         }
         a === "cancel" && app2.back();
       },
       onBack() {
-        if (app2.stack.length < 2 && params && params.replace) {
-          let old = getPlaylists().filter((x2) => x2.id === params.replace)[0];
+        if (app2.stack.length < 2 && params2 && params2.replace) {
+          let old = getPlaylists().filter((x2) => x2.id === params2.replace)[0];
           if (old)
             return app2.go("setup", { edit: old }, { reset: !0 }), !0;
         }
@@ -8296,10 +8745,10 @@
       let f = focusSel && root.querySelector(focusSel);
       nav.focus(f || root.querySelector("[data-p]") || root.querySelector('[data-act="add"]'));
     }
-    async function load(focusSel) {
+    async function load2(focusSel) {
       list = (await photoList()).slice().reverse(), root && (root.querySelector("#ph-count").textContent = list.length ? list.length + (list.length === 1 ? " photo" : " photos") + " on this TV" : "", draw(focusSel));
     }
-    async function open2(i2) {
+    async function open3(i2) {
       view = (i2 + list.length) % list.length;
       let v = root.querySelector("#ph-view");
       v || (v = document.createElement("div"), v.id = "ph-view", root.appendChild(v));
@@ -8318,35 +8767,35 @@
       let p = list[i2];
       if (p) {
         if (await removePhoto(p.id), list.splice(i2, 1), root.querySelector("#ph-count").textContent = list.length ? list.length + (list.length === 1 ? " photo" : " photos") + " on this TV" : "", toast("Photo deleted", "trash"), view >= 0)
-          return list.length ? open2(Math.min(i2, list.length - 1)) : close();
+          return list.length ? open3(Math.min(i2, list.length - 1)) : close();
         draw('[data-p="' + Math.min(i2, list.length - 1) + '"]');
       }
     }
     return {
       sidebarKey: "settings",
       mount(el2) {
-        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><div class="row" style="height:62px;margin-bottom:30px"><h1 class="title">Your photos</h1><span class="sub" id="ph-count"></span></div><div id="ph-body" style="position:absolute;left:0;right:0;top:92px;bottom:80px"></div></div>' + hints([["OK", "View"], ["red", "Delete"], ["BACK", "Back"]]) + "</div>", load();
+        root = el2, el2.innerHTML = '<div class="scr"><div class="main"><div class="row" style="height:62px;margin-bottom:30px"><h1 class="title">Your photos</h1><span class="sub" id="ph-count"></span></div><div id="ph-body" style="position:absolute;left:0;right:0;top:92px;bottom:80px"></div></div>' + hints([["OK", "View"], ["red", "Delete"], ["BACK", "Back"]]) + "</div>", load2();
       },
       unmount() {
         root = null;
       },
       onKey(a) {
-        return view >= 0 ? a === "left" || a === "right" ? (open2(view + (a === "right" ? 1 : -1)), !0) : a === "red" ? (del(view), !0) : a === "ok" ? !0 : a !== "back" : a === "red" && nav.cur && nav.cur.hasAttribute("data-p") ? (del(+nav.cur.getAttribute("data-p")), !0) : !1;
+        return view >= 0 ? a === "left" || a === "right" ? (open3(view + (a === "right" ? 1 : -1)), !0) : a === "red" ? (del(view), !0) : a === "ok" ? !0 : a !== "back" : a === "red" && nav.cur && nav.cur.hasAttribute("data-p") ? (del(+nav.cur.getAttribute("data-p")), !0) : !1;
       },
       async onSelect(el2) {
         let i2 = el2.getAttribute("data-p");
-        if (i2 != null) return open2(+i2);
+        if (i2 != null) return open3(+i2);
         let a = el2.getAttribute("data-act");
         if (a === "add") return app2.go("phone", { photos: !0 }, { push: !0 });
         if (a === "play") return showScreensaver({ style: "photos" });
         if (a === "clear")
-          return await confirm("Remove all photos?", "They are deleted from this TV.") ? (await clearPhotos(), load()) : void 0;
+          return await confirm("Remove all photos?", "They are deleted from this TV.") ? (await clearPhotos(), load2()) : void 0;
       },
       onBack() {
         return view >= 0 ? (close(), !0) : !1;
       },
       onResume() {
-        load();
+        load2();
       }
     };
   }
@@ -8454,12 +8903,12 @@
       sb.innerHTML = LOGO + this.menuItems().map((m) => '<div class="nav-i' + (m[0] === active ? " active" : "") + '" data-f data-nav="' + m[0] + '">' + ic(m[1], 32) + "<span>" + m[2] + "</span></div>").join("") + '<div class="spacer"></div>' + (state.profiles ? '<div class="avatar' + (active === "profiles" ? " active" : "") + '" data-f data-nav="profiles" title="Profiles" style="background:' + activeProfile().color + ';color:#1A1205">' + esc(activeProfile().name.charAt(0).toUpperCase()) + "</div>" : "");
     },
     // name, params, {push, reset}
-    go(name, params, o) {
-      if (o = o || {}, name === "show" && params && needsEpisodes(params.item)) {
+    go(name, params2, o) {
+      if (o = o || {}, name === "show" && params2 && needsEpisodes(params2.item)) {
         let spin2 = $("#spin");
-        spin2.classList.add("on"), ensureEpisodes(params.item).then(
+        spin2.classList.add("on"), ensureEpisodes(params2.item).then(
           () => {
-            spin2.classList.remove("on"), this.go(name, params, o);
+            spin2.classList.remove("on"), this.go(name, params2, o);
           },
           (e) => {
             spin2.classList.remove("on"), toast("Could not load the episodes: " + e.message);
@@ -8470,8 +8919,8 @@
       (player.mode === "live" || player.mode === "vod") && player.close(!0);
       let cur2 = this.stack[this.stack.length - 1];
       cur2 && cur2.screen.unmount && cur2.screen.unmount();
-      let screen2 = FACTORY[name](this, params || {});
-      o.push || (this.stack = []), this.stack.push({ name, screen: screen2, params }), this.mount();
+      let screen2 = FACTORY[name](this, params2 || {});
+      o.push || (this.stack = []), this.stack.push({ name, screen: screen2, params: params2 }), this.mount();
     },
     mount() {
       let s = this.screen, boot2 = document.getElementById("boot");
